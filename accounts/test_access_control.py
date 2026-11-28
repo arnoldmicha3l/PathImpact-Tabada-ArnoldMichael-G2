@@ -3,7 +3,10 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
+from accounts.models import StudentProfile
+
 from assessments.models import (
+    AcademicProgram,
     AssessmentSession,
     AssessmentResponse,
     SubjectCompetency,
@@ -19,6 +22,10 @@ class AccessControlTests(TestCase):
     def setUpTestData(cls):
 
         cls.password = "PathImpact-Test!9274"
+
+        cls.program = AcademicProgram.objects.get(
+            code="BSIT"
+        )
 
         cls.student = User.objects.create_user(
             username="security_student",
@@ -67,7 +74,7 @@ class AccessControlTests(TestCase):
             )
 
     # =====================================================
-    # AUTHENTICATION
+    # 01 | AUTHENTICATION
     # =====================================================
 
     def test_guest_cannot_access_dashboard(self):
@@ -149,7 +156,7 @@ class AccessControlTests(TestCase):
         )
 
     # =====================================================
-    # ROLE AUTHORIZATION
+    # 02 | ROLE AUTHORIZATION
     # =====================================================
 
     def test_student_cannot_access_admin_dashboard(self):
@@ -232,7 +239,7 @@ class AccessControlTests(TestCase):
         )
 
     # =====================================================
-    # REGISTRATION SECURITY
+    # 03 | REGISTRATION SECURITY
     # =====================================================
 
     def test_registration_cannot_assign_admin_role(self):
@@ -248,6 +255,10 @@ class AccessControlTests(TestCase):
                 "email": "newuser@example.test",
                 "password1": password,
                 "password2": password,
+
+                # Required academic information
+                "program": str(self.program.pk),
+                "year_level": "3",
 
                 # Unauthorized submitted fields
                 "role": "administrator",
@@ -265,7 +276,10 @@ class AccessControlTests(TestCase):
             username="security_new_user"
         )
 
-        self.assertEqual(user.role, "student")
+        self.assertEqual(
+            user.role,
+            "student",
+        )
 
         self.assertFalse(user.is_staff)
 
@@ -275,8 +289,22 @@ class AccessControlTests(TestCase):
             user.check_password(password)
         )
 
+        profile = StudentProfile.objects.get(
+            user=user
+        )
+
+        self.assertEqual(
+            profile.program,
+            self.program,
+        )
+
+        self.assertEqual(
+            profile.year_level,
+            3,
+        )
+
     # =====================================================
-    # PROFILE SECURITY
+    # 04 | PROFILE SECURITY
     # =====================================================
 
     def test_profile_cannot_change_role(self):
@@ -291,6 +319,12 @@ class AccessControlTests(TestCase):
                 "first_name": "Updated",
                 "last_name": "Student",
                 "email": self.student.email,
+
+                # Required academic information
+                "program": str(self.program.pk),
+                "year_level": "3",
+
+                # Unauthorized submitted fields
                 "role": "administrator",
                 "is_staff": "true",
                 "is_superuser": "true",
@@ -328,11 +362,35 @@ class AccessControlTests(TestCase):
             self.student.is_superuser
         )
 
+        profile = StudentProfile.objects.get(
+            user=self.student
+        )
+
+        self.assertEqual(
+            profile.program,
+            self.program,
+        )
+
+        self.assertEqual(
+            profile.year_level,
+            3,
+        )
+
     def test_profile_cannot_modify_another_user(self):
+
+        other_profile = StudentProfile.objects.create(
+            user=self.other,
+            program=self.program,
+            year_level=1,
+        )
+
+        original_other_name = self.other.first_name
+        original_other_last_name = self.other.last_name
+        original_other_email = self.other.email
 
         self.client.force_login(self.student)
 
-        self.client.post(
+        response = self.client.post(
 
             reverse("accounts:edit_profile"),
 
@@ -340,20 +398,93 @@ class AccessControlTests(TestCase):
                 "first_name": "Updated",
                 "last_name": "Student",
                 "email": self.student.email,
+
+                # Required academic information
+                "program": str(self.program.pk),
+                "year_level": "3",
+
+                # Unauthorized ownership fields
                 "user_id": self.other.pk,
                 "id": self.other.pk,
+                "user": self.other.pk,
+                "profile_id": other_profile.pk,
             },
         )
 
+        self.assertEqual(
+            response.status_code,
+            302,
+        )
+
+        self.student.refresh_from_db()
         self.other.refresh_from_db()
+        other_profile.refresh_from_db()
+
+        # The authenticated student's information
+        # must be updated successfully.
+
+        self.assertEqual(
+            self.student.first_name,
+            "Updated",
+        )
+
+        self.assertEqual(
+            self.student.last_name,
+            "Student",
+        )
+
+        own_profile = StudentProfile.objects.get(
+            user=self.student
+        )
+
+        self.assertEqual(
+            own_profile.year_level,
+            3,
+        )
+
+        self.assertEqual(
+            own_profile.program,
+            self.program,
+        )
+
+        # Another student's personal information
+        # must remain unchanged.
 
         self.assertEqual(
             self.other.first_name,
-            "",
+            original_other_name,
+        )
+
+        self.assertEqual(
+            self.other.last_name,
+            original_other_last_name,
+        )
+
+        self.assertEqual(
+            self.other.email,
+            original_other_email,
+        )
+
+        # Another student's academic information
+        # must also remain unchanged.
+
+        self.assertEqual(
+            other_profile.year_level,
+            1,
+        )
+
+        self.assertEqual(
+            other_profile.program,
+            self.program,
+        )
+
+        self.assertEqual(
+            other_profile.user,
+            self.other,
         )
 
     # =====================================================
-    # ASSESSMENT OWNERSHIP
+    # 05 | ASSESSMENT OWNERSHIP
     # =====================================================
 
     def test_other_student_cannot_view_assessment(self):
@@ -460,7 +591,7 @@ class AccessControlTests(TestCase):
         )
 
     # =====================================================
-    # HTTP METHODS AND SESSION SECURITY
+    # 06 | HTTP METHODS AND SESSION SECURITY
     # =====================================================
 
     def test_dashboard_rejects_post(self):

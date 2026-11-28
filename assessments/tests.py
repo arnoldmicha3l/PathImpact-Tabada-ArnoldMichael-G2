@@ -1,31 +1,62 @@
 
+from io import StringIO
+
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
 
+from accounts.models import StudentProfile
+
+from .eligibility import (
+    get_assessment_eligibility,
+    get_assessment_catalog,
+)
+
 from .models import (
+    AcademicProgram,
     AssessmentResponse,
     AssessmentSession,
     SubjectCompetency,
+    ReadinessResult,
+    ReviewRecommendation,
 )
 
 
 class AssessmentTests(TestCase):
 
+    # =====================================================
+    # TEST DATA SETUP
+    # =====================================================
+
     @classmethod
     def setUpTestData(cls):
+
+        call_command(
+            "load_academic_catalog",
+            apply=True,
+            stdout=StringIO(),
+        )
+
+        call_command(
+            "load_competency_catalog",
+            apply=True,
+            stdout=StringIO(),
+        )
 
         users = get_user_model().objects
 
         cls.student = users.create_user(
             "learner",
             "learner@example.test",
+            role="student",
         )
 
         cls.other = users.create_user(
             "other",
             "other@example.test",
+            role="student",
         )
 
         cls.staff = users.create_user(
@@ -34,25 +65,53 @@ class AssessmentTests(TestCase):
             role="administrator",
         )
 
+        cls.program = AcademicProgram.objects.get(
+            code="BSIT"
+        )
+
+        StudentProfile.objects.create(
+            user=cls.student,
+            program=cls.program,
+            year_level=3,
+        )
+
+        StudentProfile.objects.create(
+            user=cls.other,
+            program=cls.program,
+            year_level=3,
+        )
+
+        eligibility = get_assessment_eligibility(
+            cls.student
+        )
+
         cls.mapping_ids = list(
-            SubjectCompetency.objects.filter(
-                subject__program__code="BSIT",
-                subject__code="DB-FND",
-            )
-            .order_by("pk")
+            get_assessment_catalog(eligibility)
             .values_list("pk", flat=True)
         )
+
+        if len(cls.mapping_ids) != 8:
+            raise AssertionError(
+                "Expected eight IM1 competency mappings."
+            )
 
         cls.ratings = {
             f"rating_{mapping_id}": "3"
             for mapping_id in cls.mapping_ids
         }
 
+    # =====================================================
+    # TEST 01 | COMPLETE ASSESSMENT LIFECYCLE
+    # =====================================================
+
     def test_ui_create_read_edit_delete(self):
 
         self.client.force_login(self.student)
 
-        self.assertTrue(self.mapping_ids)
+        self.assertEqual(
+            len(self.mapping_ids),
+            8,
+        )
 
         # Verify student dashboard and navigation.
 
@@ -60,7 +119,10 @@ class AssessmentTests(TestCase):
             reverse("accounts:student_dashboard")
         )
 
-        self.assertEqual(dashboard.status_code, 200)
+        self.assertEqual(
+            dashboard.status_code,
+            200,
+        )
 
         self.assertContains(
             dashboard,
@@ -83,11 +145,24 @@ class AssessmentTests(TestCase):
 
         create_page = self.client.get(create_url)
 
-        self.assertEqual(create_page.status_code, 200)
+        self.assertEqual(
+            create_page.status_code,
+            200,
+        )
 
         self.assertContains(
             create_page,
             "New self-assessment",
+        )
+
+        self.assertContains(
+            create_page,
+            "CSIT226",
+        )
+
+        self.assertEqual(
+            create_page.context["competency_count"],
+            8,
         )
 
         # Create a valid assessment.
@@ -102,7 +177,9 @@ class AssessmentTests(TestCase):
             user=self.student
         )
 
-        self.assertIsNotNone(attempt.completed_at)
+        self.assertIsNotNone(
+            attempt.completed_at
+        )
 
         self.assertRedirects(
             response,
@@ -142,13 +219,33 @@ class AssessmentTests(TestCase):
             )
         )
 
+        # Verify automatic readiness and recommendation
+        # generation for the completed IM1 assessment.
+
+        self.assertEqual(
+            ReadinessResult.objects.filter(
+                assessment=attempt
+            ).count(),
+            6,
+        )
+
+        self.assertEqual(
+            ReviewRecommendation.objects.filter(
+                response__assessment=attempt
+            ).count(),
+            48,
+        )
+
         # Verify assessment history.
 
         history = self.client.get(
             reverse("assessment_index")
         )
 
-        self.assertEqual(history.status_code, 200)
+        self.assertEqual(
+            history.status_code,
+            200,
+        )
 
         self.assertContains(
             history,
@@ -164,7 +261,10 @@ class AssessmentTests(TestCase):
 
         detail = self.client.get(detail_url)
 
-        self.assertEqual(detail.status_code, 200)
+        self.assertEqual(
+            detail.status_code,
+            200,
+        )
 
         self.assertContains(
             detail,
@@ -190,7 +290,10 @@ class AssessmentTests(TestCase):
 
         edit_page = self.client.get(edit_url)
 
-        self.assertEqual(edit_page.status_code, 200)
+        self.assertEqual(
+            edit_page.status_code,
+            200,
+        )
 
         form = edit_page.context["form"]
 
@@ -259,6 +362,34 @@ class AssessmentTests(TestCase):
             [5] * len(self.mapping_ids),
         )
 
+        # Verify results are regenerated after editing.
+        # Ratings of 5 should produce no competency gaps.
+
+        readiness_results = ReadinessResult.objects.filter(
+            assessment=attempt
+        )
+
+        self.assertEqual(
+            readiness_results.count(),
+            6,
+        )
+
+        self.assertTrue(
+            all(
+                score == 5
+                for score in readiness_results.values_list(
+                    "readiness_score",
+                    flat=True,
+                )
+            )
+        )
+
+        self.assertFalse(
+            ReviewRecommendation.objects.filter(
+                response__assessment=attempt
+            ).exists()
+        )
+
         # Verify GET displays confirmation without deletion.
 
         delete_url = reverse(
@@ -287,6 +418,13 @@ class AssessmentTests(TestCase):
         self.assertEqual(
             attempt.responses.count(),
             len(self.mapping_ids),
+        )
+
+        self.assertEqual(
+            ReadinessResult.objects.filter(
+                assessment=attempt
+            ).count(),
+            6,
         )
 
         # Verify POST deletes the assessment and responses.
@@ -318,11 +456,30 @@ class AssessmentTests(TestCase):
             ).exists()
         )
 
+        self.assertFalse(
+            ReadinessResult.objects.filter(
+                assessment_id=attempt.pk
+            ).exists()
+        )
+
+        self.assertFalse(
+            ReviewRecommendation.objects.filter(
+                response__assessment_id=attempt.pk
+            ).exists()
+        )
+
+    # =====================================================
+    # TEST 02 | REQUIRED AND OUT-OF-BOUNDS RATINGS
+    # =====================================================
+
     def test_reject_missing_and_out_of_bounds_ratings(self):
 
         self.client.force_login(self.student)
 
-        self.assertTrue(self.mapping_ids)
+        self.assertEqual(
+            len(self.mapping_ids),
+            8,
+        )
 
         url = reverse("assessment_create")
 
@@ -372,9 +529,23 @@ class AssessmentTests(TestCase):
             AssessmentResponse.objects.exists()
         )
 
+        self.assertFalse(
+            ReadinessResult.objects.exists()
+        )
+
+        self.assertFalse(
+            ReviewRecommendation.objects.exists()
+        )
+
         # Reject ratings outside the allowed range.
 
-        for invalid_rating in ("0", "6", "9", "-1", "abc"):
+        for invalid_rating in (
+            "0",
+            "6",
+            "9",
+            "-1",
+            "abc",
+        ):
 
             with self.subTest(rating=invalid_rating):
 
@@ -422,6 +593,18 @@ class AssessmentTests(TestCase):
                 self.assertFalse(
                     AssessmentResponse.objects.exists()
                 )
+
+                self.assertFalse(
+                    ReadinessResult.objects.exists()
+                )
+
+                self.assertFalse(
+                    ReviewRecommendation.objects.exists()
+                )
+
+    # =====================================================
+    # TEST 03 | AUTHENTICATION, ROLES AND OWNERSHIP
+    # =====================================================
 
     def test_guest_staff_and_other_student_access(self):
 
@@ -500,7 +683,8 @@ class AssessmentTests(TestCase):
             "Self-assessments",
         )
 
-        # Students cannot access another student's assessment.
+        # Students cannot access another student's assessment,
+        # even when they have a valid academic profile.
 
         self.client.force_login(self.other)
 
@@ -533,9 +717,16 @@ class AssessmentTests(TestCase):
             ).exists()
         )
 
+    # =====================================================
+    # TEST 04 | DATABASE CONSTRAINTS
+    # =====================================================
+
     def test_database_rejects_duplicate_and_invalid_ratings(self):
 
-        self.assertTrue(self.mapping_ids)
+        self.assertEqual(
+            len(self.mapping_ids),
+            8,
+        )
 
         attempt = AssessmentSession.objects.create(
             user=self.student

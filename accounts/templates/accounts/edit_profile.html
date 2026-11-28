@@ -6,7 +6,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet"
-      href="{% static 'accounts/profile.css' %}?v=phase06">
+      href="{% static 'accounts/profile.css' %}?v=phase14d">
 {% endblock %}
 
 {% block content %}
@@ -15,6 +15,9 @@
 
     <header class="pp-heading">
         <h1>Edit profile</h1>
+        <p class="pp-description">
+            Manage your personal and academic information.
+        </p>
     </header>
 
     <section class="pp-card">
@@ -26,21 +29,17 @@
             </div>
 
             <div class="pp-identity-info">
-
                 <h2>
                     {{ user.get_full_name|default:user.username }}
                 </h2>
-
                 <span class="pp-role">
                     {{ user.get_role_display }}
                 </span>
-
             </div>
 
         </div>
 
-        <form method="post"
-              class="pp-form">
+        <form method="post" class="pp-form">
 
             {% csrf_token %}
 
@@ -54,14 +53,9 @@
                 <h2>Personal information</h2>
 
                 {% if form.non_field_errors %}
-
-                    <div class="pp-error-summary"
-                         role="alert">
-
+                    <div class="pp-error-summary" role="alert">
                         {{ form.non_field_errors }}
-
                     </div>
-
                 {% endif %}
 
                 <div class="pp-form-grid">
@@ -71,34 +65,24 @@
                         <div class="pp-field {% if field.name == 'email' %}pp-field-full{% endif %}">
 
                             <label for="{{ field.id_for_label }}">
-
                                 {{ field.label }}
-
                                 {% if field.field.required %}
                                     <span class="pp-required">*</span>
                                 {% endif %}
-
                             </label>
 
                             {{ field }}
 
                             {% if field.help_text %}
-
                                 <div class="pp-help">
                                     {{ field.help_text }}
                                 </div>
-
                             {% endif %}
 
                             {% for error in field.errors %}
-
-                                <p class="pp-error"
-                                   role="alert">
-
+                                <p class="pp-error" role="alert">
                                     {{ error }}
-
                                 </p>
-
                             {% endfor %}
 
                         </div>
@@ -108,6 +92,60 @@
                 </div>
 
             </div>
+
+            {% if academic_form %}
+
+            <div class="pp-section">
+
+                <h2>Academic information</h2>
+
+                <p class="pp-description">
+                    Select your current academic program
+                    and year level.
+                </p>
+
+                {% if academic_form.non_field_errors %}
+                    <div class="pp-error-summary" role="alert">
+                        {{ academic_form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="pp-form-grid">
+
+                    {% for field in academic_form.visible_fields %}
+
+                        <div class="pp-field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span class="pp-required">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+                                <p class="pp-error" role="alert">
+                                    {{ error }}
+                                </p>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="pp-academic-notice">
+                    Academic information is self-reported
+                    and does not represent official enrollment
+                    or academic records.
+                </div>
+
+            </div>
+
+            {% endif %}
 
             <div class="pp-section">
 
@@ -133,16 +171,12 @@
 
                 <a class="pp-button pp-secondary"
                    href="{% url 'accounts:profile' %}">
-
                     Cancel
-
                 </a>
 
                 <button class="pp-button pp-primary"
                         type="submit">
-
                     Save changes
-
                 </button>
 
             </div>

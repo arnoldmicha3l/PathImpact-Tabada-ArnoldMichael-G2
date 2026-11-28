@@ -6,7 +6,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet"
-      href="{% static 'accounts/profile.css' %}?v=phase06">
+      href="{% static 'accounts/profile.css' %}?v=phase14d">
 {% endblock %}
 
 {% block content %}
@@ -15,10 +15,12 @@
 
     <header class="pp-heading">
         <h1>My profile</h1>
+        <p class="pp-description">
+            Your personal and academic information.
+        </p>
     </header>
 
-    <section class="pp-card"
-             aria-labelledby="profile-name">
+    <section class="pp-card" aria-labelledby="profile-name">
 
         <div class="pp-identity">
 
@@ -40,24 +42,7 @@
 
             <a class="pp-button pp-primary"
                href="{% url 'accounts:edit_profile' %}">
-
-                <svg width="16"
-                     height="16"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.7"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-
-                    <path d="m16 3 5 5-12 12-6 1 1-6z"/>
-                    <path d="m13 6 5 5"/>
-
-                </svg>
-
                 Edit profile
-
             </a>
 
         </div>
@@ -91,6 +76,63 @@
             </dl>
 
         </div>
+
+        {% if user.role == "student" %}
+
+        <div class="pp-section">
+
+            <h2>Academic information</h2>
+
+            {% if academic_profile %}
+
+                <dl class="pp-details">
+
+                    <div class="pp-detail">
+                        <dt>Academic program</dt>
+                        <dd>{{ academic_profile.program.name }}</dd>
+                    </div>
+
+                    <div class="pp-detail">
+                        <dt>Program code</dt>
+                        <dd>{{ academic_profile.program.code }}</dd>
+                    </div>
+
+                    <div class="pp-detail">
+                        <dt>Year level</dt>
+                        <dd>
+                            {{ academic_profile.get_year_level_display }}
+                        </dd>
+                    </div>
+
+                    <div class="pp-detail">
+                        <dt>Profile status</dt>
+                        <dd>Academic information provided</dd>
+                    </div>
+
+                </dl>
+
+            {% else %}
+
+                <div class="pp-academic-notice">
+
+                    <strong>Complete your academic profile</strong>
+
+                    <p>
+                        Select your academic program and year
+                        level to complete your academic information.
+                    </p>
+
+                    <a href="{% url 'accounts:edit_profile' %}">
+                        Complete academic information
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
 
         <div class="pp-section">
 

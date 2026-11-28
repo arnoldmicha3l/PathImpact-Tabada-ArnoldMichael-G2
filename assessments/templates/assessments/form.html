@@ -1,3 +1,4 @@
+
 {% extends "accounts/base.html" %}
 {% load static %}
 
@@ -12,7 +13,7 @@
 {% block content %}
 
 <link rel="stylesheet"
-      href="{% static 'accounts/assessments.css' %}?v=20261127-04">
+      href="{% static 'accounts/assessments.css' %}?v=20261128-14h">
 
 <style>
     .assessment-create {
@@ -31,6 +32,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 16px;
         margin-bottom: 20px;
     }
@@ -47,6 +49,19 @@
         margin: 0;
         color: var(--ac-muted);
         font-size: 13px;
+    }
+
+    .assessment-create .ac-heading .ac-subject {
+        color: var(--ac-primary);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+    }
+
+    .assessment-create .ac-heading .ac-subject-meta {
+        margin-top: 5px;
+        font-size: 12px;
+        line-height: 1.6;
     }
 
     .assessment-create .ac-panel {
@@ -331,6 +346,7 @@
         margin: 14px 0 0;
         color: var(--ac-muted);
         font-size: 12px;
+        line-height: 1.6;
     }
 
     .assessment-create .ac-empty {
@@ -349,7 +365,8 @@
 
     @media (max-width: 950px) {
         .assessment-create .ac-question {
-            grid-template-columns: 30px minmax(0, 1fr);
+            grid-template-columns:
+                30px minmax(0, 1fr);
         }
 
         .assessment-create .ac-question-control {
@@ -413,8 +430,12 @@
 
 <div class="assessment-create">
 
+    <!-- PAGE HEADING -->
+
     <header class="ac-heading">
+
         <div>
+
             <h1>
                 {% if attempt %}
                     Edit self-assessment
@@ -423,42 +444,92 @@
                 {% endif %}
             </h1>
 
-            <p>Database Foundations</p>
+            {% if assessment_subject %}
+
+                <p class="ac-subject">
+                    {{ assessment_subject.code }}
+                    &mdash;
+                    {{ assessment_subject.name }}
+                </p>
+
+                <p class="ac-subject-meta">
+
+                    {{ assessment_subject.program.name }}
+
+                    {% if assessment_subject.year_level %}
+                        &middot;
+                        Year {{ assessment_subject.year_level }}
+                    {% endif %}
+
+                    {% if assessment_subject.semester %}
+                        &middot;
+                        Semester {{ assessment_subject.semester }}
+                    {% endif %}
+
+                    &middot;
+                    {{ competency_count }}
+                    competenc{{ competency_count|pluralize:"y,ies" }}
+
+                </p>
+
+            {% else %}
+
+                <p>Competency self-assessment</p>
+
+            {% endif %}
+
         </div>
 
         <a href="{% url 'assessment_index' %}"
            class="ac-button ac-button-secondary">
             Back to history
         </a>
+
     </header>
+
+    <!-- ASSESSMENT PANEL -->
 
     <section class="ac-panel">
 
         <header class="ac-panel-header">
 
             <div>
+
                 <h2>Competency ratings</h2>
-                <p>Select one rating for each competency.</p>
+
+                <p>
+                    Select one rating for each competency.
+                </p>
+
             </div>
 
             <div class="ac-progress">
+
                 <span class="ac-progress-label"
                       id="assessment-progress"
                       aria-live="polite">
-                    0 answered
+
+                    0 of {{ competency_count }} answered
+
                 </span>
 
                 <div class="ac-progress-track"
                      aria-hidden="true">
+
                     <div class="ac-progress-fill"
                          id="assessment-progress-fill">
                     </div>
+
                 </div>
+
             </div>
 
         </header>
 
-        <div class="ac-scale" aria-label="Rating definitions">
+        <!-- RATING SCALE -->
+
+        <div class="ac-scale"
+             aria-label="Rating definitions">
 
             <div class="ac-scale-item">
                 <strong>1</strong>
@@ -487,6 +558,8 @@
 
         </div>
 
+        <!-- ASSESSMENT FORM -->
+
         <form method="post"
               class="ac-form"
               id="assessment-form"
@@ -494,21 +567,35 @@
 
             {% csrf_token %}
 
+            <!-- VALIDATION SUMMARY -->
+
             {% if form.non_field_errors %}
-                <div class="ac-error-summary" role="alert">
+
+                <div class="ac-error-summary"
+                     role="alert">
+
                     {% for error in form.non_field_errors %}
                         <div>{{ error }}</div>
                     {% endfor %}
+
                 </div>
+
             {% elif form.errors %}
-                <div class="ac-error-summary" role="alert">
+
+                <div class="ac-error-summary"
+                     role="alert">
+
                     Please review the highlighted competencies.
+
                 </div>
+
             {% endif %}
 
             {% for hidden in form.hidden_fields %}
                 {{ hidden }}
             {% endfor %}
+
+            <!-- DYNAMIC COMPETENCY QUESTIONS -->
 
             {% for field in form.visible_fields %}
 
@@ -519,19 +606,25 @@
 
                     <span class="ac-question-number"
                           aria-hidden="true">
+
                         {{ forloop.counter|stringformat:"02d" }}
+
                     </span>
 
                     <div class="ac-question-content">
 
                         <strong class="ac-question-title"
                                 id="{{ field.auto_id }}_title">
+
                             {{ field.label }}
+
                         </strong>
 
                         <p class="ac-question-description"
                            id="{{ field.auto_id }}_helptext">
+
                             {{ field.help_text }}
+
                         </p>
 
                     </div>
@@ -559,14 +652,18 @@
                         </div>
 
                         {% if field.errors %}
+
                             <ul class="ac-errors"
                                 id="{{ field.auto_id }}_error">
 
                                 {% for error in field.errors %}
+
                                     <li>{{ error }}</li>
+
                                 {% endfor %}
 
                             </ul>
+
                         {% endif %}
 
                     </div>
@@ -576,22 +673,30 @@
             {% empty %}
 
                 <div class="ac-empty">
+
                     No competencies are currently available.
+
                 </div>
 
             {% endfor %}
 
+            <!-- FORM ACTIONS -->
+
             <footer class="ac-footer">
 
                 <span class="ac-footer-note">
+
                     All ratings are required.
+
                 </span>
 
                 <div class="ac-actions">
 
                     <a class="ac-button ac-button-secondary"
                        href="{% if attempt %}{% url 'assessment_detail' attempt.pk %}{% else %}{% url 'assessment_index' %}{% endif %}">
+
                         Cancel
+
                     </a>
 
                     <button type="submit"
@@ -599,9 +704,13 @@
                             {% if not form.visible_fields %}disabled{% endif %}>
 
                         {% if attempt %}
+
                             Save changes
+
                         {% else %}
+
                             Save self-assessment
+
                         {% endif %}
 
                     </button>
@@ -614,18 +723,35 @@
 
     </section>
 
+    <!-- ACADEMIC DISCLAIMER -->
+
     <p class="ac-disclaimer">
-        Self-assessment ratings are not official academic grades
-        or automated readiness predictions.
+
+        Results are advisory and based on your self-reported
+        competency ratings. They are not official academic grades,
+        objective measures of competency, or predictions of
+        academic performance.
+
     </p>
 
 </div>
 
+<!-- ASSESSMENT PROGRESS -->
+
 <script>
     (() => {
-        const form = document.getElementById("assessment-form");
-        const label = document.getElementById("assessment-progress");
-        const fill = document.getElementById("assessment-progress-fill");
+
+        const form = document.getElementById(
+            "assessment-form"
+        );
+
+        const label = document.getElementById(
+            "assessment-progress"
+        );
+
+        const fill = document.getElementById(
+            "assessment-progress-fill"
+        );
 
         if (!form || !label || !fill) {
             return;
@@ -636,10 +762,11 @@
         );
 
         function updateProgress() {
+
             const total = questions.length;
 
-            const answered = questions.filter(question =>
-                question.querySelector(
+            const answered = questions.filter(
+                question => question.querySelector(
                     'input[type="radio"]:checked'
                 )
             ).length;
@@ -652,11 +779,16 @@
                 `${answered} of ${total} answered`;
 
             fill.style.width = `${percentage}%`;
+
         }
 
-        form.addEventListener("change", updateProgress);
+        form.addEventListener(
+            "change",
+            updateProgress
+        );
 
         updateProgress();
+
     })();
 </script>
 

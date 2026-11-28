@@ -1,8 +1,18 @@
 
+from io import StringIO
+
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.http import QueryDict
 from django.test import TestCase
 from django.urls import reverse
+
+from accounts.models import StudentProfile
+
+from .eligibility import (
+    get_assessment_eligibility,
+    get_assessment_catalog,
+)
 
 from .forms import AssessmentForm
 
@@ -21,55 +31,92 @@ User = get_user_model()
 
 class AssessmentValidationTests(TestCase):
 
+    # =====================================================
+    # TEST DATA SETUP
+    # =====================================================
+
     @classmethod
     def setUpTestData(cls):
+
+        call_command(
+            "load_academic_catalog",
+            apply=True,
+            stdout=StringIO(),
+        )
+
+        call_command(
+            "load_competency_catalog",
+            apply=True,
+            stdout=StringIO(),
+        )
 
         cls.student = User.objects.create_user(
             username="validation_learner",
             email="learner-validation@example.test",
+            role="student",
         )
 
-        cls.program, _ = (
-            AcademicProgram.objects.get_or_create(
-                code="BSIT",
-                defaults={
-                    "name": (
-                        "Bachelor of Science in "
-                        "Information Technology"
-                    ),
-                },
-            )
+        cls.program = AcademicProgram.objects.get(
+            code="BSIT"
         )
 
-        cls.subject, _ = Subject.objects.get_or_create(
+        StudentProfile.objects.create(
+            user=cls.student,
             program=cls.program,
-            code="DB-FND",
-            defaults={
-                "name": "Database Foundations",
-            },
+            year_level=3,
         )
 
-        cls.competency = Competency.objects.create(
-            code="VALIDATION-DB-01",
-            name="Validation competency",
-            description="Demonstrate database fundamentals.",
-        )
-
-        cls.mapping = SubjectCompetency.objects.create(
-            subject=cls.subject,
-            competency=cls.competency,
+        eligibility = get_assessment_eligibility(
+            cls.student
         )
 
         cls.catalog = list(
-            SubjectCompetency.objects.filter(
-                subject=cls.subject
-            ).select_related("competency")
+            get_assessment_catalog(eligibility)
         )
+
+        if len(cls.catalog) != 8:
+            raise AssertionError(
+                "Expected eight IM1 competencies."
+            )
+
+        cls.subject = eligibility.subject
+
+        cls.mapping = cls.catalog[0]
+
+        cls.competency = cls.mapping.competency
 
         cls.ratings = {
             f"rating_{item.pk}": "3"
             for item in cls.catalog
         }
+
+        # Preserve a historical prototype mapping for
+        # testing backward-compatible assessment editing.
+
+        cls.legacy_subject, _ = (
+            Subject.objects.get_or_create(
+                program=cls.program,
+                code="DB-FND",
+                defaults={
+                    "name": "Database Foundations",
+                },
+            )
+        )
+
+        cls.legacy_competency = Competency.objects.create(
+            code="VALIDATION-DB-01",
+            name="Validation competency",
+            description="Demonstrate database fundamentals.",
+        )
+
+        cls.legacy_mapping = SubjectCompetency.objects.create(
+            subject=cls.legacy_subject,
+            competency=cls.legacy_competency,
+        )
+
+    # =====================================================
+    # TEST 01 | VALID ASSESSMENT FORM
+    # =====================================================
 
     def test_valid_assessment_form(self):
 
@@ -78,7 +125,14 @@ class AssessmentValidationTests(TestCase):
             competencies=self.catalog,
         )
 
-        self.assertTrue(form.is_valid(), form.errors)
+        self.assertTrue(
+            form.is_valid(),
+            form.errors,
+        )
+
+    # =====================================================
+    # TEST 02 | EMPTY CATALOG
+    # =====================================================
 
     def test_empty_catalog_rejected(self):
 
@@ -94,9 +148,14 @@ class AssessmentValidationTests(TestCase):
             "empty_catalog",
         )
 
+    # =====================================================
+    # TEST 03 | UNEXPECTED COMPETENCY
+    # =====================================================
+
     def test_unexpected_competency_rejected(self):
 
         data = self.ratings.copy()
+
         data["rating_invalid"] = "5"
 
         form = AssessmentForm(
@@ -111,14 +170,22 @@ class AssessmentValidationTests(TestCase):
             "unexpected_competency",
         )
 
+    # =====================================================
+    # TEST 04 | DUPLICATE RATING
+    # =====================================================
+
     def test_duplicate_rating_rejected(self):
 
         data = QueryDict("", mutable=True)
+
         data.update(self.ratings)
 
         field_name = f"rating_{self.mapping.pk}"
 
-        data.setlist(field_name, ["1", "5"])
+        data.setlist(
+            field_name,
+            ["1", "5"],
+        )
 
         form = AssessmentForm(
             data=data,
@@ -132,9 +199,14 @@ class AssessmentValidationTests(TestCase):
             "duplicate_rating",
         )
 
+    # =====================================================
+    # TEST 05 | FRACTIONAL RATING
+    # =====================================================
+
     def test_fractional_rating_rejected(self):
 
         data = self.ratings.copy()
+
         data[f"rating_{self.mapping.pk}"] = "3.5"
 
         form = AssessmentForm(
@@ -143,6 +215,10 @@ class AssessmentValidationTests(TestCase):
         )
 
         self.assertFalse(form.is_valid())
+
+    # =====================================================
+    # TEST 06 | INVALID FORM CANNOT GENERATE RESPONSES
+    # =====================================================
 
     def test_invalid_form_cannot_generate_responses(self):
 
@@ -159,32 +235,60 @@ class AssessmentValidationTests(TestCase):
 
             form.responses(attempt)
 
-        self.assertFalse(attempt.responses.exists())
+        self.assertFalse(
+            attempt.responses.exists()
+        )
+
+    # =====================================================
+    # TEST 07 | UNEXPECTED RATING DOES NOT CREATE RECORDS
+    # =====================================================
 
     def test_unexpected_rating_creates_no_assessment(self):
 
         self.client.force_login(self.student)
 
         data = self.ratings.copy()
+
         data["rating_invalid"] = "5"
 
         before = AssessmentSession.objects.count()
+
+        responses_before = AssessmentResponse.objects.count()
 
         response = self.client.post(
             reverse("assessment_create"),
             data,
         )
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.status_code,
+            200,
+        )
 
         self.assertTrue(
             response.context["form"].non_field_errors()
         )
 
         self.assertEqual(
+            response.context["form"]
+            .non_field_errors()
+            .as_data()[0].code,
+            "unexpected_competency",
+        )
+
+        self.assertEqual(
             AssessmentSession.objects.count(),
             before,
         )
+
+        self.assertEqual(
+            AssessmentResponse.objects.count(),
+            responses_before,
+        )
+
+    # =====================================================
+    # TEST 08 | DUPLICATE RATING DOES NOT CREATE RECORDS
+    # =====================================================
 
     def test_duplicate_rating_creates_no_assessment(self):
 
@@ -192,21 +296,43 @@ class AssessmentValidationTests(TestCase):
 
         data = self.ratings.copy()
 
-        data[f"rating_{self.mapping.pk}"] = ["1", "5"]
+        field_name = f"rating_{self.mapping.pk}"
+
+        data[field_name] = ["1", "5"]
 
         before = AssessmentSession.objects.count()
+
+        responses_before = AssessmentResponse.objects.count()
 
         response = self.client.post(
             reverse("assessment_create"),
             data,
         )
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.status_code,
+            200,
+        )
+
+        self.assertEqual(
+            response.context["form"]
+            .errors.as_data()[field_name][0].code,
+            "duplicate_rating",
+        )
 
         self.assertEqual(
             AssessmentSession.objects.count(),
             before,
         )
+
+        self.assertEqual(
+            AssessmentResponse.objects.count(),
+            responses_before,
+        )
+
+    # =====================================================
+    # TEST 09 | INVALID HISTORICAL ASSESSMENT EDIT
+    # =====================================================
 
     def test_invalid_edit_preserves_existing_responses(self):
 
@@ -218,7 +344,7 @@ class AssessmentValidationTests(TestCase):
 
         AssessmentResponse.objects.create(
             assessment=attempt,
-            subject_competency=self.mapping,
+            subject_competency=self.legacy_mapping,
             self_rating=3,
         )
 
@@ -232,11 +358,14 @@ class AssessmentValidationTests(TestCase):
                 args=[attempt.pk],
             ),
             {
-                f"rating_{self.mapping.pk}": "9",
+                f"rating_{self.legacy_mapping.pk}": "9",
             },
         )
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.status_code,
+            200,
+        )
 
         self.assertEqual(
             list(attempt.responses.values()),
@@ -245,7 +374,13 @@ class AssessmentValidationTests(TestCase):
 
         attempt.refresh_from_db()
 
-        self.assertIsNone(attempt.completed_at)
+        self.assertIsNone(
+            attempt.completed_at
+        )
+
+    # =====================================================
+    # TEST 10 | VALID RATING BOUNDARIES
+    # =====================================================
 
     def test_valid_rating_boundaries(self):
 

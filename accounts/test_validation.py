@@ -3,7 +3,10 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
+from assessments.models import AcademicProgram
+
 from .forms import RegistrationForm, ProfileForm
+from .models import StudentProfile
 
 
 User = get_user_model()
@@ -13,6 +16,10 @@ class AccountValidationTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
+
+        cls.program = AcademicProgram.objects.get(
+            code="BSIT"
+        )
 
         cls.existing = User.objects.create_user(
             username="validation_existing",
@@ -27,11 +34,17 @@ class AccountValidationTests(TestCase):
             "email": "new@example.test",
             "password1": "Validation-Test!9274",
             "password2": "Validation-Test!9274",
+            "program": str(self.program.pk),
+            "year_level": "3",
         }
 
         data.update(overrides)
 
         return data
+
+    # =====================================================
+    # 01 | REGISTRATION VALIDATION
+    # =====================================================
 
     def test_valid_registration(self):
 
@@ -49,6 +62,20 @@ class AccountValidationTests(TestCase):
 
         self.assertTrue(
             user.check_password("Validation-Test!9274")
+        )
+
+        profile = StudentProfile.objects.get(
+            user=user
+        )
+
+        self.assertEqual(
+            profile.program,
+            self.program,
+        )
+
+        self.assertEqual(
+            profile.year_level,
+            3,
         )
 
     def test_required_registration_email(self):
@@ -87,6 +114,10 @@ class AccountValidationTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn("email", form.errors)
 
+    # =====================================================
+    # 02 | ACCOUNT UNIQUENESS
+    # =====================================================
+
     def test_duplicate_username_case_insensitive(self):
 
         form = RegistrationForm(
@@ -124,6 +155,10 @@ class AccountValidationTests(TestCase):
             "new@example.test",
         )
 
+    # =====================================================
+    # 03 | PASSWORD VALIDATION
+    # =====================================================
+
     def test_password_mismatch(self):
 
         form = RegistrationForm(
@@ -147,9 +182,15 @@ class AccountValidationTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn("password2", form.errors)
 
+    # =====================================================
+    # 04 | REGISTRATION REQUEST HANDLING
+    # =====================================================
+
     def test_invalid_registration_creates_no_user(self):
 
         before = User.objects.count()
+
+        profiles_before = StudentProfile.objects.count()
 
         response = self.client.post(
             reverse("accounts:register"),
@@ -170,6 +211,11 @@ class AccountValidationTests(TestCase):
             before,
         )
 
+        self.assertEqual(
+            StudentProfile.objects.count(),
+            profiles_before,
+        )
+
     def test_valid_registration_redirects(self):
 
         response = self.client.post(
@@ -187,6 +233,36 @@ class AccountValidationTests(TestCase):
                 username="validation_new"
             ).exists()
         )
+
+        user = User.objects.get(
+            username="validation_new"
+        )
+
+        profile = StudentProfile.objects.get(
+            user=user
+        )
+
+        self.assertEqual(
+            profile.program,
+            self.program,
+        )
+
+        self.assertEqual(
+            profile.year_level,
+            3,
+        )
+
+        self.assertEqual(
+            user.role,
+            "student",
+        )
+
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+
+    # =====================================================
+    # 05 | PERSONAL PROFILE VALIDATION
+    # =====================================================
 
     def test_profile_accepts_own_email(self):
 
@@ -238,12 +314,23 @@ class AccountValidationTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn("email", form.errors)
 
+    # =====================================================
+    # 06 | DATABASE INTEGRITY
+    # =====================================================
+
     def test_invalid_profile_preserves_database(self):
 
         self.client.force_login(self.existing)
 
         original_name = self.existing.first_name
+        original_last_name = self.existing.last_name
         original_email = self.existing.email
+
+        academic_profile = StudentProfile.objects.create(
+            user=self.existing,
+            program=self.program,
+            year_level=2,
+        )
 
         response = self.client.post(
             reverse("accounts:edit_profile"),
@@ -251,12 +338,20 @@ class AccountValidationTests(TestCase):
                 "first_name": "Changed",
                 "last_name": "Example",
                 "email": "invalid-email",
+                "program": str(self.program.pk),
+                "year_level": "4",
             },
         )
 
         self.assertEqual(response.status_code, 200)
 
+        self.assertIn(
+            "email",
+            response.context["form"].errors,
+        )
+
         self.existing.refresh_from_db()
+        academic_profile.refresh_from_db()
 
         self.assertEqual(
             self.existing.first_name,
@@ -264,6 +359,28 @@ class AccountValidationTests(TestCase):
         )
 
         self.assertEqual(
+            self.existing.last_name,
+            original_last_name,
+        )
+
+        self.assertEqual(
             self.existing.email,
             original_email,
+        )
+
+        self.assertEqual(
+            academic_profile.program,
+            self.program,
+        )
+
+        self.assertEqual(
+            academic_profile.year_level,
+            2,
+        )
+
+        self.assertEqual(
+            StudentProfile.objects.filter(
+                user=self.existing
+            ).count(),
+            1,
         )

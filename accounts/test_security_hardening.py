@@ -3,7 +3,12 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from assessments.models import AssessmentSession
+from accounts.models import StudentProfile
+
+from assessments.models import (
+    AcademicProgram,
+    AssessmentSession,
+)
 
 
 User = get_user_model()
@@ -13,6 +18,10 @@ class SecurityHardeningTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
+
+        cls.program = AcademicProgram.objects.get(
+            code="BSIT"
+        )
 
         cls.student = User.objects.create_user(
             username="hardening_student",
@@ -40,7 +49,7 @@ class SecurityHardeningTests(TestCase):
         )
 
     # =====================================================
-    # CACHE PROTECTION
+    # 01 | CACHE PROTECTION
     # =====================================================
 
     def assert_private_response(self, response):
@@ -119,7 +128,7 @@ class SecurityHardeningTests(TestCase):
         )
 
     # =====================================================
-    # ROLE AUTHORIZATION
+    # 02 | ROLE AUTHORIZATION
     # =====================================================
 
     def test_administrator_cannot_access_history(self):
@@ -201,7 +210,7 @@ class SecurityHardeningTests(TestCase):
         )
 
     # =====================================================
-    # PROFILE VALIDATION
+    # 03 | PROFILE VALIDATION
     # =====================================================
 
     def test_duplicate_profile_email_rejected(self):
@@ -209,6 +218,13 @@ class SecurityHardeningTests(TestCase):
         self.client.force_login(self.student)
 
         original_email = self.student.email
+        original_name = self.student.first_name
+
+        profile = StudentProfile.objects.create(
+            user=self.student,
+            program=self.program,
+            year_level=2,
+        )
 
         response = self.client.post(
             reverse("accounts:edit_profile"),
@@ -216,6 +232,10 @@ class SecurityHardeningTests(TestCase):
                 "first_name": "Updated",
                 "last_name": "Student",
                 "email": self.other.email.upper(),
+
+                # Valid academic information
+                "program": str(self.program.pk),
+                "year_level": "3",
             },
         )
 
@@ -227,10 +247,29 @@ class SecurityHardeningTests(TestCase):
         )
 
         self.student.refresh_from_db()
+        profile.refresh_from_db()
 
         self.assertEqual(
             self.student.email,
             original_email,
+        )
+
+        self.assertEqual(
+            self.student.first_name,
+            original_name,
+        )
+
+        # Invalid personal information must not
+        # partially update the academic profile.
+
+        self.assertEqual(
+            profile.year_level,
+            2,
+        )
+
+        self.assertEqual(
+            profile.program,
+            self.program,
         )
 
     def test_profile_cannot_change_activation_status(self):
@@ -243,6 +282,12 @@ class SecurityHardeningTests(TestCase):
                 "first_name": "Updated",
                 "last_name": "Student",
                 "email": self.student.email,
+
+                # Required academic information
+                "program": str(self.program.pk),
+                "year_level": "3",
+
+                # Unauthorized account changes
                 "is_active": "false",
                 "role": "administrator",
                 "is_staff": "true",
@@ -260,12 +305,34 @@ class SecurityHardeningTests(TestCase):
         )
 
         self.assertTrue(self.student.is_active)
-        self.assertEqual(self.student.role, "student")
+
+        self.assertEqual(
+            self.student.role,
+            "student",
+        )
+
         self.assertFalse(self.student.is_staff)
         self.assertFalse(self.student.is_superuser)
 
+        # Legitimate academic information must
+        # still be saved successfully.
+
+        profile = StudentProfile.objects.get(
+            user=self.student
+        )
+
+        self.assertEqual(
+            profile.program,
+            self.program,
+        )
+
+        self.assertEqual(
+            profile.year_level,
+            3,
+        )
+
     # =====================================================
-    # CSRF PROTECTION
+    # 04 | CSRF PROTECTION
     # =====================================================
 
     def test_profile_update_requires_csrf(self):
@@ -276,22 +343,43 @@ class SecurityHardeningTests(TestCase):
 
         original_name = self.student.first_name
 
+        profile = StudentProfile.objects.create(
+            user=self.student,
+            program=self.program,
+            year_level=2,
+        )
+
         response = client.post(
             reverse("accounts:edit_profile"),
             {
                 "first_name": "Unauthorized",
                 "last_name": "Student",
                 "email": self.student.email,
+
+                # Valid academic information
+                "program": str(self.program.pk),
+                "year_level": "4",
             },
         )
 
         self.assertEqual(response.status_code, 403)
 
         self.student.refresh_from_db()
+        profile.refresh_from_db()
 
         self.assertEqual(
             self.student.first_name,
             original_name,
+        )
+
+        self.assertEqual(
+            profile.year_level,
+            2,
+        )
+
+        self.assertEqual(
+            profile.program,
+            self.program,
         )
 
     def test_assessment_creation_requires_csrf(self):
@@ -385,6 +473,8 @@ class SecurityHardeningTests(TestCase):
 
         before = User.objects.count()
 
+        profiles_before = StudentProfile.objects.count()
+
         response = client.post(
             reverse("accounts:register"),
             {
@@ -392,6 +482,10 @@ class SecurityHardeningTests(TestCase):
                 "email": "unauthorized@example.test",
                 "password1": "Security-Test!9274",
                 "password2": "Security-Test!9274",
+
+                # Valid academic information
+                "program": str(self.program.pk),
+                "year_level": "3",
             },
         )
 
@@ -402,8 +496,13 @@ class SecurityHardeningTests(TestCase):
             before,
         )
 
+        self.assertEqual(
+            StudentProfile.objects.count(),
+            profiles_before,
+        )
+
     # =====================================================
-    # HTTP METHOD RESTRICTIONS
+    # 05 | HTTP METHOD RESTRICTIONS
     # =====================================================
 
     def test_profile_rejects_post(self):

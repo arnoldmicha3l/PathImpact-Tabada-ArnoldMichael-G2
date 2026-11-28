@@ -17,6 +17,8 @@ from assessments.models import (
 )
 
 
+from accounts.models import StudentProfile
+
 User = get_user_model()
 
 
@@ -95,6 +97,155 @@ class Command(BaseCommand):
             ).filter(
                 Q(is_staff=True) | Q(is_superuser=True)
             ).count(),
+        )
+
+        # PHASE 14D.6 EXTENDED AUDIT
+
+        heading("01B | STUDENT ACADEMIC PROFILES")
+
+        check(
+            "Academic profiles assigned to non-students",
+            StudentProfile.objects.exclude(
+                user__role="student"
+            ).count(),
+        )
+
+        check(
+            "Invalid academic profile year levels",
+            StudentProfile.objects.exclude(
+                year_level__in=[1, 2, 3, 4]
+            ).count(),
+        )
+
+        check(
+            "Duplicate student academic profiles",
+            StudentProfile.objects.values("user_id")
+            .annotate(total=Count("pk"))
+            .filter(total__gt=1)
+            .count(),
+        )
+
+        incomplete_profiles = User.objects.filter(
+            role="student",
+            student_profile__isnull=True,
+        ).count()
+
+        self.stdout.write(
+            f"[INFO] Students without academic profiles: "
+            f"{incomplete_profiles}"
+        )
+
+        if incomplete_profiles:
+            self.stdout.write(
+                "Existing students may complete their "
+                "academic information through Edit profile."
+            )
+
+        heading("01C | IM1 REFERENCE CATALOG")
+
+        im1 = Subject.objects.filter(
+            program__code="BSIT",
+            code="CSIT226",
+        ).first()
+
+        check(
+            "Missing Information Management 1 subject",
+            int(im1 is None),
+        )
+
+        expected_competencies = {
+            f"IM1-{number:02d}"
+            for number in range(1, 9)
+        }
+
+        expected_successors = {
+            "CSIT321",
+            "CSIT327",
+            "CSITELEC1",
+            "IT317",
+            "IT365",
+            "ITFREEEL1",
+        }
+
+        actual_competencies = set()
+        actual_successors = set()
+        actual_impacts = set()
+
+        if im1 is not None:
+
+            actual_competencies = set(
+                SubjectCompetency.objects.filter(
+                    subject=im1
+                ).values_list(
+                    "competency__code",
+                    flat=True,
+                )
+            )
+
+            actual_successors = set(
+                SubjectPrerequisite.objects.filter(
+                    prerequisite=im1,
+                    successor__program_id=im1.program_id,
+                ).values_list(
+                    "successor__code",
+                    flat=True,
+                )
+            )
+
+            actual_impacts = set(
+                CompetencyImpact.objects.filter(
+                    prerequisite__prerequisite=im1,
+                    prerequisite__successor__program_id=im1.program_id,
+                    subject_competency__subject=im1,
+                ).values_list(
+                    "subject_competency__competency__code",
+                    "prerequisite__successor__code",
+                )
+            )
+
+        expected_impacts = {
+            (competency, successor)
+            for competency in expected_competencies
+            for successor in expected_successors
+        }
+
+        check(
+            "Missing configured IM1 competencies",
+            len(
+                expected_competencies
+                - actual_competencies
+            ),
+        )
+
+        check(
+            "Missing configured IM1 succeeding subjects",
+            len(
+                expected_successors
+                - actual_successors
+            ),
+        )
+
+        check(
+            "Missing configured IM1 competency impacts",
+            len(
+                expected_impacts
+                - actual_impacts
+            ),
+        )
+
+        self.stdout.write(
+            f"[INFO] IM1 competencies: "
+            f"{len(actual_competencies)}"
+        )
+
+        self.stdout.write(
+            f"[INFO] IM1 succeeding subjects: "
+            f"{len(actual_successors)}"
+        )
+
+        self.stdout.write(
+            f"[INFO] IM1 competency impacts: "
+            f"{len(actual_impacts)}"
         )
 
         heading("02 | ACADEMIC INTEGRITY")
@@ -269,6 +420,7 @@ class Command(BaseCommand):
 
         totals = [
             ("Accounts", User.objects.count()),
+            ("Student academic profiles", StudentProfile.objects.count()),
             ("Academic programs", AcademicProgram.objects.count()),
             ("Subjects", Subject.objects.count()),
             ("Assessments", AssessmentSession.objects.count()),

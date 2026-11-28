@@ -1,23 +1,20 @@
-from .result_services import generate_assessment_results
-
 
 from django.contrib import messages
-from django.views.decorators.cache import never_cache
-from accounts.access import student_required
 from django.db import transaction
 from django.db.models import Avg, Count
-
-from django.shortcuts import (
-    get_object_or_404,
-    redirect,
-    render,
-)
-
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import (
     require_safe,
     require_http_methods,
+)
+
+from accounts.access import student_required
+
+from .eligibility import (
+    get_assessment_eligibility,
+    get_assessment_catalog,
 )
 
 from .forms import AssessmentForm
@@ -29,13 +26,18 @@ from .models import (
     SubjectCompetency,
 )
 
+from .result_services import generate_assessment_results
+
+
+# =========================================================
+# 01 | ACCESS CONTROL
+# =========================================================
 
 def student_only(view):
     return never_cache(student_required(view))
 
 
 def own(request):
-
     return AssessmentSession.objects.filter(
         user=request.user
     )
@@ -50,6 +52,10 @@ def lock_academic_catalog():
         .values_list("pk", flat=True)
     )
 
+
+# =========================================================
+# 02 | ASSESSMENT HISTORY
+# =========================================================
 
 @student_only
 @require_safe
@@ -71,6 +77,10 @@ def index(request):
         },
     )
 
+
+# =========================================================
+# 03 | ASSESSMENT DETAILS
+# =========================================================
 
 @student_only
 @require_safe
@@ -113,6 +123,18 @@ def detail(request, pk):
         for rating in range(1, 6)
     ]
 
+    subjects = {
+        response.subject_competency.subject_id:
+        response.subject_competency.subject
+        for response in responses
+    }
+
+    assessment_subject = (
+        next(iter(subjects.values()))
+        if len(subjects) == 1
+        else None
+    )
+
     return render(
         request,
         "assessments/detail.html",
@@ -122,9 +144,14 @@ def detail(request, pk):
             "response_count": response_count,
             "average_rating": average_rating,
             "rating_distribution": rating_distribution,
+            "assessment_subject": assessment_subject,
         },
     )
 
+
+# =========================================================
+# 04 | CREATE AND UPDATE ASSESSMENTS
+# =========================================================
 
 @student_only
 @require_http_methods(["GET", "POST"])
@@ -159,23 +186,54 @@ def edit(request, pk=None):
         else {}
     )
 
-    catalog = SubjectCompetency.objects.select_related(
-        "competency",
-        "subject",
-    )
+    eligibility = None
 
-    if attempt:
+    # Preserve the original competency mappings
+    # when editing historical assessments.
 
-        catalog = catalog.filter(
-            pk__in=ratings
+    if attempt is not None:
+
+        catalog = (
+            SubjectCompetency.objects
+            .select_related(
+                "competency",
+                "subject",
+                "subject__program",
+            )
+            .filter(pk__in=ratings)
         )
 
     else:
 
-        catalog = catalog.filter(
-            subject__program__code="BSIT",
-            subject__code="DB-FND",
+        # New assessments require an eligible
+        # student academic profile.
+
+        eligibility = get_assessment_eligibility(
+            request.user
         )
+
+        if not eligibility.allowed:
+
+            return render(
+                request,
+                "assessments/assessment_unavailable.html",
+                {
+                    "eligibility": eligibility,
+                },
+                status=(
+                    403
+                    if request.method == "POST"
+                    else 200
+                ),
+            )
+
+        catalog = get_assessment_catalog(
+            eligibility
+        ).select_related(
+            "subject__program"
+        )
+
+    # Lock competency mappings before saving.
 
     if request.method == "POST":
 
@@ -184,6 +242,29 @@ def edit(request, pk=None):
         ).order_by("pk")
 
     catalog = list(catalog)
+
+    # Maintain consistent competency display order.
+
+    catalog.sort(
+        key=lambda mapping: (
+            mapping.subject.code,
+            mapping.competency.code,
+            mapping.pk,
+        )
+    )
+
+    subjects = {
+        mapping.subject_id: mapping.subject
+        for mapping in catalog
+    }
+
+    assessment_subject = (
+        next(iter(subjects.values()))
+        if len(subjects) == 1
+        else None
+    )
+
+    competency_count = len(catalog)
 
     form = AssessmentForm(
         request.POST
@@ -218,6 +299,9 @@ def edit(request, pk=None):
             form.responses(attempt)
         )
 
+        # Generate readiness and review recommendations
+        # within the same database transaction.
+
         generate_assessment_results(
             user=request.user,
             assessment_id=attempt.pk,
@@ -243,9 +327,16 @@ def edit(request, pk=None):
         {
             "form": form,
             "attempt": attempt,
+            "eligibility": eligibility,
+            "assessment_subject": assessment_subject,
+            "competency_count": competency_count,
         },
     )
 
+
+# =========================================================
+# 05 | DELETE ASSESSMENT
+# =========================================================
 
 @student_only
 @require_http_methods(["GET", "POST"])
@@ -271,7 +362,7 @@ def delete(request, pk):
 
         messages.success(
             request,
-            "Self-assessment deleted.",
+            "Self-assessment deleted successfully.",
         )
 
         return redirect(
