@@ -1,0 +1,1054 @@
+
+/* =========================================================
+   PATHIMPACT
+   PHASE 16E - ACADEMIC PATHWAY
+   ========================================================= */
+
+
+/* =========================================================
+   01 | WORKSPACE FOUNDATION
+   ========================================================= */
+
+.pathway-workspace {
+    --pathway-brand: #800020;
+    --pathway-brand-dark: #620019;
+    --pathway-brand-soft: #f8eef1;
+    --pathway-text: #171a21;
+    --pathway-muted: #69717d;
+    --pathway-border: #e3e5e9;
+    --pathway-surface: #ffffff;
+    --pathway-neutral: #f7f8fa;
+    --pathway-radius: 10px;
+
+    width: 100%;
+    min-width: 0;
+    color: var(--pathway-text);
+}
+
+.pathway-workspace *,
+.pathway-workspace *::before,
+.pathway-workspace *::after {
+    box-sizing: border-box;
+}
+
+.pathway-workspace svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.pathway-workspace a:focus-visible {
+    outline: 2px solid var(--pathway-brand);
+    outline-offset: 4px;
+}
+
+.pathway-workspace .pa-panel {
+    border-color: var(--pathway-border);
+    border-radius: var(--pathway-radius);
+    box-shadow: 0 2px 5px rgba(20, 25, 35, 0.025);
+}
+
+.pathway-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================================================
+   02 | PAGE HEADER
+   ========================================================= */
+
+.pathway-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.pathway-heading-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.pathway-heading h1 {
+    margin: 7px 0 8px;
+    color: var(--pathway-text);
+    font-size: clamp(24px, 2.5vw, 30px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+}
+
+.pathway-heading p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--pathway-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pathway-heading-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+
+/* =========================================================
+   03 | ACADEMIC PROGRAM OVERVIEW
+   ========================================================= */
+
+.pathway-program {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.pathway-program-main {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 18px;
+}
+
+.pathway-program-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px;
+    border: 1px solid #eddce2;
+    border-radius: 13px;
+    background: var(--pathway-brand-soft);
+    color: var(--pathway-brand);
+}
+
+.pathway-program-icon svg {
+    width: 33px;
+    height: 33px;
+}
+
+.pathway-program-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pathway-program-info h2 {
+    margin: 6px 0 10px;
+    color: var(--pathway-text);
+    font-size: clamp(18px, 2vw, 23px);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.4px;
+    overflow-wrap: anywhere;
+}
+
+.pathway-program-info p {
+    margin: 10px 0 0;
+    color: var(--pathway-muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.pathway-program-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.pathway-program-code {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: var(--pathway-brand-soft);
+    color: var(--pathway-brand);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pathway-year-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border: 1px solid var(--pathway-border);
+    border-radius: 5px;
+    background: var(--pathway-neutral);
+    color: #515966;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   04 | SUMMARY METRICS
+   ========================================================= */
+
+.pathway-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.pathway-metric {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--pathway-border);
+    border-radius: var(--pathway-radius);
+    background: var(--pathway-surface);
+    box-shadow: 0 2px 5px rgba(20, 25, 35, 0.025);
+}
+
+.pathway-metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pathway-metric-top > span {
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.pathway-metric-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    background: var(--pathway-brand-soft);
+    color: var(--pathway-brand);
+}
+
+.pathway-metric-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.pathway-metric > strong {
+    display: block;
+    margin: 14px 0 8px;
+    color: var(--pathway-brand);
+    font-size: 32px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.pathway-metric > small {
+    color: var(--pathway-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   05 | SECTION HEADINGS
+   ========================================================= */
+
+.pathway-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 28px 0 16px;
+    scroll-margin-top: 100px;
+}
+
+.pathway-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--pathway-text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+.pathway-section-heading p {
+    margin: 0;
+    color: var(--pathway-muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.pathway-section-heading .pa-text-link {
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   06 | YEAR NAVIGATION
+   ========================================================= */
+
+.pathway-year-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 18px;
+}
+
+.pathway-year-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 37px;
+    padding: 8px 12px;
+    border: 1px solid var(--pathway-border);
+    border-radius: 6px;
+    background: var(--pathway-surface);
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+.pathway-year-link:hover {
+    border-color: #cba5b2;
+    background: var(--pathway-brand-soft);
+    color: var(--pathway-brand);
+}
+
+.pathway-year-link > span {
+    min-width: 20px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #f0f1f4;
+    color: #646b76;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   07 | YEAR-LEVEL PANELS
+   ========================================================= */
+
+.pathway-year-panel {
+    margin-bottom: 18px;
+    scroll-margin-top: 100px;
+}
+
+.pathway-year-heading {
+    min-height: 82px;
+    padding: 17px 20px;
+}
+
+.pathway-year-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.pathway-year-number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    border-radius: 8px;
+    background: var(--pathway-brand-soft);
+    color: var(--pathway-brand);
+    font-size: 16px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.pathway-neutral-number {
+    background: var(--pathway-neutral);
+    color: var(--pathway-muted);
+}
+
+.pathway-year-title h2 {
+    margin: 0 0 4px;
+    color: var(--pathway-text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.pathway-year-title p {
+    margin: 0;
+    color: var(--pathway-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pathway-current-year {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border: 1px solid #e7cdd5;
+    border-radius: 5px;
+    background: var(--pathway-brand-soft);
+    color: var(--pathway-brand);
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   08 | CURRICULUM TABLES
+   ========================================================= */
+
+.pathway-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+
+.pathway-table {
+    width: 100%;
+    min-width: 590px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.pathway-table thead {
+    background: #f7f8fa;
+}
+
+.pathway-table th {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--pathway-border);
+    color: #69717d;
+    font-size: 11px;
+    font-weight: 650;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pathway-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #edf0f2;
+    color: #333b46;
+    font-size: 12px;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+.pathway-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pathway-table tbody tr:hover {
+    background: #fcfcfd;
+}
+
+.pathway-table th:first-child {
+    width: 19%;
+}
+
+.pathway-table th:nth-child(2) {
+    width: 45%;
+}
+
+.pathway-table th:nth-child(3) {
+    width: 26%;
+}
+
+.pathway-table th:last-child {
+    width: 10%;
+    text-align: center;
+}
+
+.pathway-subject-code {
+    color: var(--pathway-brand);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pathway-subject-name {
+    font-weight: 550;
+    overflow-wrap: anywhere;
+}
+
+.pathway-semester {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #f3f4f6;
+    color: #59616d;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.pathway-muted {
+    color: var(--pathway-muted);
+    font-size: 11px;
+}
+
+.pathway-table .pathway-units {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.pathway-inline-notice {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--pathway-border);
+    background: #fafafb;
+    color: var(--pathway-muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   09 | PREREQUISITE RELATIONSHIPS
+   ========================================================= */
+
+.pathway-relationships {
+    margin-bottom: 24px;
+}
+
+.pathway-relationship-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--pathway-border);
+    background: #fcfcfd;
+}
+
+.pathway-relationship-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--pathway-muted);
+    font-size: 11px;
+}
+
+.pathway-legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #bfc5ce;
+    border-radius: 3px;
+    background: #ffffff;
+}
+
+.pathway-legend-target {
+    border-color: #cba5b2;
+    background: var(--pathway-brand-soft);
+}
+
+.pathway-relationship-list {
+    padding: 6px 20px;
+}
+
+.pathway-relationship-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        44px
+        minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.pathway-relationship-row:last-child {
+    border-bottom: 0;
+}
+
+.pathway-node {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 105px;
+    padding: 16px;
+    border: 1px solid var(--pathway-border);
+    border-radius: 7px;
+    background: var(--pathway-surface);
+}
+
+.pathway-node small {
+    margin-bottom: 7px;
+    color: var(--pathway-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.pathway-node strong {
+    margin-bottom: 5px;
+    color: var(--pathway-text);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pathway-node span {
+    color: #626b77;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.pathway-node-target {
+    border-color: #e6cbd4;
+    background: #fcf7f9;
+}
+
+.pathway-node-target strong {
+    color: var(--pathway-brand);
+}
+
+.pathway-connector {
+    display: grid;
+    place-items: center;
+    color: #8d95a1;
+}
+
+.pathway-connector svg {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* =========================================================
+   10 | EMPTY STATES
+   ========================================================= */
+
+.pathway-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.pathway-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin-bottom: 19px;
+    border: 1px solid #eddce2;
+    border-radius: 15px;
+    background: var(--pathway-brand-soft);
+    color: var(--pathway-brand);
+}
+
+.pathway-empty-icon svg {
+    width: 31px;
+    height: 31px;
+}
+
+.pathway-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    background: var(--pathway-neutral);
+    color: var(--pathway-muted);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.pathway-empty h2,
+.pathway-empty h3 {
+    margin: 0 0 12px;
+    color: var(--pathway-text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+.pathway-empty p {
+    max-width: 510px;
+    margin: 0 0 9px;
+    color: var(--pathway-muted);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.pathway-empty-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.pathway-empty-compact {
+    min-height: 230px;
+    padding: 30px 20px;
+}
+
+.pathway-empty-compact .pathway-empty-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 15px;
+}
+
+.pathway-empty-compact .pathway-empty-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.pathway-empty-compact h3 {
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   11 | ACADEMIC ADVISORY NOTICE
+   ========================================================= */
+
+.pathway-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px 20px;
+    margin-top: 24px;
+    border: 1px solid var(--pathway-border);
+    border-radius: 8px;
+    background: #f8f9fb;
+}
+
+.pathway-disclaimer-icon {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    color: #747d8a;
+}
+
+.pathway-disclaimer-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.pathway-disclaimer strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #424b57;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pathway-disclaimer p {
+    margin: 0 0 5px;
+    color: #69717d;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+.pathway-disclaimer p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   12 | TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .pathway-heading {
+        align-items: flex-start;
+    }
+
+    .pathway-program {
+        align-items: flex-start;
+    }
+
+    .pathway-metrics {
+        gap: 12px;
+    }
+
+    .pathway-metric {
+        padding: 16px;
+    }
+
+    .pathway-metric-top {
+        align-items: flex-start;
+    }
+
+    .pathway-metric-top > span {
+        font-size: 11px;
+    }
+
+    .pathway-metric > strong {
+        font-size: 28px;
+    }
+
+}
+
+
+/* =========================================================
+   13 | SMALL TABLETS AND MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .pathway-heading {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .pathway-heading-actions {
+        width: 100%;
+    }
+
+    .pathway-heading-actions .pa-button {
+        flex: 1;
+    }
+
+    .pathway-program {
+        flex-direction: column;
+        gap: 18px;
+        padding: 19px;
+    }
+
+    .pathway-program > .pa-button {
+        width: 100%;
+    }
+
+    .pathway-program-main {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .pathway-program-icon {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+    }
+
+    .pathway-program-icon svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .pathway-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pathway-metric:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .pathway-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .pathway-year-heading {
+        padding: 15px;
+    }
+
+    .pathway-table th,
+    .pathway-table td {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .pathway-relationship-list {
+        padding: 4px 15px;
+    }
+
+    .pathway-relationship-row {
+        grid-template-columns:
+            minmax(0, 1fr)
+            25px
+            minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .pathway-node {
+        padding: 12px;
+    }
+
+    .pathway-node strong {
+        font-size: 13px;
+    }
+
+    .pathway-node span {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================================
+   14 | NARROW MOBILE SCREENS
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    .pathway-heading h1 {
+        font-size: 24px;
+    }
+
+    .pathway-heading-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pathway-metrics {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .pathway-metric:last-child {
+        grid-column: auto;
+    }
+
+    .pathway-metric {
+        padding: 16px;
+    }
+
+    .pathway-year-navigation {
+        gap: 6px;
+    }
+
+    .pathway-year-link {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+
+    .pathway-relationship-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .pathway-connector {
+        min-height: 22px;
+    }
+
+    .pathway-connector svg {
+        transform: rotate(90deg);
+    }
+
+    .pathway-node {
+        min-height: 90px;
+    }
+
+    .pathway-empty {
+        padding: 30px 18px;
+    }
+
+    .pathway-empty h2 {
+        font-size: 18px;
+    }
+
+    .pathway-empty-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pathway-disclaimer {
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   15 | ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pathway-workspace *,
+    .pathway-workspace *::before,
+    .pathway-workspace *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   16 | PRINT PRESENTATION
+   ========================================================= */
+
+@media print {
+
+    .pathway-heading-actions,
+    .pathway-year-navigation,
+    .pathway-section-heading .pa-text-link,
+    .pathway-program > .pa-button,
+    .pathway-empty-actions {
+        display: none !important;
+    }
+
+    .pathway-workspace {
+        color: #000000;
+    }
+
+    .pathway-workspace .pa-panel,
+    .pathway-metric {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .pathway-table {
+        min-width: 0;
+    }
+
+    .pathway-table-scroll {
+        overflow: visible;
+    }
+
+    .pathway-relationship-row {
+        break-inside: avoid;
+    }
+
+    .pathway-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pathway-metric:last-child {
+        grid-column: auto;
+    }
+
+}

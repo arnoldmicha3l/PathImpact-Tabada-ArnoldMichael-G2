@@ -143,7 +143,7 @@ class AssessmentTests(TestCase):
 
         create_url = reverse("assessment_create")
 
-        create_page = self.client.get(create_url)
+        create_page = self.client.get(create_url, {"subject": get_assessment_eligibility(self.student).subject.pk})
 
         self.assertEqual(
             create_page.status_code,
@@ -169,7 +169,7 @@ class AssessmentTests(TestCase):
 
         response = self.client.post(
             create_url,
-            self.ratings,
+            {**(self.ratings), "subject": get_assessment_eligibility(self.student).subject.pk},
             follow=True,
         )
 
@@ -493,7 +493,7 @@ class AssessmentTests(TestCase):
 
         missing_response = self.client.post(
             url,
-            values,
+            {**(values), "subject": get_assessment_eligibility(self.student).subject.pk},
         )
 
         self.assertEqual(
@@ -556,7 +556,7 @@ class AssessmentTests(TestCase):
 
                 invalid_response = self.client.post(
                     url,
-                    invalid_values,
+                    {**(invalid_values), "subject": get_assessment_eligibility(self.student).subject.pk},
                 )
 
                 self.assertEqual(
@@ -783,3 +783,6 @@ class AssessmentTests(TestCase):
             attempt.responses.get().self_rating,
             2,
         )
+
+
+from .eligibility import get_assessment_eligibility

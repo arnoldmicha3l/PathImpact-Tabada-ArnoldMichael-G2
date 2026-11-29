@@ -64,7 +64,7 @@
                                 Assessment #{{ item.pk }}
                             </span>
                             <span class="pa-table-subtitle">
-                                Competency self-assessment
+                                {{ item.subject_label|default:"Competency self-assessment" }}
                             </span>
                         </td>
 

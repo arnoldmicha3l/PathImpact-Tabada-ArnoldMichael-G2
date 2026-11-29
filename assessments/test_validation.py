@@ -257,7 +257,7 @@ class AssessmentValidationTests(TestCase):
 
         response = self.client.post(
             reverse("assessment_create"),
-            data,
+            {**(data), "subject": get_assessment_eligibility(self.student).subject.pk},
         )
 
         self.assertEqual(
@@ -306,7 +306,7 @@ class AssessmentValidationTests(TestCase):
 
         response = self.client.post(
             reverse("assessment_create"),
-            data,
+            {**(data), "subject": get_assessment_eligibility(self.student).subject.pk},
         )
 
         self.assertEqual(
@@ -400,3 +400,6 @@ class AssessmentValidationTests(TestCase):
                     form.is_valid(),
                     form.errors,
                 )
+
+
+from .eligibility import get_assessment_eligibility

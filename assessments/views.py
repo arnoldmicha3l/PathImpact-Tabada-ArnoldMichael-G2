@@ -1,8 +1,12 @@
-
 from django.contrib import messages
 from django.db import transaction
 from django.db.models import Avg, Count
-from django.shortcuts import get_object_or_404, redirect, render
+from django.http import Http404
+from django.shortcuts import (
+    get_object_or_404,
+    redirect,
+    render,
+)
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import (
@@ -13,6 +17,7 @@ from django.views.decorators.http import (
 from accounts.access import student_required
 
 from .eligibility import (
+    available_subjects,
     get_assessment_eligibility,
     get_assessment_catalog,
 )
@@ -29,17 +34,21 @@ from .models import (
 from .result_services import generate_assessment_results
 
 
-# =========================================================
-# 01 | ACCESS CONTROL
-# =========================================================
+# =====================================================
+# ACCESS CONTROL
+# =====================================================
 
 def student_only(view):
-    return never_cache(student_required(view))
+
+    return never_cache(
+        student_required(view)
+    )
 
 
 def own(request):
+
     return AssessmentSession.objects.filter(
-        user=request.user
+        user=request.user,
     )
 
 
@@ -53,21 +62,95 @@ def lock_academic_catalog():
     )
 
 
-# =========================================================
-# 02 | ASSESSMENT HISTORY
-# =========================================================
+# =====================================================
+# SUBJECT SELECTION
+# =====================================================
+
+def selected_subject_id(request):
+
+    source = (
+        request.POST
+        if request.method == "POST"
+        else request.GET
+    )
+
+    values = source.getlist("subject")
+
+    if len(values) > 1:
+
+        raise Http404(
+            "Invalid subject selection."
+        )
+
+    if not values or values[0] == "":
+
+        return None
+
+    value = values[0]
+
+    if (
+        not value.isascii()
+        or not value.isdecimal()
+        or len(value) > 18
+    ):
+
+        raise Http404(
+            "Subject not found."
+        )
+
+    identifier = int(value)
+
+    if identifier <= 0:
+
+        raise Http404(
+            "Subject not found."
+        )
+
+    return identifier
+
+
+# =====================================================
+# ASSESSMENT HISTORY
+# =====================================================
 
 @student_only
 @require_safe
 def index(request):
 
-    items = own(request).annotate(
-        average_rating=Avg("responses__self_rating"),
-        response_count=Count("responses"),
-    ).order_by(
-        "-started_at",
-        "-pk",
+    items = list(
+        own(request)
+        .annotate(
+            average_rating=Avg(
+                "responses__self_rating"
+            ),
+            response_count=Count(
+                "responses"
+            ),
+        )
+        .prefetch_related(
+            "responses__subject_competency__subject"
+        )
+        .order_by(
+            "-started_at",
+            "-pk",
+        )
     )
+
+    for item in items:
+
+        subjects = {
+            response.subject_competency.subject_id:
+            response.subject_competency.subject
+            for response in item.responses.all()
+        }
+
+        item.subject_label = ", ".join(
+            f"{subject.code} - {subject.name}"
+            for subject in sorted(
+                subjects.values(),
+                key=lambda subject: subject.code,
+            )
+        )
 
     return render(
         request,
@@ -78,9 +161,9 @@ def index(request):
     )
 
 
-# =========================================================
-# 03 | ASSESSMENT DETAILS
-# =========================================================
+# =====================================================
+# ASSESSMENT DETAILS
+# =====================================================
 
 @student_only
 @require_safe
@@ -92,10 +175,12 @@ def detail(request, pk):
     )
 
     responses = list(
-        attempt.responses.select_related(
+        attempt.responses
+        .select_related(
             "subject_competency__competency",
             "subject_competency__subject",
-        ).order_by(
+        )
+        .order_by(
             "subject_competency__subject__code",
             "subject_competency__competency__code",
         )
@@ -149,9 +234,9 @@ def detail(request, pk):
     )
 
 
-# =========================================================
-# 04 | CREATE AND UPDATE ASSESSMENTS
-# =========================================================
+# =====================================================
+# CREATE AND UPDATE ASSESSMENTS
+# =====================================================
 
 @student_only
 @require_http_methods(["GET", "POST"])
@@ -188,9 +273,6 @@ def edit(request, pk=None):
 
     eligibility = None
 
-    # Preserve the original competency mappings
-    # when editing historical assessments.
-
     if attempt is not None:
 
         catalog = (
@@ -200,17 +282,40 @@ def edit(request, pk=None):
                 "subject",
                 "subject__program",
             )
-            .filter(pk__in=ratings)
+            .filter(
+                pk__in=ratings,
+            )
         )
 
     else:
 
-        # New assessments require an eligible
-        # student academic profile.
+        subject_id = selected_subject_id(request)
 
         eligibility = get_assessment_eligibility(
-            request.user
+            request.user,
+            subject_id,
         )
+
+        if eligibility.allowed and subject_id is None:
+
+            return render(
+                request,
+                "assessments/select_subject.html",
+                {
+                    "subjects": available_subjects(
+                        eligibility.profile,
+                    ),
+                    "profile": eligibility.profile,
+                    "selection_required": (
+                        request.method == "POST"
+                    ),
+                },
+                status=(
+                    400
+                    if request.method == "POST"
+                    else 200
+                ),
+            )
 
         if not eligibility.allowed:
 
@@ -228,12 +333,8 @@ def edit(request, pk=None):
             )
 
         catalog = get_assessment_catalog(
-            eligibility
-        ).select_related(
-            "subject__program"
+            eligibility,
         )
-
-    # Lock competency mappings before saving.
 
     if request.method == "POST":
 
@@ -242,8 +343,6 @@ def edit(request, pk=None):
         ).order_by("pk")
 
     catalog = list(catalog)
-
-    # Maintain consistent competency display order.
 
     catalog.sort(
         key=lambda mapping: (
@@ -264,8 +363,6 @@ def edit(request, pk=None):
         else None
     )
 
-    competency_count = len(catalog)
-
     form = AssessmentForm(
         request.POST
         if request.method == "POST"
@@ -276,7 +373,9 @@ def edit(request, pk=None):
 
     if request.method == "POST" and form.is_valid():
 
-        if attempt is None:
+        is_new = attempt is None
+
+        if is_new:
 
             attempt = AssessmentSession.objects.create(
                 user=request.user,
@@ -292,15 +391,12 @@ def edit(request, pk=None):
                 attempt.completed_at = timezone.now()
 
                 attempt.save(
-                    update_fields=["completed_at"]
+                    update_fields=["completed_at"],
                 )
 
         AssessmentResponse.objects.bulk_create(
-            form.responses(attempt)
+            form.responses(attempt),
         )
-
-        # Generate readiness and review recommendations
-        # within the same database transaction.
 
         generate_assessment_results(
             user=request.user,
@@ -311,7 +407,7 @@ def edit(request, pk=None):
             request,
             (
                 "Self-assessment saved."
-                if pk is None
+                if is_new
                 else "Self-assessment updated."
             ),
         )
@@ -327,16 +423,17 @@ def edit(request, pk=None):
         {
             "form": form,
             "attempt": attempt,
-            "eligibility": eligibility,
+            "catalog": catalog,
+            "competency_count": len(catalog),
             "assessment_subject": assessment_subject,
-            "competency_count": competency_count,
+            "eligibility": eligibility,
         },
     )
 
 
-# =========================================================
-# 05 | DELETE ASSESSMENT
-# =========================================================
+# =====================================================
+# DELETE ASSESSMENT
+# =====================================================
 
 @student_only
 @require_http_methods(["GET", "POST"])
@@ -362,11 +459,11 @@ def delete(request, pk):
 
         messages.success(
             request,
-            "Self-assessment deleted successfully.",
+            "Self-assessment deleted.",
         )
 
         return redirect(
-            "assessment_index"
+            "assessment_index",
         )
 
     return render(

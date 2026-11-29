@@ -677,6 +677,15 @@
 
             {% csrf_token %}
 
+            {% if not attempt and assessment_subject %}
+                <input
+                    type="hidden"
+                    name="subject"
+                    value="{{ assessment_subject.pk }}"
+                >
+            {% endif %}
+
+
             {% if form.non_field_errors %}
 
                 <div class="ac-error-summary"

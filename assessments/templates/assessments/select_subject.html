@@ -1,0 +1,530 @@
+﻿{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}
+Choose a Subject | PathImpact
+{% endblock %}
+
+{% block extra_head %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'accounts/academic_workspace.css' %}"
+>
+
+<link
+    rel="stylesheet"
+    href="{% static 'accounts/assessments.css' %}"
+>
+
+<style>
+
+.subject-selection {
+    --subject-maroon: #800020;
+    --subject-muted: #64748b;
+    --subject-border: #e5e7eb;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.subject-selection * {
+    box-sizing: border-box;
+}
+
+.subject-header {
+    margin-bottom: 26px;
+}
+
+.subject-eyebrow {
+    color: var(--subject-maroon);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.subject-header h1 {
+    margin: 10px 0;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #172033;
+}
+
+.subject-header p {
+    color: var(--subject-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 720px;
+}
+
+.subject-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.subject-summary-card {
+    background: #ffffff;
+    border: 1px solid var(--subject-border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.subject-summary-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--subject-muted);
+    margin-bottom: 10px;
+}
+
+.subject-summary-value {
+    display: block;
+    color: var(--subject-maroon);
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.subject-panel {
+    background: #ffffff;
+    border: 1px solid var(--subject-border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.subject-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+    border-bottom: 1px solid var(--subject-border);
+}
+
+.subject-toolbar h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #172033;
+}
+
+.subject-search {
+    width: min(100%, 340px);
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid var(--subject-border);
+    border-radius: 9px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.subject-search:focus {
+    border-color: var(--subject-maroon);
+    box-shadow: 0 0 0 3px rgba(128, 0, 32, .08);
+}
+
+.subject-table-wrapper {
+    overflow-x: auto;
+}
+
+.subject-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.subject-table th {
+    padding: 14px 20px;
+    background: #f8fafc;
+    color: var(--subject-muted);
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.subject-table td {
+    padding: 20px;
+    border-top: 1px solid var(--subject-border);
+    font-size: 13px;
+    vertical-align: middle;
+    color: #334155;
+}
+
+.subject-code {
+    display: block;
+    color: var(--subject-maroon);
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.subject-name {
+    display: block;
+    color: #172033;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.subject-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border-radius: 8px;
+    background: var(--subject-maroon);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.subject-action:hover {
+    background: #650019;
+}
+
+.subject-action:focus-visible {
+    outline: 3px solid #bd8392;
+    outline-offset: 3px;
+}
+
+.subject-note {
+    padding: 16px 20px;
+    margin-top: 20px;
+    border: 1px solid var(--subject-border);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--subject-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.subject-error {
+    padding: 15px 18px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fff7f7;
+    color: #991b1b;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.subject-empty {
+    text-align: center;
+    padding: 40px 20px !important;
+    color: var(--subject-muted);
+}
+
+@media (max-width: 700px) {
+
+    .subject-selection {
+        padding: 16px;
+    }
+
+    .subject-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .subject-search {
+        width: 100%;
+    }
+
+    .subject-table thead {
+        display: none;
+    }
+
+    .subject-table,
+    .subject-table tbody,
+    .subject-table tr,
+    .subject-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .subject-table tr {
+        padding: 14px;
+        border-bottom: 1px solid var(--subject-border);
+    }
+
+    .subject-table td {
+        border: 0;
+        padding: 7px;
+    }
+
+    .subject-table td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+        color: var(--subject-muted);
+    }
+
+    .subject-action {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<main class="subject-selection">
+
+    <header class="subject-header">
+
+        <div class="subject-eyebrow">
+            Student Workspace / Self-Assessment
+        </div>
+
+        <h1>Choose a subject</h1>
+
+        <p>
+            Select a subject to evaluate your current
+            competencies, identify learning gaps,
+            and understand your academic readiness.
+        </p>
+
+    </header>
+
+    {% if selection_required %}
+
+        <div class="subject-error" role="alert">
+
+            Please select a subject before submitting
+            an assessment.
+
+        </div>
+
+    {% endif %}
+
+    <section class="subject-summary">
+
+        <article class="subject-summary-card">
+
+            <span class="subject-summary-label">
+                Academic program
+            </span>
+
+            <strong class="subject-summary-value">
+                {{ profile.program.code }}
+            </strong>
+
+        </article>
+
+        <article class="subject-summary-card">
+
+            <span class="subject-summary-label">
+                Available assessments
+            </span>
+
+            <strong class="subject-summary-value">
+                {{ subjects|length }}
+            </strong>
+
+        </article>
+
+    </section>
+
+    <section class="subject-panel">
+
+        <div class="subject-toolbar">
+
+            <h2>Available subjects</h2>
+
+            <input
+                id="subject-search"
+                class="subject-search"
+                type="search"
+                placeholder="Search subject code or name..."
+                aria-label="Search available subjects"
+                autocomplete="off"
+            >
+
+        </div>
+
+        <div class="subject-table-wrapper">
+
+            <table class="subject-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Subject</th>
+
+                        <th scope="col">Year</th>
+
+                        <th scope="col">Semester</th>
+
+                        <th scope="col">Competencies</th>
+
+                        <th scope="col">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="subject-list">
+
+                    {% for subject in subjects %}
+
+                        <tr
+                            class="subject-row"
+                            data-search="{{ subject.code }} {{ subject.name }}"
+                        >
+
+                            <td>
+
+                                <span class="subject-code">
+                                    {{ subject.code }}
+                                </span>
+
+                                <span class="subject-name">
+                                    {{ subject.name }}
+                                </span>
+
+                            </td>
+
+                            <td data-label="Year">
+                                {{ subject.year_level|default:"Not specified" }}
+                            </td>
+
+                            <td data-label="Semester">
+                                {{ subject.semester|default:"Not specified" }}
+                            </td>
+
+                            <td data-label="Competencies">
+                                {{ subject.competency_count }}
+                            </td>
+
+                            <td>
+
+                                <a
+                                    class="subject-action"
+                                    href="{% url 'assessment_create' %}?subject={{ subject.pk }}"
+                                >
+                                    Start assessment
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="5"
+                                class="subject-empty"
+                            >
+
+                                No configured assessments are
+                                currently available for your
+                                academic program.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    <tr id="subject-no-results" hidden>
+
+                        <td
+                            colspan="5"
+                            class="subject-empty"
+                        >
+                            No matching subjects found.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <aside class="subject-note">
+
+        Only subjects with configured competency
+        mappings are available for self-assessment.
+
+        Your assessment results are intended to support
+        academic planning and personal learning.
+        They do not replace official academic grades.
+
+    </aside>
+
+</main>
+
+<script>
+
+(function () {
+
+    const input = document.getElementById(
+        "subject-search"
+    );
+
+    const rows = Array.from(
+        document.querySelectorAll(".subject-row")
+    );
+
+    const empty = document.getElementById(
+        "subject-no-results"
+    );
+
+    if (!input || !empty) {
+        return;
+    }
+
+    input.addEventListener("input", function () {
+
+        const query = input.value
+            .trim()
+            .toLowerCase();
+
+        let visible = 0;
+
+        rows.forEach(function (row) {
+
+            const value = (
+                row.dataset.search || ""
+            ).toLowerCase();
+
+            const matches = value.includes(query);
+
+            row.hidden = !matches;
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visible += 1;
+            }
+
+        });
+
+        empty.hidden = (
+            visible !== 0 || rows.length === 0
+        );
+
+    });
+
+})();
+
+</script>
+
+{% endblock %}

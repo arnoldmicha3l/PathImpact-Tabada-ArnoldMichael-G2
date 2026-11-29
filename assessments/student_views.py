@@ -10,6 +10,7 @@ from accounts.models import StudentProfile
 from .analysis_rules import DISCLAIMER
 from .analysis_services import analyze_assessment
 from .result_services import get_saved_assessment_results
+
 from .models import (
     Subject,
     SubjectPrerequisite,
@@ -54,8 +55,8 @@ WORKSPACES = {
     "pathway": {
         "title": "My Academic Pathway",
         "description": (
-            "Explore the configured academic subjects "
-            "and prerequisite relationships."
+            "Explore your academic curriculum, subject "
+            "competencies and prerequisite relationships."
         ),
     },
 }
@@ -67,7 +68,9 @@ WORKSPACES = {
 
 def student_workspace(view):
 
-    return never_cache(student_required(view))
+    return never_cache(
+        student_required(view)
+    )
 
 
 # =========================================================
@@ -76,12 +79,16 @@ def student_workspace(view):
 
 def select_assessment(request):
 
-    assessments = AssessmentSession.objects.filter(
-        user=request.user,
-        completed_at__isnull=False,
-    ).order_by(
-        "-completed_at",
-        "-pk",
+    assessments = (
+        AssessmentSession.objects
+        .filter(
+            user=request.user,
+            completed_at__isnull=False,
+        )
+        .order_by(
+            "-completed_at",
+            "-pk",
+        )
     )
 
     selected = request.GET.get(
@@ -96,7 +103,10 @@ def select_assessment(request):
             or not selected.isdecimal()
             or len(selected) > 18
         ):
-            raise Http404("Assessment not found.")
+
+            raise Http404(
+                "Assessment not found."
+            )
 
         assessment = get_object_or_404(
             assessments,
@@ -118,7 +128,9 @@ def render_workspace(request, module):
 
     configuration = WORKSPACES[module]
 
-    assessments, assessment = select_assessment(request)
+    assessments, assessment = select_assessment(
+        request
+    )
 
     context = {
         "module": module,
@@ -238,38 +250,54 @@ def academic_pathway(request):
 
     subjects = Subject.objects.none()
 
-    relationships = SubjectPrerequisite.objects.none()
+    relationships = (
+        SubjectPrerequisite.objects.none()
+    )
 
     mapping_count = 0
 
     if program is not None:
 
-        subjects = Subject.objects.filter(
-            program=program,
-        ).exclude(
-            code="DB-FND",
-        ).order_by(
-            "year_level",
-            "semester",
-            "code",
+        subjects = (
+            Subject.objects
+            .filter(program=program)
+            .exclude(code="DB-FND")
+            .order_by(
+                "year_level",
+                "semester",
+                "code",
+            )
         )
 
         relationships = (
-            SubjectPrerequisite.objects.filter(
+            SubjectPrerequisite.objects
+            .filter(
                 prerequisite__program=program,
                 successor__program=program,
             )
-            .exclude(prerequisite__code="DB-FND")
-            .exclude(successor__code="DB-FND")
+            .exclude(
+                prerequisite__code="DB-FND"
+            )
+            .exclude(
+                successor__code="DB-FND"
+            )
             .select_related(
                 "prerequisite",
                 "successor",
             )
+            .order_by(
+                "prerequisite__code",
+                "successor__code",
+            )
         )
 
-        mapping_count = SubjectCompetency.objects.filter(
-            subject__in=subjects,
-        ).count()
+        mapping_count = (
+            SubjectCompetency.objects
+            .filter(
+                subject__in=subjects
+            )
+            .count()
+        )
 
     subject_records = list(subjects)
 
@@ -279,9 +307,11 @@ def academic_pathway(request):
 
     for subject in subject_records:
 
-        if subject.year_level is None:
+        if subject.year_level not in (1, 2, 3, 4):
 
-            unclassified_subjects.append(subject)
+            unclassified_subjects.append(
+                subject
+            )
 
         else:
 
@@ -314,9 +344,12 @@ def academic_pathway(request):
         "heading": configuration["title"],
         "description": configuration["description"],
         "profile": profile,
-        "profile_required": profile is None,
+        "profile_required": (
+            profile is None
+            or program is None
+        ),
         "program": program,
-        "subjects": subjects,
+        "subjects": subject_records,
         "subject_count": len(subject_records),
         "relationships": relationships,
         "relationship_count": relationships.count(),
