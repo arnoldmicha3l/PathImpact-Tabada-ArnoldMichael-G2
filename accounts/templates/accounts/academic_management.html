@@ -1,0 +1,902 @@
+﻿{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}Academic Management{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet"
+      href="{% static 'accounts/academic_management.css' %}?v=24b-1">
+{% endblock %}
+
+{% block content %}
+
+<main class="pam-workspace">
+
+    <header class="pam-header">
+
+        <div>
+
+            <span class="pam-eyebrow">
+                Administrator workspace
+            </span>
+
+            <h1>Academic Management</h1>
+
+            <p>
+                Monitor academic catalog coverage, manage
+                curriculum records and review configuration issues.
+            </p>
+
+        </div>
+
+        <a class="pam-button primary"
+           href="{% url 'accounts:academic_management_export' %}?{{ filter_query }}">
+
+            Export catalog CSV
+
+        </a>
+
+    </header>
+
+    <section class="pam-metrics"
+             aria-label="Academic catalog statistics">
+
+        <article>
+
+            <span>Academic programs</span>
+
+            <strong>{{ catalog.program_count }}</strong>
+
+            <small>Configured programs</small>
+
+        </article>
+
+        <article>
+
+            <span>Catalog subjects</span>
+
+            <strong>{{ catalog.subject_count }}</strong>
+
+            <small>Excluding legacy subjects</small>
+
+        </article>
+
+        <article>
+
+            <span>Competency mappings</span>
+
+            <strong>{{ catalog.mapping_count }}</strong>
+
+            <small>Subject-specific competencies</small>
+
+        </article>
+
+        <article>
+
+            <span>Prerequisites</span>
+
+            <strong>{{ catalog.relationship_count }}</strong>
+
+            <small>Academic relationships</small>
+
+        </article>
+
+        <article>
+
+            <span>Impact mappings</span>
+
+            <strong>{{ catalog.impact_count }}</strong>
+
+            <small>Configured competency impacts</small>
+
+        </article>
+
+        <article>
+
+            <span>Configuration issues</span>
+
+            <strong>{{ catalog.issue_count }}</strong>
+
+            <small>
+                {{ catalog.error_count }}
+                invalid configurations
+            </small>
+
+        </article>
+
+    </section>
+
+    <section class="pam-card">
+
+        <div class="pam-section-heading">
+
+            <div>
+
+                <h2>Manage academic records</h2>
+
+                <p>
+                    Access existing academic administration tools.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pam-module-grid">
+
+            <a href="{% url 'accounts:programs' %}">
+
+                <span class="pam-module-number">01</span>
+
+                <strong>Academic Programs</strong>
+
+                <small>
+                    Manage supported academic programs.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:subjects' %}">
+
+                <span class="pam-module-number">02</span>
+
+                <strong>Academic Subjects</strong>
+
+                <small>
+                    Manage subjects, units and year levels.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:competencies' %}">
+
+                <span class="pam-module-number">03</span>
+
+                <strong>Competencies</strong>
+
+                <small>
+                    Manage competency definitions.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:mappings' %}">
+
+                <span class="pam-module-number">04</span>
+
+                <strong>Competency Mappings</strong>
+
+                <small>
+                    Assign competencies to subjects.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:prerequisites' %}">
+
+                <span class="pam-module-number">05</span>
+
+                <strong>Prerequisite Relationships</strong>
+
+                <small>
+                    Configure academic subject dependencies.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:impacts' %}">
+
+                <span class="pam-module-number">06</span>
+
+                <strong>Competency Impacts</strong>
+
+                <small>
+                    Manage competency relevance weights.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:analysis_rules' %}">
+
+                <span class="pam-module-number">07</span>
+
+                <strong>Analysis Rules</strong>
+
+                <small>
+                    Review configured academic analysis rules.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:users' %}">
+
+                <span class="pam-module-number">08</span>
+
+                <strong>User Management</strong>
+
+                <small>
+                    Manage student and administrator accounts.
+                </small>
+
+            </a>
+
+            <a href="{% url 'accounts:assessment_reports' %}">
+
+                <span class="pam-module-number">09</span>
+
+                <strong>Assessment Reports</strong>
+
+                <small>
+                    Review available assessment reports.
+                </small>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="pam-card">
+
+        <div class="pam-section-heading">
+
+            <div>
+
+                <h2>Program configuration</h2>
+
+                <p>
+                    Review subject mappings and academic
+                    relationship coverage by program.
+                </p>
+
+            </div>
+
+            <a class="pam-button"
+               href="{% url 'accounts:program_create' %}">
+
+                Add program
+
+            </a>
+
+        </div>
+
+        <form method="get"
+              class="pam-filters">
+
+            <div class="pam-field search">
+
+                <label for="pam-search">
+                    Search programs
+                </label>
+
+                <input type="search"
+                       id="pam-search"
+                       name="q"
+                       value="{{ query }}"
+                       maxlength="150"
+                       placeholder="Program code or name">
+
+            </div>
+
+            <div class="pam-field">
+
+                <label for="pam-program">
+                    Academic program
+                </label>
+
+                <select id="pam-program"
+                        name="program">
+
+                    <option value="">
+                        All programs
+                    </option>
+
+                    {% for row in catalog.programs %}
+
+                        <option
+                            value="{{ row.program.pk }}"
+                            {% if selected_program == row.program.pk|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+
+                            {{ row.program.code }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="pam-field">
+
+                <label for="pam-status">
+                    Configuration status
+                </label>
+
+                <select id="pam-status"
+                        name="status">
+
+                    <option value="">
+                        All statuses
+                    </option>
+
+                    <option value="configured"
+                        {% if selected_status == "configured" %}
+                            selected
+                        {% endif %}>
+
+                        Configured
+
+                    </option>
+
+                    <option value="review"
+                        {% if selected_status == "review" %}
+                            selected
+                        {% endif %}>
+
+                        Review required
+
+                    </option>
+
+                    <option value="empty"
+                        {% if selected_status == "empty" %}
+                            selected
+                        {% endif %}>
+
+                        No subjects
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="pam-field">
+
+                <label for="pam-category">
+                    Issue category
+                </label>
+
+                <select id="pam-category"
+                        name="category">
+
+                    <option value="">
+                        All categories
+                    </option>
+
+                    <option value="subject"
+                        {% if selected_category == "subject" %}
+                            selected
+                        {% endif %}>
+
+                        Subjects
+
+                    </option>
+
+                    <option value="mapping"
+                        {% if selected_category == "mapping" %}
+                            selected
+                        {% endif %}>
+
+                        Competency mappings
+
+                    </option>
+
+                    <option value="prerequisite"
+                        {% if selected_category == "prerequisite" %}
+                            selected
+                        {% endif %}>
+
+                        Prerequisites
+
+                    </option>
+
+                    <option value="impact"
+                        {% if selected_category == "impact" %}
+                            selected
+                        {% endif %}>
+
+                        Competency impacts
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit"
+                    class="pam-button primary">
+
+                Apply filters
+
+            </button>
+
+            <a class="pam-button"
+               href="{% url 'accounts:academic_management' %}">
+
+                Clear
+
+            </a>
+
+        </form>
+
+        <div class="pam-table-wrap">
+
+            <table class="pam-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Academic program</th>
+
+                        <th>Subjects</th>
+
+                        <th>Mapping coverage</th>
+
+                        <th>Prerequisites</th>
+
+                        <th>Configured links</th>
+
+                        <th>Issues</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in rows %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong class="pam-code">
+                                    {{ row.program.code }}
+                                </strong>
+
+                                <span class="pam-subtitle">
+                                    {{ row.program.name }}
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {{ row.subject_count }}
+                            </td>
+
+                            <td>
+
+                                <div class="pam-coverage">
+
+                                    <strong>
+                                        {{ row.mapping_coverage }}%
+                                    </strong>
+
+                                    <progress
+                                        max="100"
+                                        value="{{ row.mapping_coverage }}"
+                                        aria-label="{{ row.program.code }} mapping coverage">
+                                    </progress>
+
+                                    <small>
+                                        {{ row.mapped_count }}
+                                        / {{ row.subject_count }}
+                                    </small>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                {{ row.relationship_count }}
+                            </td>
+
+                            <td>
+
+                                {{ row.configured_relationship_count }}
+                                / {{ row.relationship_count }}
+
+                            </td>
+
+                            <td>
+                                {{ row.issue_count }}
+                            </td>
+
+                            <td>
+
+                                {% if row.status == "configured" %}
+
+                                    <span class="pam-status configured">
+                                        Configured
+                                    </span>
+
+                                {% elif row.status == "empty" %}
+
+                                    <span class="pam-status empty">
+                                        No subjects
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="pam-status review">
+                                        Review required
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a class="pam-link"
+                                   href="{% url 'accounts:subjects' %}?program={{ row.program.pk }}">
+
+                                    View subjects
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                No matching academic programs.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="pam-card">
+
+        <div class="pam-section-heading">
+
+            <div>
+
+                <h2>Curriculum coverage details</h2>
+
+                <p>
+                    Expand a program to inspect year-level
+                    configuration and impact coverage.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pam-detail-list">
+
+            {% for row in rows %}
+
+                <details class="pam-program-detail">
+
+                    <summary>
+
+                        <strong>{{ row.program.code }}</strong>
+
+                        <span>{{ row.program.name }}</span>
+
+                    </summary>
+
+                    <div class="pam-detail-body">
+
+                        {% if row.curriculum %}
+
+                            <p class="pam-note">
+
+                                BSIT reference curriculum:
+                                54 curriculum slots,
+                                24 elective alternatives
+                                and 161 required units.
+
+                                Catalog entries and required
+                                graduation subjects are counted
+                                separately.
+
+                            </p>
+
+                        {% else %}
+
+                            <p class="pam-note">
+
+                                This program is not linked to
+                                the official BSIT reference curriculum.
+                                Verify its curriculum source independently.
+
+                            </p>
+
+                        {% endif %}
+
+                        <div class="pam-year-grid">
+
+                            {% for year in row.years %}
+
+                                <article>
+
+                                    <span>Year {{ year.year }}</span>
+
+                                    <strong>
+                                        {{ year.mapped_count }}
+                                        / {{ year.subject_count }}
+                                    </strong>
+
+                                    <small>
+                                        Subjects with mappings
+                                    </small>
+
+                                </article>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="pam-detail-stats">
+
+                            <div>
+
+                                <span>
+                                    Competency mappings
+                                </span>
+
+                                <strong>
+                                    {{ row.mapping_count }}
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Valid impact mappings
+                                </span>
+
+                                <strong>
+                                    {{ row.valid_impact_count }}
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Possible impact coverage
+                                </span>
+
+                                <strong>
+                                    {{ row.impact_coverage }}%
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Unclassified subjects
+                                </span>
+
+                                <strong>
+                                    {{ row.unclassified_count }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="pam-actions">
+
+                            <a class="pam-button"
+                               href="{% url 'accounts:program_edit' row.program.pk %}">
+
+                                Edit program
+
+                            </a>
+
+                            <a class="pam-button"
+                               href="{% url 'accounts:subjects' %}?program={{ row.program.pk }}">
+
+                                Manage subjects
+
+                            </a>
+
+                            <a class="pam-button"
+                               href="{% url 'accounts:mappings' %}">
+
+                                Manage mappings
+
+                            </a>
+
+                            <a class="pam-button"
+                               href="{% url 'accounts:impacts' %}">
+
+                                Manage impacts
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+            {% empty %}
+
+                <div class="pam-empty">
+                    No program details available.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="pam-card"
+             id="configuration-issues">
+
+        <div class="pam-section-heading">
+
+            <div>
+
+                <h2>Configuration review queue</h2>
+
+                <p>
+                    {{ visible_issue_count }}
+                    issues match your current filters.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pam-issue-list">
+
+            {% for issue in issue_page %}
+
+                <article class="pam-issue">
+
+                    <div class="pam-issue-content">
+
+                        <div class="pam-issue-labels">
+
+                            <span class="pam-code">
+                                {{ issue.code }}
+                            </span>
+
+                            {% if issue.severity == "error" %}
+
+                                <span class="pam-status error">
+                                    Invalid configuration
+                                </span>
+
+                            {% else %}
+
+                                <span class="pam-status review">
+                                    Review required
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <h3>{{ issue.title }}</h3>
+
+                        <p>{{ issue.description }}</p>
+
+                    </div>
+
+                    {% if issue.record_id %}
+
+                        <a class="pam-button"
+                           href="{% url issue.route issue.record_id %}">
+
+                            Review record
+
+                        </a>
+
+                    {% else %}
+
+                        <a class="pam-button"
+                           href="{% url issue.route %}">
+
+                            Configure
+
+                        </a>
+
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="pam-empty">
+
+                    <strong>
+                        No matching configuration issues
+                    </strong>
+
+                    <p>
+                        This does not establish official
+                        curriculum approval or academic validity.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if issue_page.paginator.num_pages > 1 %}
+
+            <nav class="pam-pagination"
+                 aria-label="Configuration issue pages">
+
+                {% if issue_page.has_previous %}
+
+                    <a class="pam-button"
+                       href="?{{ filter_query }}&amp;page={{ issue_page.previous_page_number }}#configuration-issues">
+
+                        Previous
+
+                    </a>
+
+                {% endif %}
+
+                <span>
+
+                    Page {{ issue_page.number }}
+                    of {{ issue_page.paginator.num_pages }}
+
+                </span>
+
+                {% if issue_page.has_next %}
+
+                    <a class="pam-button"
+                       href="?{{ filter_query }}&amp;page={{ issue_page.next_page_number }}#configuration-issues">
+
+                        Next
+
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        {% endif %}
+
+    </section>
+
+    <footer class="pam-footer">
+
+        Configuration coverage is a technical monitoring
+        indicator. It does not establish academic accreditation,
+        curriculum approval or the educational validity of
+        competency impact weights. Not every possible competency
+        impact is necessarily academically appropriate.
+
+    </footer>
+
+</main>
+
+{% endblock %}

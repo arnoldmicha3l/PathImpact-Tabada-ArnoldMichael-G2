@@ -1,0 +1,64 @@
+﻿{% load curriculum_tags %}
+
+{% with meta=subject|curriculum_metadata %}
+{% if meta %}
+
+<div class="pi-curriculum-meta">
+
+    {% if meta.kind == "required" %}
+
+        <span class="pi-curriculum-label">
+            Required subject
+        </span>
+
+    {% elif meta.kind == "elective_slot" %}
+
+        <span class="pi-curriculum-label pi-elective-slot">
+            Elective slot
+        </span>
+
+        <details class="pi-elective-options">
+
+            <summary>
+                {{ meta.alternatives|length }} available alternatives
+            </summary>
+
+            <div class="pi-elective-list">
+
+                {% for alternative in meta.alternatives %}
+
+                    <div>
+                        <strong>{{ alternative.code }}</strong>
+                        <span>{{ alternative.name }}</span>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </details>
+
+    {% elif meta.kind == "elective_alternative" %}
+
+        <span class="pi-curriculum-label pi-elective-option">
+            Elective alternative
+        </span>
+
+        <small>
+            Option under {{ meta.group }}
+        </small>
+
+    {% endif %}
+
+    {% if meta.year_requirement %}
+
+        <small class="pi-year-requirement">
+            Academic requirement: {{ meta.year_requirement }}
+        </small>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+{% endwith %}

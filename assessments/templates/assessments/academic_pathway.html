@@ -1,0 +1,905 @@
+
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}{{ heading }}{% endblock %}
+
+{% block extra_head %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/academic_workspace.css' %}?v=13">
+
+<link rel="stylesheet"
+      href="{% static 'accounts/academic_pathway.css' %}?v=16e">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="pa-workspace pathway-workspace">
+
+    <!-- PAGE HEADER -->
+
+    <header class="pa-heading pathway-heading">
+
+        <div class="pathway-heading-content">
+
+            <div class="pa-eyebrow">
+                Student workspace / Academic planning
+            </div>
+
+            <h1>{{ heading }}</h1>
+
+            <p>
+                Explore your academic curriculum, subject
+                competencies, and prerequisite relationships.
+            </p>
+
+        </div>
+
+        <div class="pathway-heading-actions">
+
+            <a class="pa-button pa-secondary"
+               href="{% url 'accounts:student_dashboard' %}">
+                Dashboard
+            </a>
+
+            {% if not profile_required %}
+
+                <a class="pa-button pa-primary"
+                   href="{% url 'assessment_create' %}">
+                    + New assessment
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+    {% if profile_required %}
+
+        <!-- MISSING ACADEMIC PROFILE -->
+
+        <section class="pa-panel pathway-empty">
+
+            <div class="pathway-empty-icon"
+                 aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="12" cy="8" r="4"/>
+
+                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                </svg>
+
+            </div>
+
+            <span class="pathway-status">
+                Profile required
+            </span>
+
+            <h2>Complete your academic profile</h2>
+
+            <p>
+                Your academic program and year level are
+                required to display the appropriate curriculum.
+            </p>
+
+            <p>
+                Update your profile to access your personalized
+                academic pathway.
+            </p>
+
+            <div class="pathway-empty-actions">
+
+                <a class="pa-button pa-primary"
+                   href="{% url 'accounts:edit_profile' %}">
+                    Complete academic profile
+                </a>
+
+                <a class="pa-button pa-secondary"
+                   href="{% url 'accounts:student_dashboard' %}">
+                    Return to dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+    {% elif program %}
+
+        <!-- ACADEMIC PROGRAM OVERVIEW -->
+
+        <section class="pa-panel pathway-program">
+
+            <div class="pathway-program-main">
+
+                <div class="pathway-program-icon"
+                     aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m2 10 10-5 10 5-10 5z"/>
+
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+
+                        <path d="M22 10v6"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="pathway-program-info">
+
+                    <span class="pa-eyebrow">
+                        Your academic program
+                    </span>
+
+                    <h2>{{ program.name }}</h2>
+
+                    <div class="pathway-program-meta">
+
+                        <span class="pathway-program-code">
+                            {{ program.code }}
+                        </span>
+
+                        {% if profile %}
+
+                            <span class="pathway-year-label">
+                                {{ profile.get_year_level_display }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <p>
+                        Curriculum information based on your
+                        registered academic program.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a class="pa-button pa-secondary"
+               href="{% url 'accounts:profile' %}">
+                View academic profile
+            </a>
+
+        </section>
+
+        <!-- SUMMARY METRICS -->
+
+        <div class="pa-metrics pathway-metrics">
+
+            <article class="pa-metric pathway-metric">
+
+                <div class="pathway-metric-top">
+
+                    <span>Configured subjects</span>
+
+                    <div class="pathway-metric-icon"
+                         aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2z"/>
+
+                            <path d="M4 17h16M8 7h8M8 11h6"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong>{{ subject_count }}</strong>
+
+                <small>
+                    Academic reference records
+                </small>
+
+            </article>
+
+            <article class="pa-metric pathway-metric">
+
+                <div class="pathway-metric-top">
+
+                    <span>Prerequisite relationships</span>
+
+                    <div class="pathway-metric-icon"
+                         aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <rect x="3" y="3"
+                                  width="6" height="6" rx="1"/>
+
+                            <rect x="15" y="15"
+                                  width="6" height="6" rx="1"/>
+
+                            <path d="M9 6h9v9"/>
+
+                            <path d="m15 12 3 3 3-3"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong>{{ relationship_count }}</strong>
+
+                <small>
+                    Defined subject connections
+                </small>
+
+            </article>
+
+            <article class="pa-metric pathway-metric">
+
+                <div class="pathway-metric-top">
+
+                    <span>Competency mappings</span>
+
+                    <div class="pathway-metric-icon"
+                         aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <rect x="3" y="3"
+                                  width="18" height="18" rx="3"/>
+
+                            <path d="m7 12 3 3 7-7"/>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+                <strong>{{ mapping_count }}</strong>
+
+                <small>
+                    Configured subject competencies
+                </small>
+
+            </article>
+
+        </div>
+
+        {% if subjects %}
+
+            <!-- CURRICULUM SECTION -->
+
+            <div class="pathway-section-heading"
+                 id="curriculum">
+
+                <div>
+
+                    <h2>Academic curriculum</h2>
+
+                    <p>
+                        Configured subjects organized by
+                        academic year and semester.
+                    </p>
+
+                </div>
+
+                <a class="pa-text-link"
+                   href="#prerequisites">
+                    View prerequisites &darr;
+                </a>
+
+            </div>
+
+            <!-- YEAR NAVIGATION -->
+
+            <nav class="pathway-year-navigation"
+                 aria-label="Curriculum year levels">
+
+                {% for group in year_groups %}
+
+                    <a href="#year-{{ group.year }}"
+                       class="pathway-year-link">
+
+                        {{ group.label }}
+
+                        <span>
+                            {{ group.subjects|length }}
+                        </span>
+
+                    </a>
+
+                {% endfor %}
+
+                {% if unclassified_subjects %}
+
+                    <a href="#unclassified"
+                       class="pathway-year-link">
+
+                        Unclassified
+
+                        <span>
+                            {{ unclassified_subjects|length }}
+                        </span>
+
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+            <!-- SUBJECTS BY YEAR -->
+
+            {% for group in year_groups %}
+
+                <section class="pa-panel pathway-year-panel"
+                         id="year-{{ group.year }}">
+
+                    <div class="pa-panel-heading
+                                pathway-year-heading">
+
+                        <div class="pathway-year-title">
+
+                            <div class="pathway-year-number"
+                                 aria-hidden="true">
+
+                                0{{ group.year }}
+
+                            </div>
+
+                            <div>
+
+                                <h2>{{ group.label }}</h2>
+
+                                <p>
+                                    {{ group.subjects|length }}
+                                    configured subject{{ group.subjects|length|pluralize }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        {% if profile.year_level == group.year %}
+
+                            <span class="pathway-current-year">
+                                Your current year
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="pa-table-scroll
+                                pathway-table-scroll">
+
+                        <table class="pa-table pathway-table">
+
+                            <caption class="pathway-sr-only">
+                                Subjects for {{ group.label }}
+                            </caption>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Subject code
+                                    </th>
+
+                                    <th scope="col">
+                                        Subject name
+                                    </th>
+
+                                    <th scope="col">
+                                        Semester
+                                    </th>
+
+                                    <th scope="col">
+                                        Units
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for subject in group.subjects %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <span class="pathway-subject-code">
+                                                {{ subject.code }}
+                                            </span>
+
+                                        </td>
+
+                                        <td class="pathway-subject-name">
+
+                                            {{ subject.name }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {% if subject.semester %}
+
+                                                <span class="pathway-semester">
+                                                    {{ subject.get_semester_display }}
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="pathway-muted">
+                                                    Not configured
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td class="pathway-units">
+
+                                            {{ subject.units|default_if_none:"—" }}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            {% endfor %}
+
+            <!-- UNCLASSIFIED SUBJECTS -->
+
+            {% if unclassified_subjects %}
+
+                <section class="pa-panel pathway-year-panel"
+                         id="unclassified">
+
+                    <div class="pa-panel-heading
+                                pathway-year-heading">
+
+                        <div class="pathway-year-title">
+
+                            <div class="pathway-year-number
+                                        pathway-neutral-number"
+                                 aria-hidden="true">
+                                —
+                            </div>
+
+                            <div>
+
+                                <h2>Unclassified subjects</h2>
+
+                                <p>
+                                    Subjects without an assigned
+                                    academic year.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="pa-tag">
+                            {{ unclassified_subjects|length }}
+                            subject{{ unclassified_subjects|length|pluralize }}
+                        </span>
+
+                    </div>
+
+                    <div class="pathway-inline-notice">
+
+                        These subjects are part of your program,
+                        but their year-level information has not
+                        been configured.
+
+                    </div>
+
+                    <div class="pa-table-scroll
+                                pathway-table-scroll">
+
+                        <table class="pa-table pathway-table">
+
+                            <caption class="pathway-sr-only">
+                                Unclassified academic subjects
+                            </caption>
+
+                            <thead>
+
+                                <tr>
+                                    <th scope="col">Subject code</th>
+                                    <th scope="col">Subject name</th>
+                                    <th scope="col">Semester</th>
+                                    <th scope="col">Units</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for subject in unclassified_subjects %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <span class="pathway-subject-code">
+                                                {{ subject.code }}
+                                            </span>
+
+                                        </td>
+
+                                        <td class="pathway-subject-name">
+
+                                            {{ subject.name }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {% if subject.semester %}
+
+                                                {{ subject.get_semester_display }}
+
+                                            {% else %}
+
+                                                Not configured
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td class="pathway-units">
+
+                                            {{ subject.units|default_if_none:"—" }}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+            <!-- PREREQUISITE SECTION -->
+
+            <div class="pathway-section-heading"
+                 id="prerequisites">
+
+                <div>
+
+                    <h2>Prerequisite relationships</h2>
+
+                    <p>
+                        Understand how foundational subjects
+                        connect to succeeding academic subjects.
+                    </p>
+
+                </div>
+
+                <a class="pa-text-link"
+                   href="#curriculum">
+                    Back to curriculum &uarr;
+                </a>
+
+            </div>
+
+            <section class="pa-panel pathway-relationships">
+
+                <div class="pa-panel-heading">
+
+                    <h2>Academic subject connections</h2>
+
+                    <span class="pa-tag">
+                        {{ relationship_count }}
+                        relationship{{ relationship_count|pluralize }}
+                    </span>
+
+                </div>
+
+                {% if relationships %}
+
+                    <div class="pathway-relationship-legend">
+
+                        <span>
+                            <i class="pathway-legend-dot"></i>
+                            Prerequisite subject
+                        </span>
+
+                        <span>
+                            <i class="pathway-legend-dot
+                                      pathway-legend-target"></i>
+                            Succeeding subject
+                        </span>
+
+                    </div>
+
+                    <div class="pathway-relationship-list">
+
+                        {% for relationship in relationships %}
+
+                            <article class="pathway-relationship-row">
+
+                                <div class="pathway-node">
+
+                                    <small>Prerequisite</small>
+
+                                    <strong>
+                                        {{ relationship.prerequisite.code }}
+                                    </strong>
+
+                                    <span>
+                                        {{ relationship.prerequisite.name }}
+                                    </span>
+
+                                </div>
+
+                                <div class="pathway-connector"
+                                     aria-hidden="true">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.6"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                                        <path d="M4 12h16"/>
+
+                                        <path d="m14 6 6 6-6 6"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <div class="pathway-node
+                                            pathway-node-target">
+
+                                    <small>Succeeding subject</small>
+
+                                    <strong>
+                                        {{ relationship.successor.code }}
+                                    </strong>
+
+                                    <span>
+                                        {{ relationship.successor.name }}
+                                    </span>
+
+                                </div>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="pathway-empty
+                                pathway-empty-compact">
+
+                        <div class="pathway-empty-icon"
+                             aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.6"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <circle cx="6" cy="6" r="3"/>
+
+                                <circle cx="18" cy="18" r="3"/>
+
+                                <path d="M9 6h9v9"
+                                      stroke-dasharray="3 3"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>No relationships configured</h3>
+
+                        <p>
+                            Prerequisite relationships have not
+                            been configured for {{ program.code }}.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% else %}
+
+            <!-- PROGRAM WITHOUT CURRICULUM -->
+
+            <section class="pa-panel pathway-empty">
+
+                <div class="pathway-empty-icon"
+                     aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <rect x="4" y="3"
+                              width="16" height="18" rx="2"/>
+
+                        <path d="M8 8h8M8 12h8M8 16h4"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="pathway-status">
+                    Curriculum unavailable
+                </span>
+
+                <h2>Academic pathway not configured</h2>
+
+                <p>
+                    Your academic profile is associated with
+                    {{ program.name }}, but its curriculum
+                    reference subjects have not been configured.
+                </p>
+
+                <p>
+                    Contact your system administrator for
+                    assistance with the academic reference catalog.
+                </p>
+
+                <div class="pathway-empty-actions">
+
+                    <a class="pa-button pa-secondary"
+                       href="{% url 'accounts:student_dashboard' %}">
+                        Return to dashboard
+                    </a>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    {% else %}
+
+        <!-- UNAVAILABLE PROGRAM FALLBACK -->
+
+        <section class="pa-panel pathway-empty">
+
+            <div class="pathway-empty-icon"
+                 aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="12" cy="12" r="9"/>
+
+                    <path d="M12 8v4M12 16h.01"/>
+
+                </svg>
+
+            </div>
+
+            <h2>Academic program unavailable</h2>
+
+            <p>
+                Your academic program could not be identified.
+                Review your academic profile or contact your
+                system administrator.
+            </p>
+
+            <div class="pathway-empty-actions">
+
+                <a class="pa-button pa-primary"
+                   href="{% url 'accounts:edit_profile' %}">
+                    Review academic profile
+                </a>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+    <!-- ACADEMIC DISCLAIMER -->
+
+    <footer class="pa-disclaimer pathway-disclaimer">
+
+        <div class="pathway-disclaimer-icon"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <circle cx="12" cy="12" r="9"/>
+
+                <path d="M12 11v5M12 8h.01"/>
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <strong>Academic advisory notice</strong>
+
+            <p>{{ disclaimer }}</p>
+
+            <p>
+                Curriculum references are provided for academic
+                guidance and do not represent an official
+                enrollment evaluation or academic transcript.
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}

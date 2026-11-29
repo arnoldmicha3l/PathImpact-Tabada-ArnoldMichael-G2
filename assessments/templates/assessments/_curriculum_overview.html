@@ -1,0 +1,86 @@
+﻿{% load curriculum_tags %}
+
+{% with summary=program|curriculum_summary %}
+
+{% if summary %}
+
+<section class="pi-curriculum-overview">
+
+    <div class="pi-curriculum-heading">
+
+        <div>
+            <span class="pi-curriculum-eyebrow">
+                CURRICULUM STRUCTURE
+            </span>
+
+            <h2>BSIT Academic Curriculum</h2>
+
+            <p>
+                Academic year {{ summary.curriculum_year }}
+            </p>
+        </div>
+
+    </div>
+
+    <div class="pi-curriculum-stats">
+
+        <div>
+            <span>Curriculum slots</span>
+            <strong>{{ summary.required_slots }}</strong>
+        </div>
+
+        <div>
+            <span>Required units</span>
+            <strong>{{ summary.required_units }}</strong>
+        </div>
+
+        <div>
+            <span>Elective alternatives</span>
+            <strong>{{ summary.elective_alternatives }}</strong>
+        </div>
+
+        <div>
+            <span>Reference catalog entries</span>
+            <strong>{{ summary.catalog_entries }}</strong>
+        </div>
+
+    </div>
+
+    <div class="pi-curriculum-years">
+
+        {% for year in summary.years %}
+
+        <div class="pi-curriculum-year">
+
+            <strong>Year {{ year.year }}</strong>
+
+            <span>
+                {{ year.required_slots }} curriculum slots
+            </span>
+
+            <span>
+                {{ year.units }} units
+            </span>
+
+            <small>
+                {{ year.elective_alternatives }} elective alternatives
+            </small>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="pi-curriculum-note">
+        Elective alternatives are not additional required
+        graduation units. Academic year requirements are
+        provided for guidance and do not restrict
+        competency self-assessment.
+    </p>
+
+</section>
+
+{% endif %}
+
+{% endwith %}

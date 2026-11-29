@@ -56,6 +56,40 @@
 
             <!-- Programs -->
 
+
+            <a href="{% url 'accounts:academic_management' %}"
+               {% if current == "academic_management" %}
+                   class="mm-active"
+                   aria-current="page"
+               {% endif %}>
+
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="3"
+                          width="7" height="7" rx="1"/>
+
+                    <rect x="14" y="3"
+                          width="7" height="7" rx="1"/>
+
+                    <rect x="3" y="14"
+                          width="7" height="7" rx="1"/>
+
+                    <rect x="14" y="14"
+                          width="7" height="7" rx="1"/>
+
+                </svg>
+
+                <span>Academic Management</span>
+
+            </a>
+
             <a href="{% url 'accounts:programs' %}"
                {% if current == "programs" or current == "program_create" or current == "program_edit" or current == "program_delete" %}
                    class="mm-active"

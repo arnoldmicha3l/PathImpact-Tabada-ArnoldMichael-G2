@@ -218,6 +218,10 @@ def student_dashboard(request):
         **_student_context(request.user),
     }
 
+    from .dashboard_overview import build_dashboard_overview
+
+    context["dashboard_overview"] = build_dashboard_overview(request.user)
+
     return render(
         request,
         "accounts/dashboard.html",

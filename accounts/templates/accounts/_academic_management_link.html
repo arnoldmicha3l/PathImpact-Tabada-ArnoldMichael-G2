@@ -1,0 +1,26 @@
+﻿{% load static %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/academic_management.css' %}?v=24b-1">
+
+<section class="pam-dashboard-link">
+
+    <div>
+
+        <h2>Academic Management Center</h2>
+
+        <p>
+            Monitor curriculum coverage, competency mappings,
+            prerequisite relationships and configuration issues
+            across all academic programs.
+        </p>
+
+    </div>
+
+    <a href="{% url 'accounts:academic_management' %}">
+
+        Open Academic Management
+
+    </a>
+
+</section>

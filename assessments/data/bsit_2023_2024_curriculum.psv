@@ -1,0 +1,55 @@
+﻿year|semester|code|name|units|prerequisites|year_requirement
+1|1|CSIT111|Introduction to Computing|3||
+1|1|CSIT121|Fundamentals of Programming|3||
+1|1|MATH031|Mathematics in the Modern World|3||
+1|1|NSTP111|National Service Training Program 1|3||
+1|1|PE103|Movement Enhancement / PATHFit 1|2||
+1|1|PHILO031|Ethics|3||
+1|1|ENGL031|Purposive Communication|3||
+1|1|PSYCH031|Understanding the Self|3||
+1|2|CS132|Introduction to Computer Systems|3|CSIT111|
+1|2|CSIT112|Discrete Structures 1|3||
+1|2|CSIT122|Intermediate Programming|3|CSIT121|
+1|2|CSIT201|Platform-based Development 2 (Web)|1|CSIT121|
+1|2|HUM031|Art Appreciation|3||
+1|2|NSTP112|National Service Training Program 2|3|NSTP111|
+1|2|PE104|Fitness Exercises / PATHFit 2|2|PE103|
+1|2|SOCSCI031|Readings in Philippine History|3||
+1|2|STS031|Science, Technology and Society|3||
+2|1|CSIT213|Social Issues and Professional Practice|3|CSIT111|
+2|1|CSIT221|Data Structures and Algorithms|3|CSIT122|
+2|1|CSIT227|Object-oriented Programming 1|3|CSIT122|
+2|1|IT227|Networking 1|3|CS132|
+2|1|PE205|PATHFit 3 - Sports and Recreation|2|PE103|
+2|1|SOCSCI032|The Contemporary World|3||
+2|1|CSIT104|Platform-based Development 1 (Multimedia)|1||
+2|1|GE-IT1|General Education Elective 1|3||
+2|2|CSIT212|Quantitative Methods|3|CSIT112|
+2|2|CSIT226|Information Management 1|3|CSIT221|
+2|2|CSIT228|Object-oriented Programming 2|3|CSIT227|
+2|2|CSIT238|Human Computer Interaction|3||2
+2|2|CSIT284|Platform-based Development 3 (Mobile)|1|CSIT227|
+2|2|GE-CCS2|General Education Elective 2|3||
+2|2|IT228|Networking 2|3|IT227|
+2|2|PE206|PATHFit 4 - Sports and Recreation|2|PE103|
+3|1|CSIT321|Applications Development and Emerging Technologies|3|CSIT226,CSIT228,CSIT238|
+3|1|CSIT327|Information Management 2|3|CSIT226|
+3|1|CSITELEC1|CSIT Elective 1|3|CSIT226,CSIT228|
+3|1|ES038|Technopreneurship|3||
+3|1|IT317|Project Management for IT|3|CSIT213,CSIT226|
+3|1|IT365|Data Analytics 1|3|CSIT212,CSIT226|
+3|1|RIZAL031|The Life and Works of Rizal|3||
+3|2|CSIT385|Information Assurance and Security 1|3|IT228|
+3|2|CSITELEC2|CSIT Elective 2|3|CSIT321|
+3|2|IT332|Capstone and Research 1|3|CSIT321,IT317,IT365|3
+3|2|IT334|IS Strategy|3|CSIT327|
+3|2|IT342|Systems Integration and Architecture 1|3|CSIT321|
+3|2|IT344|Systems Administration and Maintenance|3|IT228|
+3|2|ITFREEEL1|Free Elective 1|3|CSIT226|
+4|1|CSITELEC3|CSIT Elective 3|3|CSIT321|
+4|1|CSITELEC4|CSIT Elective 4|3|CSIT321|
+4|1|GE-CCS3|General Education Elective 3|3||
+4|1|IT386|Information Assurance and Security 2|3|CSIT385|
+4|1|IT411|Capstone and Research 2|3|IT332|
+4|1|IT-FREEEL2|Free Elective 2|3||4
+4|2|IT412|OJT/Practicum|12|IT332|4

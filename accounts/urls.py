@@ -12,6 +12,8 @@ from . import user_management_views
 from . import report_views
 
 
+from . import academic_management_views
+
 app_name = "accounts"
 
 
@@ -19,6 +21,20 @@ from . import analysis_rule_views
 
 
 urlpatterns = [
+
+    path(
+        "administrator/academic-management/",
+        academic_management_views.academic_management,
+        name="academic_management",
+    ),
+
+    path(
+        "administrator/academic-management/export/",
+        academic_management_views.academic_management_export,
+        name="academic_management_export",
+    ),
+
+
 
     path(
         "administrator/analysis-rules/",
@@ -301,3 +317,8 @@ urlpatterns = [
     ),
 
 ]
+
+
+from .experience_urls import urlpatterns as experience_urlpatterns
+
+urlpatterns += experience_urlpatterns

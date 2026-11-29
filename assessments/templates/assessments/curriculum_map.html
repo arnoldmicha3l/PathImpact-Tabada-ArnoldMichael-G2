@@ -1,0 +1,263 @@
+﻿{% load static %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/curriculum_map.css' %}?v=23a-1">
+
+<section class="pcm-workspace" id="pcm-workspace">
+
+    <header class="pcm-header">
+        <div>
+            <span class="pcm-eyebrow">
+                Curriculum explorer
+            </span>
+
+            <h2>Interactive Academic Map</h2>
+
+            <p>
+                Explore your subjects, academic dependencies,
+                competencies and assessment progress.
+            </p>
+        </div>
+
+        {% if curriculum_map.program %}
+        <span class="pcm-program">
+            {{ curriculum_map.program.code }}
+        </span>
+        {% endif %}
+    </header>
+
+    {% if curriculum_map.profile_required %}
+
+        <div class="pcm-empty">
+            <h3>Complete your academic profile</h3>
+            <p>
+                Your curriculum will appear after an academic
+                program has been assigned to your student profile.
+            </p>
+        </div>
+
+    {% elif not curriculum_map.nodes %}
+
+        <div class="pcm-empty">
+            <h3>No curriculum available</h3>
+            <p>
+                Your academic program does not have
+                configured subjects yet.
+            </p>
+        </div>
+
+    {% else %}
+
+        <div class="pcm-metrics">
+
+            <article>
+                <span>Curriculum entries</span>
+                <strong>{{ curriculum_map.subject_count }}</strong>
+                <small>Including configured alternatives</small>
+            </article>
+
+            <article>
+                <span>Prerequisite links</span>
+                <strong>{{ curriculum_map.relationship_count }}</strong>
+                <small>Academic dependencies</small>
+            </article>
+
+            <article>
+                <span>Assessable subjects</span>
+                <strong>{{ curriculum_map.assessable_count }}</strong>
+                <small>Available self-assessments</small>
+            </article>
+
+            <article>
+                <span>Subjects assessed</span>
+                <strong>{{ curriculum_map.assessed_count }}</strong>
+                <small>Completed assessment history</small>
+            </article>
+
+        </div>
+
+        <div class="pcm-toolbar">
+
+            <div class="pcm-field pcm-search">
+                <label for="pcm-search">Search subjects</label>
+
+                <input id="pcm-search"
+                       type="search"
+                       placeholder="Subject code or name">
+            </div>
+
+            <div class="pcm-field">
+                <label for="pcm-year">Year level</label>
+
+                <select id="pcm-year">
+                    <option value="all">All years</option>
+                    <option value="1">First year</option>
+                    <option value="2">Second year</option>
+                    <option value="3">Third year</option>
+                    <option value="4">Fourth year</option>
+                    <option value="0">Unclassified</option>
+                </select>
+            </div>
+
+            <div class="pcm-field">
+                <label for="pcm-semester">Semester</label>
+
+                <select id="pcm-semester">
+                    <option value="all">All semesters</option>
+                    <option value="1">First semester</option>
+                    <option value="2">Second semester</option>
+                    <option value="3">Summer</option>
+                    <option value="0">Unclassified</option>
+                </select>
+            </div>
+
+            <div class="pcm-field">
+                <label for="pcm-kind">Subject type</label>
+
+                <select id="pcm-kind">
+                    <option value="all">All subjects</option>
+                    <option value="regular">Regular subjects</option>
+                    <option value="elective_slot">Elective slots</option>
+                    <option value="elective_alternative">
+                        Elective alternatives
+                    </option>
+                </select>
+            </div>
+
+            <button type="button"
+                    id="pcm-clear"
+                    class="pcm-button">
+                Clear filters
+            </button>
+
+        </div>
+
+        <div class="pcm-legend">
+            <span><i class="pcm-dot regular"></i> Subject</span>
+            <span><i class="pcm-dot elective"></i> Elective</span>
+            <span><i class="pcm-dot assessed"></i> Assessed</span>
+            <span><i class="pcm-dot prerequisite"></i> Prerequisite</span>
+            <span><i class="pcm-dot successor"></i> Successor</span>
+        </div>
+
+        <div class="pcm-map-layout">
+
+            <div class="pcm-map-main">
+
+                <div class="pcm-map-controls">
+
+                    <span id="pcm-visible-count"
+                          aria-live="polite"></span>
+
+                    <div class="pcm-zoom-controls">
+
+                        <button type="button"
+                                id="pcm-zoom-out"
+                                aria-label="Zoom out">
+                            -
+                        </button>
+
+                        <span id="pcm-zoom-value">100%</span>
+
+                        <button type="button"
+                                id="pcm-zoom-in"
+                                aria-label="Zoom in">
+                            +
+                        </button>
+
+                        <button type="button"
+                                id="pcm-reset">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="pcm-viewport"
+                     class="pcm-viewport"
+                     tabindex="0"
+                     aria-label="Scrollable academic curriculum map">
+
+                    <div id="pcm-sizer" class="pcm-sizer">
+
+                        <div id="pcm-canvas" class="pcm-canvas">
+
+                            <svg id="pcm-connections"
+                                 class="pcm-connections"
+                                 aria-hidden="true">
+                            </svg>
+
+                            <div id="pcm-columns"
+                                 class="pcm-columns">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="pcm-no-results"
+                     class="pcm-empty"
+                     hidden>
+                    No subjects match your filters.
+                </div>
+
+                <p class="pcm-map-help">
+                    Select a subject to explore its dependencies.
+                    Scroll or drag the empty map area to navigate.
+                    Use the zoom controls to adjust the view.
+                </p>
+
+            </div>
+
+            <aside id="pcm-details"
+                   class="pcm-details"
+                   aria-label="Selected subject details">
+
+                <div id="pcm-detail-content"
+                     aria-live="polite">
+
+                    <span class="pcm-eyebrow">Subject details</span>
+
+                    <h3>Select a subject</h3>
+
+                    <p>
+                        Choose any subject on the map to view
+                        its competencies, prerequisites and
+                        succeeding subjects.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <footer class="pcm-footer">
+            Assessment completion does not indicate course completion
+            or official enrollment eligibility. Readiness information
+            is advisory and depends on the selected assessment.
+            Elective alternatives are not additional graduation units.
+        </footer>
+
+        {{ curriculum_map|json_script:"pcm-map-data" }}
+
+        <noscript>
+            <p>
+                Enable JavaScript to use the interactive map.
+                You can still browse the
+                <a href="{% url 'academic_pathway' %}">
+                    academic pathway
+                </a>.
+            </p>
+        </noscript>
+
+        <script defer
+                src="{% static 'accounts/curriculum_map.js' %}?v=23a-1">
+        </script>
+
+    {% endif %}
+
+</section>

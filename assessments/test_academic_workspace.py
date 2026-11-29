@@ -150,7 +150,7 @@ class AcademicWorkspaceTests(TestCase):
     def test_new_assessment_displays_im1(self):
 
         response = self.client.get(
-            reverse("assessment_create")
+            reverse("assessment_create"), {"subject": get_assessment_eligibility(self.student).subject.pk}
         )
 
         self.assertEqual(
@@ -177,7 +177,7 @@ class AcademicWorkspaceTests(TestCase):
 
         response = self.client.post(
             reverse("assessment_create"),
-            data,
+            {**(data), "subject": get_assessment_eligibility(self.student).subject.pk},
         )
 
         self.assertEqual(
@@ -219,9 +219,9 @@ class AcademicWorkspaceTests(TestCase):
 
         response = self.client.post(
             reverse("assessment_create"),
-            {
+            {**({
                 f"rating_{self.mappings[0].pk}": "2"
-            },
+            }), "subject": get_assessment_eligibility(self.student).subject.pk},
         )
 
         self.assertEqual(
@@ -247,7 +247,7 @@ class AcademicWorkspaceTests(TestCase):
 
         response = self.client.post(
             reverse("assessment_create"),
-            data,
+            {**(data), "subject": get_assessment_eligibility(self.student).subject.pk},
         )
 
         self.assertEqual(
@@ -499,3 +499,6 @@ class AcademicWorkspaceTests(TestCase):
         self.assertIsNone(
             response.context["analysis"]
         )
+
+
+from .eligibility import get_assessment_eligibility

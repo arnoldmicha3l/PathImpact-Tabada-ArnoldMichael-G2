@@ -1,0 +1,558 @@
+﻿/* PathImpact Phase 25A
+   Responsive design and accessibility
+   Existing branding and functionality are preserved.
+*/
+
+:root {
+    --pa-focus: #a52c48;
+    --pa-touch-size: 44px;
+    --pa-mobile-gutter: 16px;
+    --pa-tablet-gutter: 24px;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 0;
+}
+
+main,
+.page,
+.mm-header,
+.mm-header-actions,
+.mm-sidebar,
+.pdo-workspace,
+.pcm-workspace,
+.sc-workspace {
+    min-width: 0;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+select,
+textarea {
+    max-width: 100%;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+summary {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--pa-focus);
+    outline-offset: 4px;
+}
+
+:where(button, input, select, textarea):disabled {
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Accessible skip navigation */
+
+.pa-skip-link {
+    position: fixed;
+    top: 8px;
+    left: 12px;
+    z-index: 100000;
+    padding: 12px 20px;
+    background: #ffffff;
+    color: #781b35;
+    border: 2px solid #781b35;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-180%);
+}
+
+.pa-skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Long content and flexible layouts */
+
+:where(
+    .pdo-workspace,
+    .pcm-workspace,
+    .sc-workspace,
+    .page
+) :where(h1, h2, h3, h4, p, td, th, small) {
+    overflow-wrap: anywhere;
+}
+
+:where(
+    .pdo-workspace,
+    .pcm-workspace,
+    .sc-workspace
+) > * {
+    min-width: 0;
+}
+
+.pa-grid-safe {
+    min-width: 0;
+}
+
+.pa-grid-safe > * {
+    min-width: 0;
+}
+
+/* Scrollable tables */
+
+.pa-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.pa-table-scroll > table {
+    width: 100%;
+}
+
+.pa-table-scroll:focus-visible {
+    outline-offset: 2px;
+}
+
+.pa-table-scroll[data-pa-overflow="true"] {
+    scrollbar-color: #b9a3aa #f5f1f2;
+}
+
+/* Header and sidebar */
+
+.mm-authenticated .mm-sidebar {
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+}
+
+.mm-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mm-header-actions > * {
+    flex-shrink: 0;
+}
+
+.mm-sidebar a,
+.mm-sidebar button {
+    min-height: 44px;
+}
+
+.mm-sidebar a {
+    overflow-wrap: anywhere;
+}
+
+/* Dialogs */
+
+dialog {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    background: rgba(24, 15, 19, 0.58);
+}
+
+dialog button {
+    min-height: 44px;
+}
+
+/* Curriculum visualization */
+
+.pcm-workspace {
+    max-width: 100%;
+}
+
+.pcm-workspace svg {
+    display: block;
+}
+
+.pcm-workspace button,
+.pcm-workspace select {
+    min-height: 40px;
+}
+
+.pcm-workspace [role="region"] {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Touch-friendly controls */
+
+@media (pointer: coarse) {
+    :where(
+        .page,
+        .mm-header,
+        .mm-sidebar,
+        dialog
+    ) :where(
+        button,
+        select,
+        input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])
+    ) {
+        min-height: var(--pa-touch-size);
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        min-width: 20px;
+        min-height: 20px;
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+    .mm-authenticated > .page {
+        padding-inline: var(--pa-tablet-gutter);
+    }
+
+    .pa-grid-safe[data-pa-columns="many"] {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+    .mm-authenticated > .page {
+        width: 100%;
+        max-width: 100%;
+        margin-inline: 0;
+        padding-inline: var(--pa-mobile-gutter);
+    }
+
+    .mm-header {
+        max-width: 100vw;
+    }
+
+    .mm-header-actions {
+        gap: 6px;
+    }
+
+    .mm-sidebar {
+        max-width: min(300px, 88vw);
+    }
+
+    .pa-grid-safe[data-pa-columns="many"],
+    .pa-grid-safe[data-pa-columns="two"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .pa-wrap-controls {
+        flex-wrap: wrap !important;
+        min-width: 0;
+    }
+
+    .pa-wrap-controls > * {
+        max-width: 100%;
+    }
+
+    .pa-table-scroll > table {
+        min-width: 540px;
+    }
+
+    .page :where(h1) {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        line-height: 1.2;
+    }
+
+    .page :where(h2) {
+        font-size: clamp(1.15rem, 4vw, 1.5rem);
+    }
+
+    .page :where(input, select, textarea) {
+        font-size: 16px;
+    }
+
+    .pa-mobile-panel {
+        max-width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 90px) !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+@media (max-width: 420px) {
+    .mm-authenticated > .page {
+        padding-inline: 12px;
+    }
+
+    .mm-header-actions {
+        gap: 4px;
+    }
+
+    dialog {
+        max-width: calc(100vw - 20px);
+        max-height: calc(100dvh - 20px);
+    }
+}
+
+/* Respect operating system motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* High contrast mode */
+
+@media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary):focus-visible {
+        outline: 3px solid Highlight;
+    }
+
+    .pa-skip-link {
+        border: 2px solid ButtonText;
+    }
+}
+
+/* Print */
+
+@media print {
+    .pa-skip-link,
+    .mm-sidebar,
+    .mm-header,
+    dialog {
+        display: none !important;
+    }
+
+    body.mm-authenticated,
+    .mm-authenticated > .page {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .pa-table-scroll {
+        overflow: visible !important;
+    }
+
+    .pa-table-scroll > table {
+        min-width: 0 !important;
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
+
+/* Additional workspace refinements */
+
+.mm-brand-area {
+    min-width: 0;
+}
+
+.mm-brand {
+    white-space: nowrap;
+}
+
+.mm-account-menu {
+    max-width: calc(100vw - 24px);
+}
+
+.mm-account-info {
+    min-width: 0;
+}
+
+.mm-account-info span,
+.mm-account-info strong {
+    overflow-wrap: anywhere;
+}
+
+.mm-header summary {
+    cursor: pointer;
+}
+
+.mm-header summary:focus-visible {
+    outline-offset: 3px;
+}
+
+.mm-sidebar [aria-current="page"] {
+    font-weight: 700;
+}
+
+.auth-main,
+.auth-form-area,
+.auth-box {
+    min-width: 0;
+}
+
+.auth-box {
+    max-width: 100%;
+}
+
+.auth-form-area input,
+.auth-form-area select {
+    max-width: 100%;
+}
+
+.auth-header-inner {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pdo-workspace,
+.sc-workspace,
+.pcm-workspace {
+    width: 100%;
+    min-width: 0;
+}
+
+.pdo-workspace button,
+.sc-workspace button,
+.pcm-workspace button {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+    .mm-header .mm-account-role {
+        display: none;
+    }
+
+    .mm-header .mm-account-menu {
+        right: 0;
+        max-width: calc(100vw - 24px);
+    }
+
+    .mm-header details > .pa-mobile-panel {
+        position: fixed !important;
+        top: calc(var(--header-height, 64px) + 8px);
+        right: 12px !important;
+        left: auto !important;
+        width: min(360px, calc(100vw - 24px));
+        z-index: 1100;
+    }
+
+    .auth-main {
+        display: block;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .auth-campus {
+        display: none;
+    }
+
+    .auth-form-area {
+        width: 100%;
+        padding: 24px 16px;
+    }
+
+    .auth-box {
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .auth-form-area input,
+    .auth-form-area select,
+    .auth-form-area textarea {
+        font-size: 16px;
+    }
+
+    .mm-public-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .mm-public-header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .pdo-workspace :where(
+        .pdo-button,
+        .pdo-link
+    ) {
+        white-space: normal;
+    }
+
+    .page fieldset {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .page legend {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 360px) {
+    .mm-brand {
+        font-size: 1rem;
+    }
+
+    .mm-header .mm-chevron {
+        display: none;
+    }
+
+    .auth-form-area {
+        padding-inline: 12px;
+    }
+}

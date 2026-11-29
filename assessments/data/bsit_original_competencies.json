@@ -1,0 +1,42 @@
+[
+  {
+    "code": "IM1-01",
+    "name": "Database Fundamentals",
+    "description": "Explain relational databases, tables, records, attributes, and the purpose of a database management system."
+  },
+  {
+    "code": "IM1-02",
+    "name": "Entity-Relationship Modeling",
+    "description": "Identify entities, attributes, relationships, and cardinalities when modeling information."
+  },
+  {
+    "code": "IM1-03",
+    "name": "Primary and Foreign Keys",
+    "description": "Identify primary and foreign keys and explain how they establish relationships between tables."
+  },
+  {
+    "code": "IM1-04",
+    "name": "Database Normalization",
+    "description": "Organize relational tables using normalization principles to reduce unnecessary redundancy."
+  },
+  {
+    "code": "IM1-05",
+    "name": "SQL Fundamentals",
+    "description": "Construct basic SQL statements to retrieve, insert, update, and delete database records."
+  },
+  {
+    "code": "IM1-06",
+    "name": "SQL Joins",
+    "description": "Retrieve information from related tables using appropriate SQL join operations."
+  },
+  {
+    "code": "IM1-07",
+    "name": "Data Integrity",
+    "description": "Explain and apply database constraints, referential integrity, and data validation."
+  },
+  {
+    "code": "IM1-08",
+    "name": "Database Design",
+    "description": "Translate basic information requirements into an organized relational database schema."
+  }
+]

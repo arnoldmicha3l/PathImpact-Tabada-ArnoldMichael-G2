@@ -1,0 +1,35 @@
+﻿.academic-data-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid #e5d5da;
+    border-left: 3px solid #801b32;
+    border-radius: 8px;
+    background: #faf7f8;
+    color: #51434a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.academic-data-notice strong {
+    color: #801b32;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .academic-data-notice {
+        padding: 12px;
+        margin: 12px 0;
+    }
+}
+
+@media print {
+    .academic-data-notice {
+        color: #000;
+        background: #fff;
+        border: 1px solid #999;
+    }
+}

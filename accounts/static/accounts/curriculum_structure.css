@@ -1,0 +1,194 @@
+﻿.pi-curriculum-overview {
+    margin: 24px 0;
+    padding: 24px;
+    border: 1px solid #e7e2e5;
+    border-radius: 16px;
+    background: #fff;
+    color: #27212a;
+}
+
+.pi-curriculum-heading h2 {
+    margin: 6px 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #651c32;
+}
+
+.pi-curriculum-heading p {
+    margin: 0;
+    color: #77717a;
+    font-size: 13px;
+}
+
+.pi-curriculum-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #8b5364;
+}
+
+.pi-curriculum-stats,
+.pi-curriculum-years {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pi-curriculum-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #faf8f9;
+    border: 1px solid #eee7eb;
+    border-radius: 12px;
+}
+
+.pi-curriculum-stats span {
+    font-size: 12px;
+    color: #706772;
+}
+
+.pi-curriculum-stats strong {
+    font-size: 27px;
+    line-height: 1.2;
+    color: #651c32;
+}
+
+.pi-curriculum-year {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px;
+    border: 1px solid #eae4e7;
+    border-radius: 10px;
+}
+
+.pi-curriculum-year strong {
+    color: #651c32;
+    font-size: 14px;
+}
+
+.pi-curriculum-year span {
+    font-size: 12px;
+}
+
+.pi-curriculum-year small {
+    font-size: 11px;
+    color: #79717b;
+}
+
+.pi-curriculum-note {
+    margin: 18px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #77717a;
+}
+
+.pi-curriculum-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.pi-curriculum-label {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f2f2f4;
+    color: #55505b;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.pi-elective-slot {
+    background: #f5e8ed;
+    color: #79223e;
+}
+
+.pi-elective-option {
+    background: #edf1f7;
+    color: #465d7c;
+}
+
+.pi-curriculum-meta small {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #77717a;
+}
+
+.pi-elective-options {
+    width: 100%;
+    font-size: 12px;
+}
+
+.pi-elective-options summary {
+    width: fit-content;
+    cursor: pointer;
+    color: #79223e;
+    font-weight: 600;
+}
+
+.pi-elective-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #ebe5e8;
+    border-radius: 8px;
+    background: #faf8f9;
+}
+
+.pi-elective-list > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pi-elective-list strong {
+    font-size: 11px;
+    color: #651c32;
+}
+
+.pi-elective-list span {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pi-year-requirement {
+    color: #805719 !important;
+    background: #fbf5e8;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+@media (max-width: 1000px) {
+
+    .pi-curriculum-stats,
+    .pi-curriculum-years {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .pi-curriculum-overview {
+        padding: 16px;
+    }
+
+    .pi-curriculum-stats > div,
+    .pi-curriculum-year {
+        padding: 12px;
+    }
+
+    .pi-curriculum-stats strong {
+        font-size: 23px;
+    }
+
+}

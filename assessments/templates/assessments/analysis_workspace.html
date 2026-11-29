@@ -11,6 +11,18 @@
 
 {% block content %}
 
+{% if consolidated_readiness %}
+{% include "assessments/consolidated_readiness.html" %}
+{% endif %}
+
+
+
+{% if module == "visualization" %}
+{% include "assessments/curriculum_map.html" %}
+{% endif %}
+
+
+
 <div class="aw-workspace">
 
     <!-- PAGE HEADER -->
@@ -35,6 +47,12 @@
         </a>
 
     </header>
+
+{% if module == "recommendations" and review_plan %}
+{% include "assessments/review_plan.html" %}
+{% endif %}
+
+
 
 
     <!-- ASSESSMENT SELECTION -->

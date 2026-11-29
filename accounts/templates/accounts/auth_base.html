@@ -1,4 +1,4 @@
-﻿
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -10,6 +10,12 @@
 
     <link rel="stylesheet"
           href="{% static 'accounts/auth.css' %}?v=final07">
+<link rel="stylesheet" href="{% static 'accounts/student_experience.css' %}?v=21-recovery-1">
+
+    <!-- Phase 25A responsive accessibility -->
+    <link rel="stylesheet"
+          href="{% static 'accounts/responsive_accessibility.css' %}?v=25a-1">
+
 </head>
 
 <body class="pi-auth-page">
@@ -28,7 +34,7 @@
         </div>
     </header>
 
-    <main class="auth-main">
+    <main class="auth-main" id="main" tabindex="-1">
 
         <aside class="auth-campus" aria-hidden="true"></aside>
 
@@ -86,6 +92,12 @@
 
             });
     </script>
+
+<script src="{% static 'accounts/student_experience.js' %}?v=21-recovery-1" defer></script>
+
+    <!-- Phase 25A accessibility enhancements -->
+    <script defer
+            src="{% static 'accounts/responsive_accessibility.js' %}?v=25a-1"></script>
 
 </body>
 </html>

@@ -1,0 +1,333 @@
+﻿{% load static %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/consolidated_readiness.css' %}?v=23b-1">
+
+<section class="pcr-workspace">
+
+    <header class="pcr-header">
+        <div>
+            <span class="pcr-eyebrow">Academic intelligence</span>
+            <h2>Consolidated Academic Readiness</h2>
+            <p>
+                Review your latest competency evidence across
+                all assessed subjects in your academic program.
+            </p>
+        </div>
+
+        {% if consolidated_readiness.program %}
+            <span class="pcr-program">
+                {{ consolidated_readiness.program.code }}
+            </span>
+        {% endif %}
+    </header>
+
+    {% if consolidated_readiness.profile_required %}
+
+        <div class="pcr-empty">
+            <h3>Academic profile required</h3>
+            <p>Complete your academic profile to access this workspace.</p>
+        </div>
+
+    {% else %}
+
+        <div class="pcr-metrics">
+
+            <article>
+                <span>Subjects assessed</span>
+                <strong>
+                    {{ consolidated_readiness.assessed_subject_count }}
+                </strong>
+                <small>
+                    Of {{ consolidated_readiness.subject_count }}
+                    curriculum entries
+                </small>
+            </article>
+
+            <article>
+                <span>Evidence coverage</span>
+                <strong>
+                    {{ consolidated_readiness.coverage }}%
+                </strong>
+                <small>
+                    {{ consolidated_readiness.rated_mapping_count }}
+                    of {{ consolidated_readiness.mapping_count }}
+                    competency mappings
+                </small>
+            </article>
+
+            <article>
+                <span>Affected subjects</span>
+                <strong>
+                    {{ consolidated_readiness.affected_count }}
+                </strong>
+                <small>Identified competency gaps</small>
+            </article>
+
+            <article>
+                <span>Insufficient evidence</span>
+                <strong>
+                    {{ consolidated_readiness.insufficient_count }}
+                </strong>
+                <small>Additional information required</small>
+            </article>
+
+        </div>
+
+        <div class="pcr-coverage">
+            <div class="pcr-section-heading">
+                <h3>Competency evidence coverage</h3>
+                <span>{{ consolidated_readiness.coverage }}%</span>
+            </div>
+
+            <progress
+                max="100"
+                value="{{ consolidated_readiness.coverage }}"
+                aria-label="Competency evidence coverage">
+            </progress>
+        </div>
+
+        {% if not consolidated_readiness.rated_mapping_count %}
+
+            <div class="pcr-empty">
+                <h3>Start building your academic evidence</h3>
+
+                <p>
+                    Complete a subject self-assessment to identify
+                    competency gaps and their potential impact on
+                    succeeding subjects.
+                </p>
+
+                <a class="pcr-primary"
+                   href="{% url 'assessment_create' %}">
+                    Start self-assessment
+                </a>
+            </div>
+
+        {% endif %}
+
+        <section class="pcr-section">
+
+            <div class="pcr-section-heading">
+                <div>
+                    <h3>Succeeding subject readiness</h3>
+                    <p>
+                        Combined evidence from configured prerequisite
+                        competency impacts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pcr-table-wrap">
+
+                <table class="pcr-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Evidence</th>
+                            <th>Gaps</th>
+                            <th>Weighted score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in consolidated_readiness.results %}
+
+                            <tr>
+                                <td>
+                                    <strong>{{ item.subject.code }}</strong>
+                                    <small>{{ item.subject.name }}</small>
+                                </td>
+
+                                <td>
+                                    {{ item.rated_count }}
+                                    / {{ item.required_count }}
+                                </td>
+
+                                <td>{{ item.gap_count }}</td>
+
+                                <td>
+                                    {% if item.score is not None %}
+                                        {{ item.score|floatformat:2 }} / 5
+                                    {% else %}
+                                        Not available
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.score is None %}
+                                        <span class="pcr-status neutral">
+                                            Insufficient information
+                                        </span>
+                                    {% elif item.affected %}
+                                        <span class="pcr-status warning">
+                                            Review recommended
+                                        </span>
+                                    {% else %}
+                                        <span class="pcr-status positive">
+                                            No identified gaps
+                                        </span>
+                                    {% endif %}
+
+                                    {% if item.affected and item.score is None %}
+                                        <small>Known gaps also identified</small>
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                            <tr class="pcr-detail-row">
+                                <td colspan="5">
+
+                                    <details>
+                                        <summary>
+                                            View competency evidence
+                                        </summary>
+
+                                        {% if item.unconfigured_links %}
+                                            <p class="pcr-note">
+                                                {{ item.unconfigured_links }}
+                                                prerequisite relationships
+                                                have no configured impacts.
+                                            </p>
+                                        {% endif %}
+
+                                        {% for evidence in item.evidence %}
+
+                                            <div class="pcr-evidence">
+
+                                                <div>
+                                                    <strong>
+                                                        {{ evidence.competency.name }}
+                                                    </strong>
+
+                                                    <small>
+                                                        {{ evidence.source.code }}
+                                                        &middot;
+                                                        Relevance {{ evidence.relevance }}/3
+                                                    </small>
+                                                </div>
+
+                                                <div>
+                                                    {% if evidence.rating is not None %}
+                                                        <strong>
+                                                            {{ evidence.rating }}/5
+                                                        </strong>
+                                                    {% else %}
+                                                        <span>Not assessed</span>
+                                                    {% endif %}
+                                                </div>
+
+                                            </div>
+
+                                        {% empty %}
+
+                                            <p>No competency impacts configured.</p>
+
+                                        {% endfor %}
+
+                                    </details>
+
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="5">
+                                    No prerequisite relationships configured.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="pcr-section">
+
+            <div class="pcr-section-heading">
+                <div>
+                    <h3>Subject assessment progress</h3>
+                    <p>
+                        Evidence collected from your completed assessments.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pcr-table-wrap">
+                <table class="pcr-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Year</th>
+                            <th>Evidence</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in consolidated_readiness.subject_progress %}
+                            <tr>
+                                <td>
+                                    <strong>{{ item.subject.code }}</strong>
+                                    <small>{{ item.subject.name }}</small>
+                                </td>
+
+                                <td>
+                                    {{ item.subject.year_level|default:"Unclassified" }}
+                                </td>
+
+                                <td>
+                                    {{ item.rated }} / {{ item.required }}
+                                </td>
+
+                                <td>{{ item.status }}</td>
+
+                                <td>
+                                    {% if item.required %}
+                                        <a class="pcr-link"
+                                           href="{% url 'assessment_create' %}?subject={{ item.subject.pk }}">
+                                            {% if item.rated %}
+                                                Reassess
+                                            {% else %}
+                                                Assess
+                                            {% endif %}
+                                        </a>
+                                    {% else %}
+                                        <span>Unavailable</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    No subjects available.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="pcr-footer">
+            Consolidated scores use the latest completed rating for
+            each competency mapping and configured relevance weights.
+            Missing evidence is not treated as a low rating.
+            Results are advisory and do not establish grades,
+            course completion or enrollment eligibility.
+            Elective alternatives are included as catalog entries,
+            not additional graduation requirements.
+        </footer>
+
+    {% endif %}
+
+</section>

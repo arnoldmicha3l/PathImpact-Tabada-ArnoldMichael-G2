@@ -1,0 +1,199 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}Notifications | PathImpact{% endblock %}
+
+{% block content %}
+
+<section class="pxe-center">
+
+    <header class="pxe-center-heading">
+
+        <div>
+            <span class="pxe-eyebrow">STUDENT WORKSPACE</span>
+            <h1>Notifications</h1>
+            <p>
+                Stay updated on your academic activity
+                and competency assessment progress.
+            </p>
+        </div>
+
+        <form method="post"
+              action="{% url 'accounts:notifications_read_all' %}">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="next"
+                   value="{{ request.get_full_path }}">
+
+            <button type="submit"
+                    class="pxe-secondary-button">
+                Mark all as read
+            </button>
+
+        </form>
+
+    </header>
+
+    <div class="pxe-center-card">
+
+        <nav class="pxe-filter-tabs"
+             aria-label="Notification filters">
+
+            <a href="?status=all"
+               {% if selected_filter == "all" %}
+               aria-current="page"
+               {% endif %}>
+                All notifications
+            </a>
+
+            <a href="?status=unread"
+               {% if selected_filter == "unread" %}
+               aria-current="page"
+               {% endif %}>
+                Unread
+            </a>
+
+            <a href="?status=read"
+               {% if selected_filter == "read" %}
+               aria-current="page"
+               {% endif %}>
+                Read
+            </a>
+
+        </nav>
+
+        {% for notification in notification_page %}
+
+        <article class="pxe-center-item {% if not notification.is_read %}pxe-unread{% endif %}">
+
+            <div class="pxe-notification-icon"
+                 aria-hidden="true">
+
+                {% if notification.kind == "assessment" %}
+                    &#10003;
+                {% elif notification.kind == "review" %}
+                    &#9733;
+                {% else %}
+                    &#8599;
+                {% endif %}
+
+            </div>
+
+            <div class="pxe-center-item-content">
+
+                <div class="pxe-center-item-title">
+
+                    <h2>{{ notification.title }}</h2>
+
+                    {% if not notification.is_read %}
+                    <span class="pxe-status">Unread</span>
+                    {% endif %}
+
+                </div>
+
+                <p>{{ notification.message }}</p>
+
+                <small>
+                    {{ notification.created_at|date:"M d, Y - g:i A" }}
+                    &middot;
+                    {{ notification.get_kind_display }}
+                </small>
+
+            </div>
+
+            <div class="pxe-center-item-actions">
+
+                {% if notification.destination %}
+
+                <form method="post"
+                      action="{% url 'accounts:notification_read' notification.pk %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="open" value="1">
+
+                    <button type="submit"
+                            class="pxe-secondary-button">
+                        View details
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+                {% if not notification.is_read %}
+
+                <form method="post"
+                      action="{% url 'accounts:notification_read' notification.pk %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="next"
+                           value="{{ request.get_full_path }}">
+
+                    <button type="submit"
+                            class="pxe-text-button">
+                        Mark as read
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="pxe-center-empty">
+
+            <span class="pxe-empty-symbol">&#10003;</span>
+
+            <h2>You're all caught up.</h2>
+
+            <p>No notifications match this filter.</p>
+
+            <a class="pxe-secondary-button"
+               href="{% url 'accounts:student_dashboard' %}">
+                Back to dashboard
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+        {% if notification_page.has_other_pages %}
+
+        <nav class="pxe-pagination"
+             aria-label="Notification pages">
+
+            {% if notification_page.has_previous %}
+            <a href="?status={{ selected_filter }}&page={{ notification_page.previous_page_number }}">
+                Previous
+            </a>
+            {% endif %}
+
+            <span>
+                Page {{ notification_page.number }}
+                of {{ notification_page.paginator.num_pages }}
+            </span>
+
+            {% if notification_page.has_next %}
+            <a href="?status={{ selected_filter }}&page={{ notification_page.next_page_number }}">
+                Next
+            </a>
+            {% endif %}
+
+        </nav>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

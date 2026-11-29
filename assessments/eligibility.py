@@ -1,5 +1,6 @@
+﻿from dataclasses import dataclass
 
-from dataclasses import dataclass
+from django.db.models import Count
 
 from accounts.models import StudentProfile
 
@@ -7,6 +8,7 @@ from .models import Subject, SubjectCompetency
 
 
 SUPPORTED_PROGRAM_CODE = "BSIT"
+
 SUPPORTED_SUBJECT_CODE = "CSIT226"
 
 EXPECTED_COMPETENCY_CODES = frozenset(
@@ -14,18 +16,61 @@ EXPECTED_COMPETENCY_CODES = frozenset(
     for number in range(1, 9)
 )
 
+LEGACY_SUBJECT_CODES = frozenset({
+    "DB-FND",
+})
+
 
 @dataclass(frozen=True)
 class AssessmentEligibility:
 
     allowed: bool
+
     status: str
+
     message: str
+
     profile: StudentProfile | None = None
+
     subject: Subject | None = None
 
 
-def get_assessment_eligibility(user):
+def available_subjects(profile):
+
+    if profile is None or not profile.program_id:
+
+        return Subject.objects.none()
+
+    return (
+        Subject.objects
+        .filter(
+            program_id=profile.program_id,
+        )
+        .exclude(
+            code__in=LEGACY_SUBJECT_CODES,
+        )
+        .annotate(
+            competency_count=Count(
+                "subjectcompetency",
+                distinct=True,
+            )
+        )
+        .filter(
+            competency_count__gt=0,
+        )
+        .order_by(
+            "year_level",
+            "semester",
+            "code",
+            "pk",
+        )
+    )
+
+
+def get_assessment_eligibility(
+    user,
+    subject_id=None,
+):
 
     if (
         not user.is_authenticated
@@ -37,8 +82,8 @@ def get_assessment_eligibility(user):
             allowed=False,
             status="access_denied",
             message=(
-                "Competency assessments are "
-                "available to active student accounts."
+                "Competency assessments are available "
+                "to active student accounts."
             ),
         )
 
@@ -49,15 +94,16 @@ def get_assessment_eligibility(user):
         .first()
     )
 
-    if profile is None:
+    if profile is None or not profile.program_id:
 
         return AssessmentEligibility(
             allowed=False,
             status="profile_required",
             message=(
-                "Complete your academic profile "
-                "before starting a new assessment."
+                "Complete your academic profile before "
+                "starting a new assessment."
             ),
+            profile=profile,
         )
 
     if profile.year_level not in (1, 2, 3, 4):
@@ -72,26 +118,17 @@ def get_assessment_eligibility(user):
             profile=profile,
         )
 
-    if profile.program.code != SUPPORTED_PROGRAM_CODE:
+    subjects = available_subjects(profile)
 
-        return AssessmentEligibility(
-            allowed=False,
-            status="unsupported_program",
-            message=(
-                "No competency assessment is currently "
-                "available for your academic program."
-            ),
-            profile=profile,
-        )
+    if subject_id is None:
 
-    subject = (
-        Subject.objects
-        .filter(
-            program_id=profile.program_id,
-            code=SUPPORTED_SUBJECT_CODE,
-        )
-        .first()
-    )
+        subject = subjects.first()
+
+    else:
+
+        subject = subjects.filter(
+            pk=subject_id,
+        ).first()
 
     if subject is None:
 
@@ -99,41 +136,18 @@ def get_assessment_eligibility(user):
             allowed=False,
             status="subject_unavailable",
             message=(
-                "The supported assessment subject "
-                "is currently unavailable."
+                "No configured assessment is available "
+                "for this subject in your academic program."
             ),
             profile=profile,
-        )
-
-    competency_codes = set(
-        SubjectCompetency.objects
-        .filter(subject=subject)
-        .values_list(
-            "competency__code",
-            flat=True,
-        )
-    )
-
-    if competency_codes != EXPECTED_COMPETENCY_CODES:
-
-        return AssessmentEligibility(
-            allowed=False,
-            status="catalog_unavailable",
-            message=(
-                "The competency catalog is currently "
-                "incomplete or has changed. "
-                "Please contact the administrator."
-            ),
-            profile=profile,
-            subject=subject,
         )
 
     return AssessmentEligibility(
         allowed=True,
         status="eligible",
         message=(
-            "You may start your Information "
-            "Management 1 competency self-assessment."
+            "Choose a configured subject "
+            "to assess your competencies."
         ),
         profile=profile,
         subject=subject,
@@ -158,7 +172,6 @@ def get_assessment_catalog(eligibility):
         SubjectCompetency.objects
         .filter(
             subject_id=eligibility.subject.pk,
-            competency__code__in=EXPECTED_COMPETENCY_CODES,
         )
         .select_related(
             "competency",
