@@ -1,0 +1,800 @@
+﻿{% load static %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/dashboard_overview.css' %}?v=24a-1">
+
+<section class="pdo-workspace">
+
+    <header class="pdo-header">
+
+        <div>
+
+            <span class="pdo-eyebrow">
+                Student academic workspace
+            </span>
+
+            <h1>
+                Welcome back, {{ request.user.first_name|default:request.user.username }}!
+            </h1>
+
+            <p>
+                Understand your academic progress, identify
+                competency gaps and prepare for succeeding subjects.
+            </p>
+
+        </div>
+
+        {% if dashboard_overview.program %}
+
+            <div class="pdo-program">
+
+                <strong>
+                    {{ dashboard_overview.program.code }}
+                </strong>
+
+                <span>
+                    {{ dashboard_overview.program.name }}
+                </span>
+
+            </div>
+
+        {% endif %}
+
+    </header>
+
+    {% if dashboard_overview.profile_required %}
+
+        <section class="pdo-hero">
+
+            <span class="pdo-hero-label">
+                Getting started
+            </span>
+
+            <h2>Complete your academic profile</h2>
+
+            <p>
+                Select your academic program and provide your
+                academic information to unlock personalized
+                competency assessments and academic analysis.
+            </p>
+
+            <a href="{% url 'accounts:profile' %}"
+               class="pdo-button light">
+
+                View my profile
+
+            </a>
+
+        </section>
+
+    {% else %}
+
+        <section class="pdo-hero">
+
+            <div>
+
+                <span class="pdo-hero-label">
+                    Your next step
+                </span>
+
+                {% if dashboard_overview.next_action == "assessment" %}
+
+                    <h2>Start your first competency assessment</h2>
+
+                    <p>
+                        Choose a subject and evaluate your current
+                        understanding to build your academic evidence.
+                    </p>
+
+                    <a class="pdo-button light"
+                       href="{% url 'assessment_create' %}">
+
+                        Start self-assessment
+
+                    </a>
+
+                {% elif dashboard_overview.next_action == "review" %}
+
+                    <h2>Focus on your priority competencies</h2>
+
+                    <p>
+                        Your latest assessment evidence identifies
+                        {{ dashboard_overview.review_count }}
+                        review tasks that may influence succeeding
+                        academic subjects.
+                    </p>
+
+                    <a class="pdo-button light"
+                       href="{% url 'review_recommendations' %}">
+
+                        View my review plan
+
+                    </a>
+
+                {% elif dashboard_overview.next_action == "continue" %}
+
+                    <h2>Continue building your academic evidence</h2>
+
+                    <p>
+                        Assess additional subjects to improve the
+                        coverage of your academic readiness analysis.
+                    </p>
+
+                    <a class="pdo-button light"
+                       href="{% url 'assessment_create' %}">
+
+                        Continue assessments
+
+                    </a>
+
+                {% else %}
+
+                    <h2>Explore your academic readiness</h2>
+
+                    <p>
+                        Review your latest competency evidence
+                        and understand its academic implications.
+                    </p>
+
+                    <a class="pdo-button light"
+                       href="{% url 'readiness_results' %}">
+
+                        View readiness results
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <div class="pdo-hero-stat">
+
+                <strong>
+                    {{ dashboard_overview.coverage }}%
+                </strong>
+
+                <span>Competency evidence coverage</span>
+
+            </div>
+
+        </section>
+
+        <section class="pdo-metrics">
+
+            <a class="pdo-metric"
+               href="{% url 'assessment_index' %}">
+
+                <span class="pdo-metric-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+                        <rect x="5" y="4" width="14" height="17" rx="2"/>
+                        <path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/>
+                    </svg>
+                </span>
+
+                <span class="pdo-metric-label">
+                    Subjects assessed
+                </span>
+
+                <strong>
+                    {{ dashboard_overview.assessed_subject_count }}
+                    <small>/ {{ dashboard_overview.subject_count }}</small>
+                </strong>
+
+                <span class="pdo-metric-note">
+                    {{ dashboard_overview.completed_count }}
+                    completed assessment attempts
+                </span>
+
+            </a>
+
+            <a class="pdo-metric"
+               href="{% url 'readiness_results' %}">
+
+                <span class="pdo-metric-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+                        <path d="M4 4v16h16M8 15l4-5 4 3 4-7"/>
+                    </svg>
+                </span>
+
+                <span class="pdo-metric-label">
+                    Evidence coverage
+                </span>
+
+                <strong>
+                    {{ dashboard_overview.coverage }}%
+                </strong>
+
+                <span class="pdo-metric-note">
+                    {{ dashboard_overview.rated_mapping_count }}
+                    of {{ dashboard_overview.mapping_count }}
+                    competency mappings
+                </span>
+
+            </a>
+
+            <a class="pdo-metric"
+               href="{% url 'path_impact_analyzer' %}">
+
+                <span class="pdo-metric-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+                        <circle cx="6" cy="5" r="2"/>
+                        <circle cx="6" cy="19" r="2"/>
+                        <circle cx="18" cy="7" r="2"/>
+                        <path d="M6 7v10M8 14c7 0 10-2 10-5"/>
+                    </svg>
+                </span>
+
+                <span class="pdo-metric-label">
+                    Affected subjects
+                </span>
+
+                <strong>
+                    {{ dashboard_overview.affected_count }}
+                </strong>
+
+                <span class="pdo-metric-note">
+                    Based on identified competency gaps
+                </span>
+
+            </a>
+
+            <a class="pdo-metric"
+               href="{% url 'review_recommendations' %}">
+
+                <span class="pdo-metric-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+                        <path d="m3 6 2 2 4-4M11 6h10M3 12l2 2 4-4M11 12h10M3 18l2 2 4-4M11 18h10"/>
+                    </svg>
+                </span>
+
+                <span class="pdo-metric-label">
+                    Review tasks
+                </span>
+
+                <strong>
+                    {{ dashboard_overview.review_count }}
+                </strong>
+
+                <span class="pdo-metric-note">
+                    {{ dashboard_overview.high_priority_count }}
+                    high-priority tasks
+                </span>
+
+            </a>
+
+        </section>
+
+        <section class="pdo-card">
+
+            <div class="pdo-section-heading">
+
+                <div>
+
+                    <h2>Academic evidence progress</h2>
+
+                    <p>
+                        Completed competency evidence across
+                        your academic year levels.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'academic_pathway' %}"
+                   class="pdo-link">
+
+                    View pathway
+
+                </a>
+
+            </div>
+
+            <div class="pdo-year-grid">
+
+                {% for year in dashboard_overview.year_progress %}
+
+                    <article class="pdo-year-card">
+
+                        <div class="pdo-year-heading">
+
+                            <strong>{{ year.label }}</strong>
+
+                            <span>{{ year.coverage }}%</span>
+
+                        </div>
+
+                        <progress
+                            max="100"
+                            value="{{ year.coverage }}"
+                            aria-label="{{ year.label }} evidence coverage">
+                        </progress>
+
+                        <p>
+                            {{ year.assessed_count }}
+                            of {{ year.subject_count }}
+                            subjects assessed
+                        </p>
+
+                        <small>
+                            {{ year.rated_count }}
+                            / {{ year.mapping_count }}
+                            competency mappings
+                        </small>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="pdo-progress-note">
+
+                <strong>
+                    {{ dashboard_overview.complete_subject_count }}
+                </strong>
+
+                curriculum entries have complete
+                configured competency evidence.
+
+                <span>
+                    Evidence coverage does not represent
+                    completed academic credits or graduation progress.
+                </span>
+
+            </div>
+
+        </section>
+
+        <div class="pdo-two-columns">
+
+            <section class="pdo-card">
+
+                <div class="pdo-section-heading">
+
+                    <div>
+
+                        <h2>Priority review</h2>
+
+                        <p>Your highest-priority competency gaps.</p>
+
+                    </div>
+
+                    <a class="pdo-link"
+                       href="{% url 'review_recommendations' %}">
+
+                        View all
+
+                    </a>
+
+                </div>
+
+                <div class="pdo-item-list">
+
+                    {% for task in dashboard_overview.review_tasks %}
+
+                        <article class="pdo-list-item">
+
+                            <div class="pdo-item-rank">
+                                {{ task.rank }}
+                            </div>
+
+                            <div class="pdo-item-content">
+
+                                <span class="pdo-item-code">
+                                    {{ task.source.code }}
+                                </span>
+
+                                <h3>
+                                    {{ task.competency.name }}
+                                </h3>
+
+                                <p>
+                                    {{ task.source.name }}
+                                </p>
+
+                                <div class="pdo-item-meta">
+
+                                    <span>
+                                        Rating {{ task.rating }}/5
+                                    </span>
+
+                                    <span>
+                                        {{ task.target_count }}
+                                        affected subjects
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <span class="pdo-priority {{ task.priority }}">
+                                {{ task.priority_label }}
+                            </span>
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="pdo-empty">
+
+                            <strong>No review tasks identified</strong>
+
+                            <p>
+                                Complete assessments to generate
+                                personalized review recommendations.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            <section class="pdo-card">
+
+                <div class="pdo-section-heading">
+
+                    <div>
+
+                        <h2>Affected succeeding subjects</h2>
+
+                        <p>
+                            Subjects influenced by known competency gaps.
+                        </p>
+
+                    </div>
+
+                    <a class="pdo-link"
+                       href="{% url 'path_impact_analyzer' %}">
+
+                        View all
+
+                    </a>
+
+                </div>
+
+                <div class="pdo-item-list">
+
+                    {% for item in dashboard_overview.affected_subjects %}
+
+                        <article class="pdo-list-item">
+
+                            <div class="pdo-item-content">
+
+                                <span class="pdo-item-code">
+                                    {{ item.subject.code }}
+                                </span>
+
+                                <h3>{{ item.subject.name }}</h3>
+
+                                <p>
+                                    {{ item.gap_count }}
+                                    identified competency gaps
+                                </p>
+
+                                <div class="pdo-item-meta">
+
+                                    {% if item.score is not None %}
+
+                                        <span>
+                                            Readiness:
+                                            {{ item.score|floatformat:2 }}/5
+                                        </span>
+
+                                    {% else %}
+
+                                        <span>
+                                            Additional evidence required
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                            <span class="pdo-gap-count">
+                                {{ item.gap_count }}
+                            </span>
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="pdo-empty">
+
+                            <strong>No affected subjects identified</strong>
+
+                            <p>
+                                Available evidence has not identified
+                                configured academic impacts.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="pdo-card">
+
+            <div class="pdo-section-heading">
+
+                <div>
+
+                    <h2>Continue assessing</h2>
+
+                    <p>
+                        Subjects with incomplete competency evidence,
+                        ordered by existing progress and year level.
+                    </p>
+
+                </div>
+
+                <a class="pdo-link"
+                   href="{% url 'assessment_create' %}">
+
+                    All subjects
+
+                </a>
+
+            </div>
+
+            <div class="pdo-next-grid">
+
+                {% for item in dashboard_overview.next_subjects %}
+
+                    <article class="pdo-next-card">
+
+                        <span class="pdo-item-code">
+                            {{ item.subject.code }}
+                        </span>
+
+                        <h3>{{ item.subject.name }}</h3>
+
+                        <p>
+                            Year {{ item.subject.year_level|default:"Unclassified" }}
+                            &middot;
+                            {{ item.rated }}/{{ item.required }}
+                            competencies rated
+                        </p>
+
+                        <a class="pdo-button outline"
+                           href="{% url 'assessment_create' %}?subject={{ item.subject.pk }}">
+
+                            {% if item.rated %}
+                                Reassess subject
+                            {% else %}
+                                Start assessment
+                            {% endif %}
+
+                        </a>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="pdo-empty">
+
+                        <strong>No additional subjects suggested</strong>
+
+                        <p>
+                            Visit your academic pathway to explore
+                            the available curriculum.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <section class="pdo-card">
+
+            <div class="pdo-section-heading">
+
+                <div>
+
+                    <h2>Recent completed assessments</h2>
+
+                    <p>Your latest saved assessment attempts.</p>
+
+                </div>
+
+                <a class="pdo-link"
+                   href="{% url 'assessment_index' %}">
+
+                    View history
+
+                </a>
+
+            </div>
+
+            <div class="pdo-table-wrap">
+
+                <table class="pdo-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Assessment</th>
+                            <th>Completed</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for assessment in dashboard_overview.recent_assessments %}
+
+                            <tr>
+
+                                <td>
+                                    Assessment #{{ assessment.pk }}
+                                </td>
+
+                                <td>
+                                    {{ assessment.completed_at|date:"M d, Y - h:i A" }}
+                                </td>
+
+                                <td>
+                                    <span class="pdo-completed">
+                                        Completed
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <a class="pdo-link"
+                                       href="{% url 'assessment_detail' assessment.pk %}">
+
+                                        View results
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="4">
+
+                                    No completed assessments yet.
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+    <section class="pdo-card">
+
+        <div class="pdo-section-heading">
+
+            <div>
+
+                <h2>Academic workspaces</h2>
+
+                <p>
+                    Access your academic assessment and
+                    analysis tools.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pdo-workspace-grid">
+
+            <a href="{% url 'academic_pathway' %}">
+
+                <span class="pdo-shortcut-number">01</span>
+
+                <strong>Academic Pathway</strong>
+
+                <small>Explore your program curriculum.</small>
+
+            </a>
+
+            <a href="{% url 'assessment_create' %}">
+
+                <span class="pdo-shortcut-number">02</span>
+
+                <strong>Self-Assessment</strong>
+
+                <small>Evaluate subject competencies.</small>
+
+            </a>
+
+            <a href="{% url 'path_impact_analyzer' %}">
+
+                <span class="pdo-shortcut-number">03</span>
+
+                <strong>Path Impact Analyzer</strong>
+
+                <small>Understand academic relationships.</small>
+
+            </a>
+
+            <a href="{% url 'readiness_results' %}">
+
+                <span class="pdo-shortcut-number">04</span>
+
+                <strong>Readiness Results</strong>
+
+                <small>Review competency evidence.</small>
+
+            </a>
+
+            <a href="{% url 'academic_visualization' %}">
+
+                <span class="pdo-shortcut-number">05</span>
+
+                <strong>Academic Visualization</strong>
+
+                <small>Explore subject connections.</small>
+
+            </a>
+
+            <a href="{% url 'review_recommendations' %}">
+
+                <span class="pdo-shortcut-number">06</span>
+
+                <strong>Review Recommendations</strong>
+
+                <small>Prioritize your learning activities.</small>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer class="pdo-footer">
+
+        PathImpact provides advisory academic insights based
+        on self-reported competency ratings and configured
+        academic relationships. Results are not official grades,
+        course completion records or enrollment decisions.
+
+    </footer>
+
+</section>

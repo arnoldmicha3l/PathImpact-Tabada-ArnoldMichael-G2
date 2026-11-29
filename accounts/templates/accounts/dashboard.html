@@ -13,6 +13,11 @@
 
 {% block content %}
 
+{% if dashboard_overview %}
+{% include "accounts/dashboard_overview.html" %}
+{% else %}
+
+
 <div class="aw-workspace sd-dashboard">
 
     <header class="aw-header">
@@ -618,5 +623,8 @@
     </section>
 
 </div>
+
+
+{% endif %}
 
 {% endblock %}
