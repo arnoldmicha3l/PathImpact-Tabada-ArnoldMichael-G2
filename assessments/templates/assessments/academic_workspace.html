@@ -16,6 +16,12 @@
 
 {% block content %}
 
+{% if not profile_required %}
+{% include "assessments/curriculum_map.html" %}
+{% endif %}
+
+
+
 <div class="pa-workspace pathway-workspace">
 
     <!-- PAGE HEADER -->
@@ -296,7 +302,9 @@
 
         </div>
 
-        {% if subjects %}
+        {% include "assessments/_curriculum_overview.html" %}
+
+{% if subjects %}
 
             <!-- CURRICULUM SECTION -->
 
@@ -450,6 +458,7 @@
                                         <td class="pathway-subject-name">
 
                                             {{ subject.name }}
+{% include "assessments/_curriculum_metadata.html" %}
 
                                         </td>
 
@@ -574,6 +583,7 @@
                                         <td class="pathway-subject-name">
 
                                             {{ subject.name }}
+{% include "assessments/_curriculum_metadata.html" %}
 
                                         </td>
 

@@ -1,0 +1,426 @@
+﻿{% load static %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/review_plan.css' %}?v=23c-1">
+
+<section class="prp-workspace" id="prp-workspace">
+
+    <header class="prp-header">
+
+        <div>
+            <span class="prp-eyebrow">Personalized academic support</span>
+
+            <h2>Your Academic Review Plan</h2>
+
+            <p>
+                Focus on competency gaps that may influence
+                your succeeding academic subjects.
+            </p>
+        </div>
+
+        {% if review_plan.program %}
+            <span class="prp-program">
+                {{ review_plan.program.code }}
+            </span>
+        {% endif %}
+
+    </header>
+
+    {% if review_plan.profile_required %}
+
+        <div class="prp-empty">
+
+            <h3>Complete your academic profile</h3>
+
+            <p>
+                Your academic program is required to generate
+                personalized review recommendations.
+            </p>
+
+            <a class="prp-button primary"
+               href="{% url 'academic_pathway' %}">
+                View academic pathway
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="prp-metrics">
+
+            <article>
+                <span>Review tasks</span>
+                <strong>{{ review_plan.task_count }}</strong>
+                <small>Unique competency gaps</small>
+            </article>
+
+            <article>
+                <span>High priority</span>
+                <strong>{{ review_plan.high_count }}</strong>
+                <small>Recommended first focus</small>
+            </article>
+
+            <article>
+                <span>Subjects to review</span>
+                <strong>{{ review_plan.source_count }}</strong>
+                <small>Source academic subjects</small>
+            </article>
+
+            <article>
+                <span>Affected subjects</span>
+                <strong>{{ review_plan.affected_count }}</strong>
+                <small>Configured succeeding subjects</small>
+            </article>
+
+        </div>
+
+        <div class="prp-coverage">
+
+            <div class="prp-coverage-heading">
+                <strong>Available competency evidence</strong>
+                <span>{{ review_plan.coverage }}%</span>
+            </div>
+
+            <progress
+                max="100"
+                value="{{ review_plan.coverage }}"
+                aria-label="Available competency evidence">
+            </progress>
+
+            <p>
+                Recommendations are based on completed
+                self-assessments. Unassessed competencies
+                may require additional review.
+            </p>
+
+        </div>
+
+        {% if review_plan.tasks %}
+
+            <div class="prp-toolbar">
+
+                <div class="prp-field search">
+                    <label for="prp-search">Search review tasks</label>
+
+                    <input type="search"
+                           id="prp-search"
+                           placeholder="Subject or competency">
+                </div>
+
+                <div class="prp-field">
+
+                    <label for="prp-priority">Priority</label>
+
+                    <select id="prp-priority">
+                        <option value="all">All priorities</option>
+                        <option value="high">High priority</option>
+                        <option value="medium">Medium priority</option>
+                        <option value="low">Low priority</option>
+                    </select>
+
+                </div>
+
+                <div class="prp-field">
+
+                    <label for="prp-source">Source subject</label>
+
+                    <select id="prp-source">
+
+                        <option value="all">All subjects</option>
+
+                        {% for subject in review_plan.sources %}
+
+                            <option value="{{ subject.pk }}">
+                                {{ subject.code }} - {{ subject.name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="prp-field">
+
+                    <label for="prp-target">Affected subject</label>
+
+                    <select id="prp-target">
+
+                        <option value="all">All affected subjects</option>
+
+                        {% for subject in review_plan.targets %}
+
+                            <option value="{{ subject.pk }}">
+                                {{ subject.code }} - {{ subject.name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <button type="button"
+                        class="prp-button"
+                        id="prp-clear">
+                    Clear filters
+                </button>
+
+            </div>
+
+            <div class="prp-results-header">
+
+                <div>
+
+                    <h3>Prioritized review tasks</h3>
+
+                    <p id="prp-visible-count"
+                       aria-live="polite">
+
+                        {{ review_plan.task_count }}
+                        review tasks
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="prp-button"
+                        id="prp-export">
+
+                    Export visible tasks (CSV)
+
+                </button>
+
+            </div>
+
+            <div class="prp-task-list"
+                 id="prp-task-list">
+
+                {% for task in review_plan.tasks %}
+
+                    <article class="prp-task"
+
+                             data-task-id="{{ task.id }}"
+
+                             data-priority="{{ task.priority }}"
+
+                             data-source="{{ task.source.pk }}"
+
+                             data-targets="{% for target in task.targets %}{{ target.subject.pk }} {% endfor %}"
+
+                             data-rank="{{ task.rank }}"
+
+                             data-score="{{ task.priority_score }}"
+
+                             data-rating="{{ task.rating }}"
+
+                             data-source-code="{{ task.source.code }}"
+
+                             data-source-name="{{ task.source.name }}"
+
+                             data-competency="{{ task.competency.name }}"
+
+                             data-priority-label="{{ task.priority_label }}">
+
+                        <div class="prp-task-main">
+
+                            <div class="prp-rank">
+                                {{ task.rank }}
+                            </div>
+
+                            <div class="prp-task-content">
+
+                                <div class="prp-task-labels">
+
+                                    <span class="prp-subject-code">
+                                        {{ task.source.code }}
+                                    </span>
+
+                                    <span class="prp-priority {{ task.priority }}">
+                                        {{ task.priority_label }}
+                                    </span>
+
+                                </div>
+
+                                <h4>{{ task.competency.name }}</h4>
+
+                                <p class="prp-subject-name">
+                                    {{ task.source.name }}
+                                </p>
+
+                                <p class="prp-description">
+                                    {{ task.competency.description }}
+                                </p>
+
+                                <div class="prp-task-metrics">
+
+                                    <span>
+                                        Self-rating:
+                                        <strong>{{ task.rating }}/5</strong>
+                                    </span>
+
+                                    <span>
+                                        Priority:
+                                        <strong>{{ task.priority_score }}/12</strong>
+                                    </span>
+
+                                    <span>
+                                        Affected subjects:
+                                        <strong>{{ task.target_count }}</strong>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="prp-task-actions">
+
+                            <a class="prp-button primary"
+                               href="{% url 'assessment_create' %}?subject={{ task.source.pk }}">
+
+                                Reassess subject
+
+                            </a>
+
+                        </div>
+
+                        <details class="prp-task-details">
+
+                            <summary>Review guidance and academic impact</summary>
+
+                            <div class="prp-detail-grid">
+
+                                <section>
+
+                                    <h5>Recommended review steps</h5>
+
+                                    <ol>
+
+                                        {% for step in task.review_steps %}
+
+                                            <li>{{ step }}</li>
+
+                                        {% endfor %}
+
+                                    </ol>
+
+                                </section>
+
+                                <section>
+
+                                    <h5>Affected succeeding subjects</h5>
+
+                                    {% for target in task.targets %}
+
+                                        <div class="prp-target"
+                                             data-target-code="{{ target.subject.code }}"
+                                             data-target-name="{{ target.subject.name }}">
+
+                                            <div>
+
+                                                <strong>
+                                                    {{ target.subject.code }}
+                                                </strong>
+
+                                                <span>
+                                                    {{ target.subject.name }}
+                                                </span>
+
+                                            </div>
+
+                                            <small>
+                                                Relevance {{ target.relevance }}/3
+                                            </small>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </section>
+
+                            </div>
+
+                        </details>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="prp-empty"
+                 id="prp-no-results"
+                 hidden>
+
+                <h3>No matching review tasks</h3>
+
+                <p>Try changing your search or filters.</p>
+
+            </div>
+
+        {% elif review_plan.rated_mapping_count %}
+
+            <div class="prp-empty">
+
+                <h3>No configured competency gaps identified</h3>
+
+                <p>
+                    Your available assessment evidence has not
+                    produced review tasks under the configured
+                    competency impact rules. This does not establish
+                    complete academic readiness.
+                </p>
+
+                <a class="prp-button primary"
+                   href="{% url 'assessment_create' %}">
+
+                    Assess another subject
+
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="prp-empty">
+
+                <h3>Your review plan starts here</h3>
+
+                <p>
+                    Complete your first subject assessment to
+                    generate personalized review recommendations.
+                </p>
+
+                <a class="prp-button primary"
+                   href="{% url 'assessment_create' %}">
+
+                    Start self-assessment
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+        <footer class="prp-footer">
+
+            Review tasks are based on the latest completed
+            competency ratings and configured academic impact
+            relationships. Repeated gaps are grouped by source
+            subject and competency. Priority is determined by
+            the highest associated impact score. Recommendations
+            are advisory and do not establish grades, academic
+            standing or official enrollment eligibility.
+
+        </footer>
+
+    {% endif %}
+
+</section>
+
+<script defer
+        src="{% static 'accounts/review_plan.js' %}?v=23c-1">
+</script>

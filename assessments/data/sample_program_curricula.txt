@@ -1,0 +1,305 @@
+﻿[BSCS|BS Computer Science]
+CS101|Introduction to Computing|Computing concepts;Computer hardware;Software systems
+CS102|Fundamentals of Programming|Variables and types;Control structures;Functions
+CS103|Discrete Mathematics|Logic;Set theory;Relations
+CS104|Purposive Communication|Academic writing;Oral communication;Technical presentation
+CS105|Intermediate Programming|Arrays;Recursion;File handling|CS102
+CS106|Computer Organization|Binary representation;Processor architecture;Memory systems|CS101
+CS107|Calculus for Computing|Limits;Derivatives;Integration
+CS108|Understanding the Self|Self-awareness;Personal development;Learning strategies
+CS201|Data Structures|Linked lists;Trees;Hash tables|CS105
+CS202|Object-Oriented Programming|Encapsulation;Inheritance;Polymorphism|CS105
+CS203|Linear Algebra|Matrices;Vector spaces;Linear transformations|CS107
+CS204|Probability and Statistics|Probability distributions;Sampling;Statistical inference|CS107
+CS205|Design and Analysis of Algorithms|Complexity analysis;Dynamic programming;Graph algorithms|CS201
+CS206|Database Systems|Relational modeling;SQL;Normalization|CS201
+CS207|Operating Systems|Process scheduling;Memory management;Concurrency|CS106
+CS208|Computer Networks|Network protocols;Routing;Network security|CS106
+CS301|Theory of Computation|Finite automata;Formal languages;Computability|CS103,CS205
+CS302|Software Engineering|Requirements analysis;Software architecture;Testing|CS202
+CS303|Artificial Intelligence|Search algorithms;Knowledge representation;Intelligent agents|CS205
+CS304|Human Computer Interaction|Usability;Interaction design;User research|CS202
+CS305|Machine Learning|Supervised learning;Model evaluation;Feature engineering|CS203,CS204,CS303
+CS306|Compiler Design|Lexical analysis;Parsing;Code generation|CS301
+CS307|Information Security|Cryptography;Threat modeling;Access control|CS208
+CS308|Research Methods|Literature review;Research design;Data interpretation|CS204
+CS401|Distributed Systems|Distributed coordination;Fault tolerance;Consistency|CS207,CS208
+CS402|Advanced Computing|Parallel algorithms;Performance optimization;Scalable computing|CS205
+CS403|Computer Science Thesis 1|Problem formulation;Research methodology;Prototype development|CS308
+CS404|Professional Ethics|Computing ethics;Privacy;Professional responsibility
+CS405|Computer Science Thesis 2|Experimental evaluation;Research documentation;Defense presentation|CS403
+CS406|Computing Internship|Workplace collaboration;Technical implementation;Professional reporting|CS302
+CS407|Emerging Technologies|Technology evaluation;Innovation;Applied research|CS305
+CS408|Technical Seminar|Research communication;Technical critique;Professional presentation|CS308
+
+[BSIS|BS Information Systems]
+IS101|Introduction to Information Systems|Information systems concepts;Business processes;Digital organizations
+IS102|Programming Fundamentals|Variables;Control structures;Functions
+IS103|Business Mathematics|Financial mathematics;Quantitative reasoning;Business calculations
+IS104|Purposive Communication|Business writing;Presentation skills;Communication strategies
+IS105|Business Process Management|Process mapping;Workflow analysis;Process improvement|IS101
+IS106|Intermediate Programming|Data collections;Modular programming;Debugging|IS102
+IS107|Principles of Management|Planning;Organizing;Leadership
+IS108|Accounting Fundamentals|Accounting cycle;Financial transactions;Financial statements
+IS201|Database Management|Database modeling;SQL;Data integrity|IS106
+IS202|Systems Analysis and Design|Requirements gathering;Process modeling;System specification|IS105
+IS203|Web Application Development|Web interfaces;Server-side logic;Web integration|IS106
+IS204|Business Statistics|Descriptive statistics;Probability;Statistical inference|IS103
+IS205|Enterprise Architecture|Business architecture;Application architecture;Technology alignment|IS202
+IS206|Business Intelligence|Data warehouses;Dashboards;Business reporting|IS201,IS204
+IS207|IT Infrastructure|Networking;Cloud infrastructure;System administration|IS101
+IS208|Project Management|Project planning;Risk management;Resource allocation|IS107
+IS301|Enterprise Systems|ERP concepts;Business integration;Enterprise workflows|IS205
+IS302|Information Systems Strategy|Strategic alignment;IT governance;Digital transformation|IS205
+IS303|Data Analytics|Data preparation;Visualization;Predictive analytics|IS206
+IS304|Information Security|Security controls;Risk assessment;Data privacy|IS207
+IS305|Systems Implementation|Deployment planning;System integration;Change management|IS202,IS301
+IS306|IT Service Management|Service operations;Incident management;Service improvement|IS207
+IS307|Research Methods|Research design;Data collection;Research ethics|IS204
+IS308|Technology Entrepreneurship|Business models;Market validation;Innovation
+IS401|Information Systems Capstone 1|Problem analysis;System design;Project planning|IS305,IS307
+IS402|Digital Business|Electronic commerce;Digital platforms;Customer experience|IS302
+IS403|IT Audit|Control evaluation;Audit evidence;Compliance assessment|IS304
+IS404|Professional Ethics|Information ethics;Professional conduct;Data responsibility
+IS405|Information Systems Capstone 2|System development;Evaluation;Documentation|IS401
+IS406|Industry Internship|Business analysis;Workplace collaboration;Professional reporting|IS305
+IS407|Emerging Information Systems|Technology assessment;Automation;Digital innovation|IS303
+IS408|Information Systems Seminar|Technical presentation;Case analysis;Professional communication|IS307
+
+[BSCE|BS Civil Engineering]
+CE101|Engineering Mathematics 1|Algebra;Trigonometry;Engineering calculations
+CE102|Engineering Drawing|Technical drawings;Orthographic projection;Dimensioning
+CE103|Chemistry for Engineers|Chemical reactions;Material properties;Chemical safety
+CE104|Engineering Orientation|Engineering disciplines;Professional practice;Safety awareness
+CE105|Engineering Mathematics 2|Differentiation;Integration;Applications of calculus|CE101
+CE106|Physics for Engineers|Mechanics;Energy;Physical measurement|CE101
+CE107|Computer-Aided Drafting|CAD modeling;Drawing standards;Technical documentation|CE102
+CE108|Engineering Communication|Technical writing;Report preparation;Presentation
+CE201|Statics of Rigid Bodies|Force systems;Equilibrium;Free-body diagrams|CE106
+CE202|Surveying|Distance measurement;Leveling;Survey computations|CE101
+CE203|Engineering Mathematics 3|Differential equations;Numerical methods;Mathematical modeling|CE105
+CE204|Construction Materials|Concrete properties;Steel properties;Material testing|CE103
+CE205|Dynamics of Rigid Bodies|Kinematics;Kinetics;Dynamic systems|CE201
+CE206|Mechanics of Deformable Bodies|Stress and strain;Bending;Torsion|CE201
+CE207|Advanced Surveying|Geospatial measurement;Traverse adjustment;Mapping|CE202
+CE208|Fluid Mechanics|Fluid properties;Pressure;Flow analysis|CE105,CE106
+CE301|Structural Theory|Structural equilibrium;Deflection;Structural analysis|CE206
+CE302|Geotechnical Engineering|Soil classification;Soil strength;Bearing capacity|CE206
+CE303|Hydraulics|Pipe flow;Open-channel flow;Hydraulic systems|CE208
+CE304|Construction Methods|Construction planning;Equipment selection;Site operations|CE204
+CE305|Reinforced Concrete Design|Concrete beam design;Column design;Structural detailing|CE301
+CE306|Steel Design|Steel members;Connection design;Structural stability|CE301
+CE307|Transportation Engineering|Traffic analysis;Highway design;Transport planning|CE207
+CE308|Engineering Economics|Cost estimation;Economic evaluation;Investment analysis
+CE401|Foundation Engineering|Foundation selection;Settlement analysis;Foundation design|CE302
+CE402|Construction Project Management|Scheduling;Cost control;Construction safety|CE304,CE308
+CE403|Civil Engineering Design 1|Design requirements;Engineering analysis;Design documentation|CE305,CE306
+CE404|Environmental Engineering|Water quality;Waste management;Environmental assessment|CE303
+CE405|Civil Engineering Design 2|Integrated design;Design validation;Technical defense|CE403
+CE406|Engineering Internship|Site supervision;Engineering documentation;Professional practice|CE402
+CE407|Professional Engineering Practice|Engineering ethics;Professional standards;Legal responsibilities
+CE408|Civil Engineering Seminar|Technical research;Case evaluation;Engineering presentation|CE403
+
+[BSCpE|BS Computer Engineering]
+CPE101|Introduction to Computer Engineering|Computer systems;Engineering principles;Professional practice
+CPE102|Programming Fundamentals|Variables;Control structures;Functions
+CPE103|Engineering Mathematics 1|Algebra;Trigonometry;Calculus fundamentals
+CPE104|Engineering Drawing|Technical drawings;Schematic interpretation;Dimensioning
+CPE105|Intermediate Programming|Arrays;Data handling;Modular programming|CPE102
+CPE106|Physics for Engineers|Electricity;Mechanics;Measurement|CPE103
+CPE107|Engineering Mathematics 2|Differential equations;Integration;Mathematical modeling|CPE103
+CPE108|Engineering Communication|Technical writing;Documentation;Presentation
+CPE201|Electrical Circuits|Circuit laws;Network analysis;Power calculations|CPE106
+CPE202|Data Structures and Algorithms|Data structures;Sorting;Algorithm analysis|CPE105
+CPE203|Digital Logic Design|Boolean algebra;Combinational circuits;Sequential circuits|CPE101
+CPE204|Electronics Engineering|Semiconductors;Transistors;Amplifier circuits|CPE201
+CPE205|Computer Architecture|Processor organization;Instruction sets;Memory hierarchy|CPE203
+CPE206|Microprocessor Systems|Assembly programming;Interfacing;Processor operation|CPE203
+CPE207|Object-Oriented Programming|Classes;Inheritance;Software design|CPE202
+CPE208|Signals and Systems|Signal representation;System response;Frequency analysis|CPE107
+CPE301|Embedded Systems|Microcontrollers;Sensor interfacing;Firmware development|CPE206
+CPE302|Computer Networks|Network protocols;Routing;Network configuration|CPE205
+CPE303|Operating Systems|Processes;Memory management;Device management|CPE205
+CPE304|Digital Signal Processing|Digital filtering;Signal sampling;Frequency transforms|CPE208
+CPE305|Internet of Things|Connected devices;Communication protocols;IoT architecture|CPE301,CPE302
+CPE306|Control Systems|Feedback control;Stability;Controller design|CPE208
+CPE307|Hardware Software Integration|Interface design;System debugging;Integration testing|CPE301,CPE207
+CPE308|Engineering Research|Research methodology;Experiment design;Technical analysis
+CPE401|Computer Engineering Design 1|System requirements;Prototype design;Design verification|CPE307,CPE308
+CPE402|Computer Security|Hardware security;Network security;Secure design|CPE302
+CPE403|Robotics|Actuators;Robot control;Sensor integration|CPE301,CPE306
+CPE404|Engineering Management|Project scheduling;Resource management;Engineering economics
+CPE405|Computer Engineering Design 2|Prototype implementation;System testing;Technical defense|CPE401
+CPE406|Engineering Internship|Hardware troubleshooting;Technical collaboration;Workplace reporting|CPE307
+CPE407|Emerging Computer Technologies|Edge computing;Intelligent hardware;Technology evaluation|CPE305
+CPE408|Professional Engineering Practice|Engineering ethics;Professional standards;Safety
+
+[BSEE|BS Electrical Engineering]
+EE101|Introduction to Electrical Engineering|Electrical systems;Engineering safety;Professional practice
+EE102|Engineering Mathematics 1|Algebra;Trigonometry;Calculus
+EE103|Engineering Drawing|Electrical diagrams;Technical drawings;Drawing standards
+EE104|Chemistry for Engineers|Material chemistry;Chemical reactions;Laboratory safety
+EE105|Engineering Mathematics 2|Integration;Differential equations;Engineering modeling|EE102
+EE106|Physics for Engineers|Electric fields;Magnetism;Physical measurement|EE102
+EE107|Computer Programming|Programming logic;Functions;Engineering computation
+EE108|Engineering Communication|Technical writing;Report preparation;Presentation
+EE201|Electrical Circuits 1|Circuit laws;DC analysis;Electrical power|EE106
+EE202|Electromagnetics|Electric fields;Magnetic fields;Electromagnetic induction|EE106
+EE203|Engineering Mathematics 3|Complex numbers;Transforms;Numerical methods|EE105
+EE204|Electronic Devices|Diodes;Transistors;Semiconductor circuits|EE201
+EE205|Electrical Circuits 2|AC circuits;Impedance;Three-phase systems|EE201
+EE206|Electrical Machines 1|Transformers;DC machines;Machine characteristics|EE202
+EE207|Electrical Measurements|Instrumentation;Measurement accuracy;Electrical testing|EE201
+EE208|Digital Electronics|Logic circuits;Sequential systems;Digital interfacing|EE204
+EE301|Electrical Machines 2|AC motors;Generators;Machine performance|EE206
+EE302|Power System Analysis|Load flow;Fault analysis;Power networks|EE205
+EE303|Control Systems|Feedback;System stability;Controller design|EE203
+EE304|Power Electronics|Converters;Inverters;Switching devices|EE204,EE205
+EE305|Electrical System Design|Load calculation;Circuit protection;Electrical layouts|EE302
+EE306|Power System Protection|Protective relays;Fault detection;Protection coordination|EE302
+EE307|Renewable Energy Systems|Solar energy;Wind energy;Energy conversion|EE304
+EE308|Engineering Research|Research methodology;Experiment design;Technical evaluation
+EE401|Electrical Engineering Design 1|Design specifications;Electrical analysis;Project planning|EE305,EE308
+EE402|Industrial Automation|PLC programming;Industrial control;Automation integration|EE303,EE208
+EE403|High Voltage Engineering|Insulation;High voltage testing;Electrical safety|EE306
+EE404|Engineering Economics|Cost analysis;Economic evaluation;Project budgeting
+EE405|Electrical Engineering Design 2|System implementation;Performance testing;Technical defense|EE401
+EE406|Engineering Internship|Electrical maintenance;Workplace safety;Technical reporting|EE305
+EE407|Electrical Engineering Seminar|Technical research;Case analysis;Professional presentation|EE308
+EE408|Professional Electrical Practice|Engineering ethics;Electrical standards;Professional responsibility
+
+[BSME|BS Mechanical Engineering]
+ME101|Introduction to Mechanical Engineering|Mechanical systems;Engineering safety;Professional practice
+ME102|Engineering Mathematics 1|Algebra;Trigonometry;Calculus
+ME103|Engineering Drawing|Technical drawings;Dimensioning;Mechanical drafting
+ME104|Chemistry for Engineers|Material chemistry;Chemical properties;Laboratory safety
+ME105|Engineering Mathematics 2|Integration;Differential equations;Engineering modeling|ME102
+ME106|Physics for Engineers|Mechanics;Energy;Physical measurement|ME102
+ME107|Computer-Aided Design|CAD modeling;Assembly drawings;Technical documentation|ME103
+ME108|Engineering Communication|Technical writing;Report preparation;Presentation
+ME201|Engineering Statics|Force systems;Equilibrium;Free-body diagrams|ME106
+ME202|Thermodynamics 1|Energy balance;Thermodynamic properties;First law|ME106
+ME203|Engineering Materials|Material properties;Material selection;Material testing|ME104
+ME204|Engineering Mathematics 3|Numerical methods;Differential equations;Mathematical analysis|ME105
+ME205|Engineering Dynamics|Kinematics;Kinetics;Dynamic systems|ME201
+ME206|Mechanics of Materials|Stress and strain;Bending;Torsion|ME201
+ME207|Thermodynamics 2|Entropy;Power cycles;Refrigeration cycles|ME202
+ME208|Fluid Mechanics|Fluid properties;Pressure;Fluid flow|ME105,ME106
+ME301|Machine Design 1|Mechanical components;Failure analysis;Design calculations|ME206
+ME302|Heat Transfer|Conduction;Convection;Radiation|ME207
+ME303|Manufacturing Processes|Machining;Forming;Manufacturing quality|ME203
+ME304|Mechanical Vibrations|Free vibration;Forced vibration;Vibration control|ME205
+ME305|Machine Design 2|Power transmission;Bearing selection;Machine assemblies|ME301
+ME306|Refrigeration and Air Conditioning|Cooling loads;Refrigeration systems;HVAC design|ME207,ME302
+ME307|Power Plant Engineering|Power generation;Plant systems;Energy efficiency|ME207
+ME308|Engineering Research|Research methodology;Experimental design;Technical analysis
+ME401|Mechanical Engineering Design 1|Design specifications;Mechanical analysis;Prototype planning|ME305,ME308
+ME402|Industrial Maintenance|Preventive maintenance;Fault diagnosis;Reliability|ME305
+ME403|Mechatronics|Sensors;Actuators;Integrated control|ME304
+ME404|Engineering Economics|Cost estimation;Economic evaluation;Project budgeting
+ME405|Mechanical Engineering Design 2|Prototype development;Performance testing;Technical defense|ME401
+ME406|Engineering Internship|Equipment operation;Workplace safety;Technical reporting|ME305
+ME407|Mechanical Engineering Seminar|Technical research;Case evaluation;Professional presentation|ME308
+ME408|Professional Mechanical Practice|Engineering ethics;Safety standards;Professional responsibility
+
+[BSBA|BS Business Administration]
+BA101|Principles of Management|Planning;Organizing;Leadership
+BA102|Business Mathematics|Percentages;Financial calculations;Quantitative reasoning
+BA103|Introduction to Marketing|Market segmentation;Marketing mix;Customer value
+BA104|Purposive Communication|Business writing;Presentation;Professional communication
+BA105|Financial Accounting|Accounting cycle;Financial statements;Transaction analysis|BA102
+BA106|Microeconomics|Supply and demand;Market structures;Consumer behavior
+BA107|Business Information Systems|Business applications;Data management;Digital workflows
+BA108|Business Ethics|Ethical decision-making;Corporate responsibility;Professional conduct
+BA201|Human Resource Management|Recruitment;Performance management;Employee development|BA101
+BA202|Financial Management|Financial analysis;Capital budgeting;Working capital|BA105
+BA203|Consumer Behavior|Consumer motivation;Purchase decisions;Market research|BA103
+BA204|Business Statistics|Descriptive statistics;Sampling;Statistical inference|BA102
+BA205|Operations Management|Process design;Capacity planning;Quality management|BA101
+BA206|Macroeconomics|Economic growth;Inflation;Fiscal policy|BA106
+BA207|Marketing Management|Marketing strategy;Brand management;Campaign evaluation|BA203
+BA208|Business Law|Contracts;Business obligations;Commercial regulations
+BA301|Strategic Management|Competitive analysis;Strategic planning;Strategy execution|BA101,BA207
+BA302|Entrepreneurship|Business models;Opportunity analysis;Venture planning|BA202,BA207
+BA303|Business Analytics|Data visualization;Business forecasting;Decision analysis|BA204
+BA304|Supply Chain Management|Procurement;Inventory management;Logistics|BA205
+BA305|International Business|Global markets;International trade;Cross-cultural management|BA206
+BA306|Digital Marketing|Digital channels;Campaign measurement;Content strategy|BA207
+BA307|Business Research|Research design;Data collection;Business interpretation|BA204
+BA308|Organizational Behavior|Team dynamics;Motivation;Organizational culture|BA201
+BA401|Business Plan Development|Market validation;Financial planning;Business proposals|BA302,BA307
+BA402|Corporate Governance|Governance structures;Risk management;Accountability|BA208
+BA403|Project Management|Project planning;Resource allocation;Project monitoring|BA205
+BA404|Business Negotiation|Negotiation strategies;Conflict resolution;Business agreements
+BA405|Business Capstone|Business implementation;Performance evaluation;Business presentation|BA401
+BA406|Business Internship|Workplace communication;Business operations;Professional reporting|BA301
+BA407|Innovation Management|Innovation strategy;Change management;Technology adoption|BA302
+BA408|Business Seminar|Business case analysis;Professional presentation;Strategic communication|BA307
+
+[BSA|BS Accountancy]
+AC101|Fundamentals of Accounting|Accounting principles;Journal entries;Accounting cycle
+AC102|Business Mathematics|Financial calculations;Interest calculations;Quantitative reasoning
+AC103|Principles of Management|Planning;Organizing;Leadership
+AC104|Purposive Communication|Professional writing;Presentation;Business communication
+AC105|Financial Accounting 1|Assets;Liabilities;Financial statements|AC101
+AC106|Microeconomics|Supply and demand;Market structures;Consumer behavior
+AC107|Business Law 1|Obligations;Contracts;Legal interpretation
+AC108|Accounting Information Systems|Accounting workflows;Information controls;Accounting applications|AC101
+AC201|Financial Accounting 2|Receivables;Inventories;Property and equipment|AC105
+AC202|Cost Accounting|Cost classification;Job costing;Process costing|AC105
+AC203|Business Statistics|Probability;Sampling;Statistical analysis|AC102
+AC204|Business Law 2|Partnerships;Corporations;Commercial regulations|AC107
+AC205|Intermediate Accounting|Financial instruments;Equity;Revenue recognition|AC201
+AC206|Management Accounting|Budgeting;Variance analysis;Decision support|AC202
+AC207|Income Taxation|Taxable income;Tax deductions;Tax computation|AC105
+AC208|Financial Management|Financial ratios;Capital budgeting;Working capital|AC201
+AC301|Advanced Financial Accounting 1|Business combinations;Consolidation;Intercompany transactions|AC205
+AC302|Auditing Theory|Audit planning;Audit evidence;Internal control|AC205,AC108
+AC303|Business Taxation|Business taxes;Tax compliance;Tax reporting|AC207
+AC304|Accounting Research|Research design;Financial data analysis;Research ethics|AC203
+AC305|Advanced Financial Accounting 2|Foreign currency;Special transactions;Advanced reporting|AC301
+AC306|Auditing Problems|Audit procedures;Substantive testing;Audit reporting|AC302
+AC307|Government Accounting|Public-sector reporting;Government transactions;Budget accountability|AC205
+AC308|Accounting Ethics|Professional integrity;Independence;Ethical judgment|AC302
+AC401|Advanced Auditing|Audit risk;Assurance engagements;Audit evaluation|AC306
+AC402|Strategic Cost Management|Activity-based costing;Performance measurement;Strategic decisions|AC206
+AC403|Accounting Capstone 1|Accounting research;Case development;Project planning|AC304
+AC404|Regulatory Framework|Business regulations;Professional standards;Compliance|AC204
+AC405|Accounting Capstone 2|Financial case analysis;Research evaluation;Technical defense|AC403
+AC406|Accounting Internship|Accounting operations;Audit documentation;Professional reporting|AC306
+AC407|Integrated Accounting Review|Financial reporting;Management accounting;Taxation integration|AC305,AC303
+AC408|Accountancy Seminar|Professional issues;Case analysis;Technical presentation|AC304
+
+[BSEd|BS Secondary Education]
+ED101|The Teaching Profession|Teacher responsibilities;Professional identity;Teaching ethics
+ED102|Child and Adolescent Development|Developmental stages;Learning differences;Adolescent behavior
+ED103|Purposive Communication|Academic writing;Oral communication;Presentation
+ED104|Understanding the Self|Self-awareness;Personal development;Reflective practice
+ED105|Foundations of Education|Educational philosophy;Educational history;Social foundations|ED101
+ED106|Facilitating Learner-Centered Teaching|Learning theories;Instructional strategies;Learner engagement|ED102
+ED107|Educational Technology 1|Digital learning tools;Instructional media;Technology integration
+ED108|Introduction to Secondary Curriculum|Curriculum standards;Learning outcomes;Curriculum organization|ED101
+ED201|Assessment in Learning 1|Assessment principles;Test construction;Learning measurement|ED106
+ED202|Curriculum Development|Curriculum planning;Learning objectives;Curriculum evaluation|ED108
+ED203|Inclusive Education|Learner diversity;Differentiated instruction;Inclusive strategies|ED102
+ED204|Educational Statistics|Descriptive statistics;Data interpretation;Assessment analysis
+ED205|Assessment in Learning 2|Performance assessment;Rubric design;Feedback strategies|ED201
+ED206|Educational Technology 2|Digital content development;Learning platforms;Multimedia instruction|ED107
+ED207|Classroom Management|Classroom routines;Behavior management;Positive discipline|ED106
+ED208|Teaching Strategies|Lesson planning;Instructional methods;Learning activities|ED202
+ED301|Secondary Subject Pedagogy|Subject instruction;Content sequencing;Pedagogical strategies|ED208
+ED302|Educational Research 1|Research design;Literature review;Data collection|ED204
+ED303|Instructional Materials Development|Resource design;Material evaluation;Instructional alignment|ED206,ED208
+ED304|School and Community Relations|Community engagement;Stakeholder collaboration;School partnerships
+ED305|Educational Research 2|Data analysis;Research interpretation;Research reporting|ED302
+ED306|Field Study 1|Classroom observation;Reflective analysis;Observation documentation|ED207
+ED307|Advanced Teaching Methods|Differentiation;Inquiry-based learning;Instructional evaluation|ED301
+ED308|Educational Leadership|School organization;Leadership strategies;Professional collaboration
+ED401|Field Study 2|Teaching observation;Lesson evaluation;Classroom participation|ED306
+ED402|Teaching Internship Preparation|Teaching portfolios;Lesson preparation;Professional readiness|ED307
+ED403|Action Research|Classroom inquiry;Intervention design;Research evaluation|ED305
+ED404|Professional Education Ethics|Teacher conduct;Learner protection;Professional responsibility|ED101
+ED405|Teaching Internship|Classroom instruction;Assessment implementation;Reflective teaching|ED401,ED402
+ED406|Teaching Portfolio|Evidence collection;Professional reflection;Portfolio presentation|ED402
+ED407|Contemporary Issues in Education|Education policy;Educational innovation;Social issues|ED105
+ED408|Professional Education Seminar|Teaching case analysis;Professional communication;Reflective evaluation|ED403

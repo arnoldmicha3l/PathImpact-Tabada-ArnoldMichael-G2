@@ -1,0 +1,290 @@
+[
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-01",
+    "competency_name": "Database Fundamentals",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-02",
+    "competency_name": "Entity-Relationship Modeling",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-03",
+    "competency_name": "Primary and Foreign Keys",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-04",
+    "competency_name": "Database Normalization",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-05",
+    "competency_name": "SQL Fundamentals",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-06",
+    "competency_name": "SQL Joins",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-07",
+    "competency_name": "Data Integrity",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT321",
+    "competency_code": "IM1-08",
+    "competency_name": "Database Design",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-01",
+    "competency_name": "Database Fundamentals",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-02",
+    "competency_name": "Entity-Relationship Modeling",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-03",
+    "competency_name": "Primary and Foreign Keys",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-04",
+    "competency_name": "Database Normalization",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-05",
+    "competency_name": "SQL Fundamentals",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-06",
+    "competency_name": "SQL Joins",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-07",
+    "competency_name": "Data Integrity",
+    "relevance": 3
+  },
+  {
+    "target": "CSIT327",
+    "competency_code": "IM1-08",
+    "competency_name": "Database Design",
+    "relevance": 3
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-01",
+    "competency_name": "Database Fundamentals",
+    "relevance": 2
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-02",
+    "competency_name": "Entity-Relationship Modeling",
+    "relevance": 2
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-03",
+    "competency_name": "Primary and Foreign Keys",
+    "relevance": 2
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-04",
+    "competency_name": "Database Normalization",
+    "relevance": 2
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-05",
+    "competency_name": "SQL Fundamentals",
+    "relevance": 2
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-06",
+    "competency_name": "SQL Joins",
+    "relevance": 2
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-07",
+    "competency_name": "Data Integrity",
+    "relevance": 2
+  },
+  {
+    "target": "CSITELEC1",
+    "competency_code": "IM1-08",
+    "competency_name": "Database Design",
+    "relevance": 2
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-01",
+    "competency_name": "Database Fundamentals",
+    "relevance": 1
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-02",
+    "competency_name": "Entity-Relationship Modeling",
+    "relevance": 2
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-03",
+    "competency_name": "Primary and Foreign Keys",
+    "relevance": 1
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-04",
+    "competency_name": "Database Normalization",
+    "relevance": 1
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-05",
+    "competency_name": "SQL Fundamentals",
+    "relevance": 1
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-06",
+    "competency_name": "SQL Joins",
+    "relevance": 1
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-07",
+    "competency_name": "Data Integrity",
+    "relevance": 2
+  },
+  {
+    "target": "IT317",
+    "competency_code": "IM1-08",
+    "competency_name": "Database Design",
+    "relevance": 2
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-01",
+    "competency_name": "Database Fundamentals",
+    "relevance": 2
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-02",
+    "competency_name": "Entity-Relationship Modeling",
+    "relevance": 1
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-03",
+    "competency_name": "Primary and Foreign Keys",
+    "relevance": 3
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-04",
+    "competency_name": "Database Normalization",
+    "relevance": 2
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-05",
+    "competency_name": "SQL Fundamentals",
+    "relevance": 3
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-06",
+    "competency_name": "SQL Joins",
+    "relevance": 3
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-07",
+    "competency_name": "Data Integrity",
+    "relevance": 2
+  },
+  {
+    "target": "IT365",
+    "competency_code": "IM1-08",
+    "competency_name": "Database Design",
+    "relevance": 2
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-01",
+    "competency_name": "Database Fundamentals",
+    "relevance": 1
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-02",
+    "competency_name": "Entity-Relationship Modeling",
+    "relevance": 1
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-03",
+    "competency_name": "Primary and Foreign Keys",
+    "relevance": 1
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-04",
+    "competency_name": "Database Normalization",
+    "relevance": 1
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-05",
+    "competency_name": "SQL Fundamentals",
+    "relevance": 1
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-06",
+    "competency_name": "SQL Joins",
+    "relevance": 1
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-07",
+    "competency_name": "Data Integrity",
+    "relevance": 1
+  },
+  {
+    "target": "ITFREEEL1",
+    "competency_code": "IM1-08",
+    "competency_name": "Database Design",
+    "relevance": 1
+  }
+]

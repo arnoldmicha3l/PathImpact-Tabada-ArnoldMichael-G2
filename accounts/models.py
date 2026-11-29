@@ -109,3 +109,5 @@ class StudentProfile(models.Model):
             f"{self.program.code} - "
             f"{self.get_year_level_display()}"
         )
+
+from .experience_models import StudentNotification, StudentOnboarding

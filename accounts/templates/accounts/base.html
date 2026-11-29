@@ -23,6 +23,13 @@
     {% if user.is_authenticated %}
         {% include "accounts/_premium_assets.html" %}
     {% endif %}
+<link rel="stylesheet" href="{% static 'accounts/student_experience.css' %}?v=21-recovery-1">
+
+    <!-- Phase 25A responsive accessibility -->
+    <link rel="stylesheet"
+          href="{% static 'accounts/responsive_accessibility.css' %}?v=25a-1">
+
+<link rel="stylesheet" href="{% static 'accounts/academic_data_notice.css' %}?v=26b4-1">
 </head>
 
 <body class="{% if user.is_authenticated %}mm-authenticated{% else %}mm-public{% endif %} {% block body_class %}{% endblock %}">
@@ -69,6 +76,7 @@
             </div>
 
             <div class="mm-header-actions">
+                {% include "accounts/_student_experience.html" %}
 
                 <details class="mm-account" id="account-menu">
 
@@ -178,6 +186,8 @@
     {% endif %}
 
     <main class="page" id="main" tabindex="-1">
+{% include "accounts/_academic_data_notice.html" %}
+
 
         {% include "accounts/_messages.html" %}
 
@@ -324,6 +334,12 @@
     </script>
 
     {% block extra_scripts %}{% endblock %}
+
+<script src="{% static 'accounts/student_experience.js' %}?v=21-recovery-1" defer></script>
+
+    <!-- Phase 25A accessibility enhancements -->
+    <script defer
+            src="{% static 'accounts/responsive_accessibility.js' %}?v=25a-1"></script>
 
 </body>
 </html>

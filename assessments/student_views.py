@@ -8,6 +8,7 @@ from accounts.access import student_required
 from accounts.models import StudentProfile
 
 from .analysis_rules import DISCLAIMER
+from .curriculum_map import build_curriculum_map
 from .analysis_services import analyze_assessment
 from .result_services import get_saved_assessment_results
 
@@ -163,6 +164,20 @@ def render_workspace(request, module):
         except ValueError:
 
             context["analysis_error"] = True
+
+    if module == "visualization":
+        context["curriculum_map"] = build_curriculum_map(
+            request.user,
+            assessment=assessment,
+        )
+
+    if module in ("analyzer", "readiness"):
+        from .consolidated_readiness import build_consolidated_readiness
+        context["consolidated_readiness"] = build_consolidated_readiness(request.user)
+
+    if module == "recommendations":
+        from .review_plan import build_review_plan
+        context["review_plan"] = build_review_plan(request.user)
 
     return render(
         request,
@@ -358,6 +373,10 @@ def academic_pathway(request):
         "unclassified_subjects": unclassified_subjects,
         "disclaimer": DISCLAIMER,
     }
+
+    context["curriculum_map"] = build_curriculum_map(
+        request.user,
+    )
 
     return render(
         request,

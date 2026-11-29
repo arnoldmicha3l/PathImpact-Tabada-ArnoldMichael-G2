@@ -1,0 +1,332 @@
+{% load static experience_tags %}
+
+{% if request.user.is_authenticated and request.user.role == "student" %}
+{% student_experience as experience %}
+
+{% if experience %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/persistent_experience.css' %}?v=24c-1">
+
+<div class="pxe-header-tools">
+
+    <button type="button"
+            class="pxe-guide-trigger"
+            data-pxe-guide-open
+            title="Getting Started"
+            aria-label="Open Getting Started guide">
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/>
+            <path d="M12 17h.01"/>
+        </svg>
+    </button>
+
+    <details class="pxe-notifications">
+
+        <summary class="pxe-bell"
+                 aria-label="Notifications: {{ experience.unread_count }} unread">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
+
+            {% if experience.unread_count %}
+            <span class="pxe-unread-count">
+                {% if experience.unread_count > 99 %}
+                    99+
+                {% else %}
+                    {{ experience.unread_count }}
+                {% endif %}
+            </span>
+            {% endif %}
+
+        </summary>
+
+        <section class="pxe-panel"
+                 aria-label="Recent notifications">
+
+            <header class="pxe-panel-header">
+                <div>
+                    <h2>Notifications</h2>
+                    <p>{{ experience.unread_count }} unread</p>
+                </div>
+
+                {% if experience.unread_count %}
+                <form method="post"
+                      action="{% url 'accounts:notifications_read_all' %}">
+                    {% csrf_token %}
+                    <input type="hidden"
+                           name="next"
+                           value="{{ request.get_full_path }}">
+                    <button class="pxe-text-button"
+                            type="submit">
+                        Mark all as read
+                    </button>
+                </form>
+                {% endif %}
+            </header>
+
+            <div class="pxe-notification-list">
+
+                {% for notification in experience.notifications %}
+
+                <form method="post"
+                      action="{% url 'accounts:notification_read' notification.pk %}"
+                      class="pxe-notification-form">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="open" value="1">
+
+                    <input type="hidden"
+                           name="next"
+                           value="{{ request.get_full_path }}">
+
+                    <button type="submit"
+                            class="pxe-notification {% if not notification.is_read %}pxe-unread{% endif %}">
+
+                        <span class="pxe-notification-icon"
+                              aria-hidden="true">
+
+                            {% if notification.kind == "assessment" %}
+                                &#10003;
+                            {% elif notification.kind == "review" %}
+                                &#9733;
+                            {% elif notification.kind == "profile" %}
+                                &#9679;
+                            {% else %}
+                                &#8599;
+                            {% endif %}
+
+                        </span>
+
+                        <span class="pxe-notification-content">
+
+                            <strong>{{ notification.title }}</strong>
+
+                            <span>{{ notification.message }}</span>
+
+                            <small>
+                                {{ notification.created_at|timesince }} ago
+                            </small>
+
+                        </span>
+
+                        {% if not notification.is_read %}
+                        <span class="pxe-unread-dot"
+                              aria-label="Unread"></span>
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+                {% empty %}
+
+                <div class="pxe-empty">
+                    <strong>You're all caught up.</strong>
+                    <p>New academic updates will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <footer class="pxe-panel-footer">
+                <a href="{% url 'accounts:notifications' %}">
+                    View all notifications
+                </a>
+            </footer>
+
+        </section>
+
+    </details>
+
+</div>
+
+<dialog id="pxe-guide"
+        class="pxe-guide"
+        aria-labelledby="pxe-guide-title"
+        data-auto-open="{% if experience.show_onboarding %}true{% else %}false{% endif %}">
+
+    <form id="pxe-guide-form"
+          method="post"
+          action="{% url 'accounts:onboarding_update' %}">
+
+        {% csrf_token %}
+
+        <div class="pxe-guide-top">
+
+            <span class="pxe-guide-brand">PATHIMPACT</span>
+
+            <button type="button"
+                    class="pxe-guide-close"
+                    data-pxe-guide-close
+                    aria-label="Close guide">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="pxe-guide-progress"
+             role="progressbar"
+             aria-label="Guide progress"
+             aria-valuemin="1"
+             aria-valuemax="5"
+             aria-valuenow="1">
+
+            <span id="pxe-guide-progress-fill"></span>
+
+        </div>
+
+        <p class="pxe-guide-step-number"
+           id="pxe-guide-step-number">
+            STEP 1 OF 5
+        </p>
+
+        <div class="pxe-guide-step" data-pxe-step="0">
+
+            <span class="pxe-guide-symbol">01</span>
+
+            <h2 id="pxe-guide-title">
+                Welcome to PathImpact
+            </h2>
+
+            <p>
+                Understand your academic competencies,
+                explore subject relationships, and identify
+                areas that may need further review.
+            </p>
+
+        </div>
+
+        <div class="pxe-guide-step"
+             data-pxe-step="1"
+             hidden>
+
+            <span class="pxe-guide-symbol">02</span>
+
+            <h2>Your academic profile</h2>
+
+            <p>
+                Keep your academic program and year level
+                updated to access the appropriate curriculum.
+            </p>
+
+            <a href="{% url 'accounts:edit_profile' %}">
+                Open academic profile
+            </a>
+
+        </div>
+
+        <div class="pxe-guide-step"
+             data-pxe-step="2"
+             hidden>
+
+            <span class="pxe-guide-symbol">03</span>
+
+            <h2>Explore your academic pathway</h2>
+
+            <p>
+                Discover your subjects, prerequisite
+                relationships, and competencies across
+                your academic program.
+            </p>
+
+            <a href="{% url 'academic_pathway' %}">
+                Explore academic pathway
+            </a>
+
+        </div>
+
+        <div class="pxe-guide-step"
+             data-pxe-step="3"
+             hidden>
+
+            <span class="pxe-guide-symbol">04</span>
+
+            <h2>Assess your competencies</h2>
+
+            <p>
+                Select a configured subject and rate
+                your current understanding of each competency
+                using the five-point assessment scale.
+            </p>
+
+            <a href="{% url 'assessment_create' %}">
+                Start an assessment
+            </a>
+
+        </div>
+
+        <div class="pxe-guide-step"
+             data-pxe-step="4"
+             hidden>
+
+            <span class="pxe-guide-symbol">05</span>
+
+            <h2>Discover what to review next</h2>
+
+            <p>
+                Explore your readiness results, affected
+                subjects, and prioritized review recommendations.
+                Results are advisory and based on self-assessment.
+            </p>
+
+            <a href="{% url 'review_recommendations' %}">
+                Explore review recommendations
+            </a>
+
+        </div>
+
+        <p id="pxe-guide-error"
+           class="pxe-guide-error"
+           role="alert"
+           hidden></p>
+
+        <footer class="pxe-guide-footer">
+
+            <button type="button"
+                    class="pxe-text-button"
+                    data-pxe-skip>
+                Skip guide
+            </button>
+
+            <div class="pxe-guide-navigation">
+
+                <button type="button"
+                        class="pxe-secondary-button"
+                        data-pxe-previous
+                        disabled>
+                    Back
+                </button>
+
+                <button type="button"
+                        class="pxe-primary-button"
+                        data-pxe-next>
+                    Continue
+                </button>
+
+            </div>
+
+        </footer>
+
+    </form>
+
+</dialog>
+
+<script src="{% static 'accounts/persistent_experience.js' %}?v=24c-1"
+        defer></script>
+
+{% endif %}
+{% endif %}

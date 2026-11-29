@@ -1,0 +1,347 @@
+source_code|source_name|target_code|target_name|competency_code|competency_name|relevance|status
+CS132|Introduction to Computer Systems|IT227|Networking 1|BSIT-CS132-01|Computer architecture||REVIEW_REQUIRED
+CS132|Introduction to Computer Systems|IT227|Networking 1|BSIT-CS132-02|Hardware components||REVIEW_REQUIRED
+CS132|Introduction to Computer Systems|IT227|Networking 1|BSIT-CS132-03|Memory and storage||REVIEW_REQUIRED
+CS132|Introduction to Computer Systems|IT227|Networking 1|BSIT-CS132-04|Operating system interaction||REVIEW_REQUIRED
+CS132|Introduction to Computer Systems|IT227|Networking 1|BSIT-CS132-05|Basic system troubleshooting||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CS132|Introduction to Computer Systems|BSIT-CSIT111-01|Computer hardware and software||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CS132|Introduction to Computer Systems|BSIT-CSIT111-02|Operating system fundamentals||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CS132|Introduction to Computer Systems|BSIT-CSIT111-03|Digital information representation||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CS132|Introduction to Computer Systems|BSIT-CSIT111-04|Computing applications||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CS132|Introduction to Computer Systems|BSIT-CSIT111-05|Responsible technology use||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CSIT213|Social Issues and Professional Practice|BSIT-CSIT111-01|Computer hardware and software||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CSIT213|Social Issues and Professional Practice|BSIT-CSIT111-02|Operating system fundamentals||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CSIT213|Social Issues and Professional Practice|BSIT-CSIT111-03|Digital information representation||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CSIT213|Social Issues and Professional Practice|BSIT-CSIT111-04|Computing applications||REVIEW_REQUIRED
+CSIT111|Introduction to Computing|CSIT213|Social Issues and Professional Practice|BSIT-CSIT111-05|Responsible technology use||REVIEW_REQUIRED
+CSIT112|Discrete Structures 1|CSIT212|Quantitative Methods|BSIT-CSIT112-01|Propositional logic||REVIEW_REQUIRED
+CSIT112|Discrete Structures 1|CSIT212|Quantitative Methods|BSIT-CSIT112-02|Sets and relations||REVIEW_REQUIRED
+CSIT112|Discrete Structures 1|CSIT212|Quantitative Methods|BSIT-CSIT112-03|Functions||REVIEW_REQUIRED
+CSIT112|Discrete Structures 1|CSIT212|Quantitative Methods|BSIT-CSIT112-04|Combinatorics||REVIEW_REQUIRED
+CSIT112|Discrete Structures 1|CSIT212|Quantitative Methods|BSIT-CSIT112-05|Graph fundamentals||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT122|Intermediate Programming|BSIT-CSIT121-01|Variables and data types||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT122|Intermediate Programming|BSIT-CSIT121-02|Expressions and operators||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT122|Intermediate Programming|BSIT-CSIT121-03|Conditional statements||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT122|Intermediate Programming|BSIT-CSIT121-04|Loops and iteration||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT122|Intermediate Programming|BSIT-CSIT121-05|Functions and debugging||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT201|Platform-based Development 2 (Web)|BSIT-CSIT121-01|Variables and data types||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT201|Platform-based Development 2 (Web)|BSIT-CSIT121-02|Expressions and operators||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT201|Platform-based Development 2 (Web)|BSIT-CSIT121-03|Conditional statements||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT201|Platform-based Development 2 (Web)|BSIT-CSIT121-04|Loops and iteration||REVIEW_REQUIRED
+CSIT121|Fundamentals of Programming|CSIT201|Platform-based Development 2 (Web)|BSIT-CSIT121-05|Functions and debugging||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT221|Data Structures and Algorithms|BSIT-CSIT122-01|Modular programming||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT221|Data Structures and Algorithms|BSIT-CSIT122-02|Arrays and collections||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT221|Data Structures and Algorithms|BSIT-CSIT122-03|String manipulation||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT221|Data Structures and Algorithms|BSIT-CSIT122-04|File handling||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT221|Data Structures and Algorithms|BSIT-CSIT122-05|Program testing and debugging||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT227|Object-oriented Programming 1|BSIT-CSIT122-01|Modular programming||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT227|Object-oriented Programming 1|BSIT-CSIT122-02|Arrays and collections||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT227|Object-oriented Programming 1|BSIT-CSIT122-03|String manipulation||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT227|Object-oriented Programming 1|BSIT-CSIT122-04|File handling||REVIEW_REQUIRED
+CSIT122|Intermediate Programming|CSIT227|Object-oriented Programming 1|BSIT-CSIT122-05|Program testing and debugging||REVIEW_REQUIRED
+CSIT212|Quantitative Methods|IT365|Data Analytics 1|BSIT-CSIT212-01|Probability fundamentals||REVIEW_REQUIRED
+CSIT212|Quantitative Methods|IT365|Data Analytics 1|BSIT-CSIT212-02|Descriptive statistics||REVIEW_REQUIRED
+CSIT212|Quantitative Methods|IT365|Data Analytics 1|BSIT-CSIT212-03|Mathematical modeling||REVIEW_REQUIRED
+CSIT212|Quantitative Methods|IT365|Data Analytics 1|BSIT-CSIT212-04|Optimization techniques||REVIEW_REQUIRED
+CSIT212|Quantitative Methods|IT365|Data Analytics 1|BSIT-CSIT212-05|Quantitative decision making||REVIEW_REQUIRED
+CSIT213|Social Issues and Professional Practice|IT317|Project Management for IT|BSIT-CSIT213-01|Professional computing ethics||REVIEW_REQUIRED
+CSIT213|Social Issues and Professional Practice|IT317|Project Management for IT|BSIT-CSIT213-02|Data privacy principles||REVIEW_REQUIRED
+CSIT213|Social Issues and Professional Practice|IT317|Project Management for IT|BSIT-CSIT213-03|Intellectual property||REVIEW_REQUIRED
+CSIT213|Social Issues and Professional Practice|IT317|Project Management for IT|BSIT-CSIT213-04|Social impacts of computing||REVIEW_REQUIRED
+CSIT213|Social Issues and Professional Practice|IT317|Project Management for IT|BSIT-CSIT213-05|Professional accountability||REVIEW_REQUIRED
+CSIT221|Data Structures and Algorithms|CSIT226|Information Management 1|BSIT-CSIT221-01|Arrays and linked lists||REVIEW_REQUIRED
+CSIT221|Data Structures and Algorithms|CSIT226|Information Management 1|BSIT-CSIT221-02|Stacks and queues||REVIEW_REQUIRED
+CSIT221|Data Structures and Algorithms|CSIT226|Information Management 1|BSIT-CSIT221-03|Trees and graphs||REVIEW_REQUIRED
+CSIT221|Data Structures and Algorithms|CSIT226|Information Management 1|BSIT-CSIT221-04|Searching and sorting||REVIEW_REQUIRED
+CSIT221|Data Structures and Algorithms|CSIT226|Information Management 1|BSIT-CSIT221-05|Algorithm complexity||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-01|Database Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-02|Entity-Relationship Modeling||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-03|Primary and Foreign Keys||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-04|Database Normalization||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-05|SQL Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-06|SQL Joins||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-07|Data Integrity||REVIEW_REQUIRED
+CSIT226|Information Management 1|CS348|Operating Systems|IM1-08|Database Design||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-01|Database Fundamentals|3|EXISTING
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-02|Entity-Relationship Modeling|3|EXISTING
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-03|Primary and Foreign Keys|3|EXISTING
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-04|Database Normalization|3|EXISTING
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-05|SQL Fundamentals|3|EXISTING
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-06|SQL Joins|3|EXISTING
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-07|Data Integrity|3|EXISTING
+CSIT226|Information Management 1|CSIT321|Applications Development and Emerging Technologies|IM1-08|Database Design|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-01|Database Fundamentals|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-02|Entity-Relationship Modeling|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-03|Primary and Foreign Keys|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-04|Database Normalization|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-05|SQL Fundamentals|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-06|SQL Joins|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-07|Data Integrity|3|EXISTING
+CSIT226|Information Management 1|CSIT327|Information Management 2|IM1-08|Database Design|3|EXISTING
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-01|Database Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-02|Entity-Relationship Modeling||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-03|Primary and Foreign Keys||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-04|Database Normalization||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-05|SQL Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-06|SQL Joins||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-07|Data Integrity||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT332|Technical Communication for CS/IT|IM1-08|Database Design||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-01|Database Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-02|Entity-Relationship Modeling||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-03|Primary and Foreign Keys||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-04|Database Normalization||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-05|SQL Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-06|SQL Joins||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-07|Data Integrity||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT335|Testing and Quality Assurance|IM1-08|Database Design||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-01|Database Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-02|Entity-Relationship Modeling||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-03|Primary and Foreign Keys||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-04|Database Normalization||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-05|SQL Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-06|SQL Joins||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-07|Data Integrity||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT337|Correlation Course|IM1-08|Database Design||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-01|Database Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-02|Entity-Relationship Modeling||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-03|Primary and Foreign Keys||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-04|Database Normalization||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-05|SQL Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-06|SQL Joins||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-07|Data Integrity||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSIT340|Industry Elective 1|IM1-08|Database Design||REVIEW_REQUIRED
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-01|Database Fundamentals|2|EXISTING
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-02|Entity-Relationship Modeling|2|EXISTING
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-03|Primary and Foreign Keys|2|EXISTING
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-04|Database Normalization|2|EXISTING
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-05|SQL Fundamentals|2|EXISTING
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-06|SQL Joins|2|EXISTING
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-07|Data Integrity|2|EXISTING
+CSIT226|Information Management 1|CSITELEC1|CSIT Elective 1|IM1-08|Database Design|2|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-01|Database Fundamentals|1|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-02|Entity-Relationship Modeling|2|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-03|Primary and Foreign Keys|1|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-04|Database Normalization|1|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-05|SQL Fundamentals|1|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-06|SQL Joins|1|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-07|Data Integrity|2|EXISTING
+CSIT226|Information Management 1|IT317|Project Management for IT|IM1-08|Database Design|2|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-01|Database Fundamentals|2|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-02|Entity-Relationship Modeling|1|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-03|Primary and Foreign Keys|3|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-04|Database Normalization|2|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-05|SQL Fundamentals|3|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-06|SQL Joins|3|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-07|Data Integrity|2|EXISTING
+CSIT226|Information Management 1|IT365|Data Analytics 1|IM1-08|Database Design|2|EXISTING
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-01|Database Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-02|Entity-Relationship Modeling||REVIEW_REQUIRED
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-03|Primary and Foreign Keys||REVIEW_REQUIRED
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-04|Database Normalization||REVIEW_REQUIRED
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-05|SQL Fundamentals||REVIEW_REQUIRED
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-06|SQL Joins||REVIEW_REQUIRED
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-07|Data Integrity||REVIEW_REQUIRED
+CSIT226|Information Management 1|IT465|Data Analytics 2|IM1-08|Database Design||REVIEW_REQUIRED
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-01|Database Fundamentals|1|EXISTING
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-02|Entity-Relationship Modeling|1|EXISTING
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-03|Primary and Foreign Keys|1|EXISTING
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-04|Database Normalization|1|EXISTING
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-05|SQL Fundamentals|1|EXISTING
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-06|SQL Joins|1|EXISTING
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-07|Data Integrity|1|EXISTING
+CSIT226|Information Management 1|ITFREEEL1|Free Elective 1|IM1-08|Database Design|1|EXISTING
+CSIT227|Object-oriented Programming 1|CSIT228|Object-oriented Programming 2|BSIT-CSIT227-01|Classes and objects||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT228|Object-oriented Programming 2|BSIT-CSIT227-02|Encapsulation||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT228|Object-oriented Programming 2|BSIT-CSIT227-03|Inheritance||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT228|Object-oriented Programming 2|BSIT-CSIT227-04|Polymorphism||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT228|Object-oriented Programming 2|BSIT-CSIT227-05|Object-oriented design||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT284|Platform-based Development 3 (Mobile)|BSIT-CSIT227-01|Classes and objects||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT284|Platform-based Development 3 (Mobile)|BSIT-CSIT227-02|Encapsulation||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT284|Platform-based Development 3 (Mobile)|BSIT-CSIT227-03|Inheritance||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT284|Platform-based Development 3 (Mobile)|BSIT-CSIT227-04|Polymorphism||REVIEW_REQUIRED
+CSIT227|Object-oriented Programming 1|CSIT284|Platform-based Development 3 (Mobile)|BSIT-CSIT227-05|Object-oriented design||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CS348|Operating Systems|BSIT-CSIT228-01|Advanced object-oriented design||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CS348|Operating Systems|BSIT-CSIT228-02|Interfaces and abstraction||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CS348|Operating Systems|BSIT-CSIT228-03|Exception handling||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CS348|Operating Systems|BSIT-CSIT228-04|Design patterns||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CS348|Operating Systems|BSIT-CSIT228-05|Application integration||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT228-01|Advanced object-oriented design||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT228-02|Interfaces and abstraction||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT228-03|Exception handling||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT228-04|Design patterns||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT228-05|Application integration||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT340|Industry Elective 1|BSIT-CSIT228-01|Advanced object-oriented design||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT340|Industry Elective 1|BSIT-CSIT228-02|Interfaces and abstraction||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT340|Industry Elective 1|BSIT-CSIT228-03|Exception handling||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT340|Industry Elective 1|BSIT-CSIT228-04|Design patterns||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSIT340|Industry Elective 1|BSIT-CSIT228-05|Application integration||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSITELEC1|CSIT Elective 1|BSIT-CSIT228-01|Advanced object-oriented design||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSITELEC1|CSIT Elective 1|BSIT-CSIT228-02|Interfaces and abstraction||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSITELEC1|CSIT Elective 1|BSIT-CSIT228-03|Exception handling||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSITELEC1|CSIT Elective 1|BSIT-CSIT228-04|Design patterns||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|CSITELEC1|CSIT Elective 1|BSIT-CSIT228-05|Application integration||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|IT465|Data Analytics 2|BSIT-CSIT228-01|Advanced object-oriented design||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|IT465|Data Analytics 2|BSIT-CSIT228-02|Interfaces and abstraction||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|IT465|Data Analytics 2|BSIT-CSIT228-03|Exception handling||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|IT465|Data Analytics 2|BSIT-CSIT228-04|Design patterns||REVIEW_REQUIRED
+CSIT228|Object-oriented Programming 2|IT465|Data Analytics 2|BSIT-CSIT228-05|Application integration||REVIEW_REQUIRED
+CSIT238|Human Computer Interaction|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT238-01|User-centered design||REVIEW_REQUIRED
+CSIT238|Human Computer Interaction|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT238-02|Usability principles||REVIEW_REQUIRED
+CSIT238|Human Computer Interaction|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT238-03|Interaction design||REVIEW_REQUIRED
+CSIT238|Human Computer Interaction|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT238-04|Interface prototyping||REVIEW_REQUIRED
+CSIT238|Human Computer Interaction|CSIT321|Applications Development and Emerging Technologies|BSIT-CSIT238-05|Usability evaluation||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS322|Programming Languages|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS322|Programming Languages|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS322|Programming Languages|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS322|Programming Languages|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS322|Programming Languages|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS345|Intelligent Systems 1|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS345|Intelligent Systems 1|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS345|Intelligent Systems 1|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS345|Intelligent Systems 1|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS345|Intelligent Systems 1|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS366|Modeling and Simulation|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS366|Modeling and Simulation|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS366|Modeling and Simulation|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS366|Modeling and Simulation|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CS366|Modeling and Simulation|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT341|Industry Elective 2|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT341|Industry Elective 2|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT341|Industry Elective 2|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT341|Industry Elective 2|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT341|Industry Elective 2|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT342|Industry Elective 3|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT342|Industry Elective 3|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT342|Industry Elective 3|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT342|Industry Elective 3|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT342|Industry Elective 3|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT343|Industry Elective 4|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT343|Industry Elective 4|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT343|Industry Elective 4|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT343|Industry Elective 4|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT343|Industry Elective 4|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT348|Robotics|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT348|Robotics|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT348|Robotics|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT348|Robotics|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT348|Robotics|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT349|Applied AI|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT349|Applied AI|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT349|Applied AI|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT349|Applied AI|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT349|Applied AI|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT360|Introduction to Blockchain|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT360|Introduction to Blockchain|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT360|Introduction to Blockchain|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT360|Introduction to Blockchain|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT360|Introduction to Blockchain|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT440|Industry Trends|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT440|Industry Trends|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT440|Industry Trends|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT440|Industry Trends|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSIT440|Industry Trends|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC2|CSIT Elective 2|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC2|CSIT Elective 2|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC2|CSIT Elective 2|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC2|CSIT Elective 2|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC2|CSIT Elective 2|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC3|CSIT Elective 3|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC3|CSIT Elective 3|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC3|CSIT Elective 3|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC3|CSIT Elective 3|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC3|CSIT Elective 3|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC4|CSIT Elective 4|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC4|CSIT Elective 4|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC4|CSIT Elective 4|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC4|CSIT Elective 4|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|CSITELEC4|CSIT Elective 4|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT332|Capstone and Research 1|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT332|Capstone and Research 1|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT332|Capstone and Research 1|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT332|Capstone and Research 1|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT332|Capstone and Research 1|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT342|Systems Integration and Architecture 1|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT342|Systems Integration and Architecture 1|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT342|Systems Integration and Architecture 1|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT342|Systems Integration and Architecture 1|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT342|Systems Integration and Architecture 1|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT461|Advanced Web Systems|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT461|Advanced Web Systems|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT461|Advanced Web Systems|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT461|Advanced Web Systems|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT461|Advanced Web Systems|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT462|Advanced Mobile Technologies|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT462|Advanced Mobile Technologies|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT462|Advanced Mobile Technologies|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT462|Advanced Mobile Technologies|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT462|Advanced Mobile Technologies|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT463|Advanced Multimedia Systems|BSIT-CSIT321-01|Application architecture||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT463|Advanced Multimedia Systems|BSIT-CSIT321-02|Frontend development||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT463|Advanced Multimedia Systems|BSIT-CSIT321-03|Backend services||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT463|Advanced Multimedia Systems|BSIT-CSIT321-04|API integration||REVIEW_REQUIRED
+CSIT321|Applications Development and Emerging Technologies|IT463|Advanced Multimedia Systems|BSIT-CSIT321-05|Application deployment||REVIEW_REQUIRED
+CSIT327|Information Management 2|IT334|IS Strategy|BSIT-CSIT327-01|Advanced SQL||REVIEW_REQUIRED
+CSIT327|Information Management 2|IT334|IS Strategy|BSIT-CSIT327-02|Database indexing||REVIEW_REQUIRED
+CSIT327|Information Management 2|IT334|IS Strategy|BSIT-CSIT327-03|Query optimization||REVIEW_REQUIRED
+CSIT327|Information Management 2|IT334|IS Strategy|BSIT-CSIT327-04|Transaction concurrency||REVIEW_REQUIRED
+CSIT327|Information Management 2|IT334|IS Strategy|BSIT-CSIT327-05|Database administration||REVIEW_REQUIRED
+CSIT385|Information Assurance and Security 1|IT386|Information Assurance and Security 2|BSIT-CSIT385-01|Security fundamentals||REVIEW_REQUIRED
+CSIT385|Information Assurance and Security 1|IT386|Information Assurance and Security 2|BSIT-CSIT385-02|Threat identification||REVIEW_REQUIRED
+CSIT385|Information Assurance and Security 1|IT386|Information Assurance and Security 2|BSIT-CSIT385-03|Access control||REVIEW_REQUIRED
+CSIT385|Information Assurance and Security 1|IT386|Information Assurance and Security 2|BSIT-CSIT385-04|Cryptographic principles||REVIEW_REQUIRED
+CSIT385|Information Assurance and Security 1|IT386|Information Assurance and Security 2|BSIT-CSIT385-05|Security risk assessment||REVIEW_REQUIRED
+IT227|Networking 1|IT228|Networking 2|BSIT-IT227-01|Network models||REVIEW_REQUIRED
+IT227|Networking 1|IT228|Networking 2|BSIT-IT227-02|IP addressing||REVIEW_REQUIRED
+IT227|Networking 1|IT228|Networking 2|BSIT-IT227-03|Subnetting||REVIEW_REQUIRED
+IT227|Networking 1|IT228|Networking 2|BSIT-IT227-04|Network devices||REVIEW_REQUIRED
+IT227|Networking 1|IT228|Networking 2|BSIT-IT227-05|Network troubleshooting||REVIEW_REQUIRED
+IT228|Networking 2|CSIT385|Information Assurance and Security 1|BSIT-IT228-01|Routing fundamentals||REVIEW_REQUIRED
+IT228|Networking 2|CSIT385|Information Assurance and Security 1|BSIT-IT228-02|Network switching||REVIEW_REQUIRED
+IT228|Networking 2|CSIT385|Information Assurance and Security 1|BSIT-IT228-03|Virtual LAN configuration||REVIEW_REQUIRED
+IT228|Networking 2|CSIT385|Information Assurance and Security 1|BSIT-IT228-04|Network services||REVIEW_REQUIRED
+IT228|Networking 2|CSIT385|Information Assurance and Security 1|BSIT-IT228-05|Advanced network troubleshooting||REVIEW_REQUIRED
+IT228|Networking 2|IT344|Systems Administration and Maintenance|BSIT-IT228-01|Routing fundamentals||REVIEW_REQUIRED
+IT228|Networking 2|IT344|Systems Administration and Maintenance|BSIT-IT228-02|Network switching||REVIEW_REQUIRED
+IT228|Networking 2|IT344|Systems Administration and Maintenance|BSIT-IT228-03|Virtual LAN configuration||REVIEW_REQUIRED
+IT228|Networking 2|IT344|Systems Administration and Maintenance|BSIT-IT228-04|Network services||REVIEW_REQUIRED
+IT228|Networking 2|IT344|Systems Administration and Maintenance|BSIT-IT228-05|Advanced network troubleshooting||REVIEW_REQUIRED
+IT317|Project Management for IT|IT332|Capstone and Research 1|BSIT-IT317-01|Project scope||REVIEW_REQUIRED
+IT317|Project Management for IT|IT332|Capstone and Research 1|BSIT-IT317-02|Work breakdown structure||REVIEW_REQUIRED
+IT317|Project Management for IT|IT332|Capstone and Research 1|BSIT-IT317-03|Schedule planning||REVIEW_REQUIRED
+IT317|Project Management for IT|IT332|Capstone and Research 1|BSIT-IT317-04|Risk management||REVIEW_REQUIRED
+IT317|Project Management for IT|IT332|Capstone and Research 1|BSIT-IT317-05|Project monitoring||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT411|Capstone and Research 2|BSIT-IT332-01|Research problem formulation||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT411|Capstone and Research 2|BSIT-IT332-02|Literature review||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT411|Capstone and Research 2|BSIT-IT332-03|Research methodology||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT411|Capstone and Research 2|BSIT-IT332-04|Requirements analysis||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT411|Capstone and Research 2|BSIT-IT332-05|Research proposal development||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT412|OJT/Practicum|BSIT-IT332-01|Research problem formulation||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT412|OJT/Practicum|BSIT-IT332-02|Literature review||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT412|OJT/Practicum|BSIT-IT332-03|Research methodology||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT412|OJT/Practicum|BSIT-IT332-04|Requirements analysis||REVIEW_REQUIRED
+IT332|Capstone and Research 1|IT412|OJT/Practicum|BSIT-IT332-05|Research proposal development||REVIEW_REQUIRED
+IT365|Data Analytics 1|IT332|Capstone and Research 1|BSIT-IT365-01|Data cleaning||REVIEW_REQUIRED
+IT365|Data Analytics 1|IT332|Capstone and Research 1|BSIT-IT365-02|Exploratory data analysis||REVIEW_REQUIRED
+IT365|Data Analytics 1|IT332|Capstone and Research 1|BSIT-IT365-03|Descriptive statistics||REVIEW_REQUIRED
+IT365|Data Analytics 1|IT332|Capstone and Research 1|BSIT-IT365-04|Data visualization||REVIEW_REQUIRED
+IT365|Data Analytics 1|IT332|Capstone and Research 1|BSIT-IT365-05|Regression analysis||REVIEW_REQUIRED
+NSTP111|National Service Training Program 1|NSTP112|National Service Training Program 2|BSIT-NSTP111-01|Civic responsibility||REVIEW_REQUIRED
+NSTP111|National Service Training Program 1|NSTP112|National Service Training Program 2|BSIT-NSTP111-02|Community needs assessment||REVIEW_REQUIRED
+NSTP111|National Service Training Program 1|NSTP112|National Service Training Program 2|BSIT-NSTP111-03|Citizenship and service||REVIEW_REQUIRED
+NSTP111|National Service Training Program 1|NSTP112|National Service Training Program 2|BSIT-NSTP111-04|Community safety||REVIEW_REQUIRED
+NSTP111|National Service Training Program 1|NSTP112|National Service Training Program 2|BSIT-NSTP111-05|Volunteer planning||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE104|Fitness Exercises / PATHFit 2|BSIT-PE103-01|Movement fundamentals||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE104|Fitness Exercises / PATHFit 2|BSIT-PE103-02|Physical fitness principles||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE104|Fitness Exercises / PATHFit 2|BSIT-PE103-03|Safe exercise technique||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE104|Fitness Exercises / PATHFit 2|BSIT-PE103-04|Movement coordination||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE104|Fitness Exercises / PATHFit 2|BSIT-PE103-05|Personal fitness assessment||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE205|PATHFit 3 - Sports and Recreation|BSIT-PE103-01|Movement fundamentals||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE205|PATHFit 3 - Sports and Recreation|BSIT-PE103-02|Physical fitness principles||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE205|PATHFit 3 - Sports and Recreation|BSIT-PE103-03|Safe exercise technique||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE205|PATHFit 3 - Sports and Recreation|BSIT-PE103-04|Movement coordination||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE205|PATHFit 3 - Sports and Recreation|BSIT-PE103-05|Personal fitness assessment||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE206|PATHFit 4 - Sports and Recreation|BSIT-PE103-01|Movement fundamentals||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE206|PATHFit 4 - Sports and Recreation|BSIT-PE103-02|Physical fitness principles||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE206|PATHFit 4 - Sports and Recreation|BSIT-PE103-03|Safe exercise technique||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE206|PATHFit 4 - Sports and Recreation|BSIT-PE103-04|Movement coordination||REVIEW_REQUIRED
+PE103|Movement Enhancement / PATHFit 1|PE206|PATHFit 4 - Sports and Recreation|BSIT-PE103-05|Personal fitness assessment||REVIEW_REQUIRED
