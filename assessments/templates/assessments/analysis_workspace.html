@@ -1,0 +1,987 @@
+
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}{{ heading }} | PathImpact{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet"
+      href="{% static 'accounts/analysis_workspace.css' %}?v=14f">
+{% endblock %}
+
+{% block content %}
+
+<div class="aw-workspace">
+
+    <!-- PAGE HEADER -->
+
+    <header class="aw-header">
+
+        <div>
+
+            <span class="aw-eyebrow">
+                Academic workspace
+            </span>
+
+            <h1>{{ heading }}</h1>
+
+            <p>{{ description }}</p>
+
+        </div>
+
+        <a class="aw-button aw-primary"
+           href="{% url 'assessment_create' %}">
+            + New assessment
+        </a>
+
+    </header>
+
+
+    <!-- ASSESSMENT SELECTION -->
+
+    {% if assessments %}
+
+    <section class="aw-panel aw-selection">
+
+        <form method="get">
+
+            <label for="assessment">
+                Selected assessment
+            </label>
+
+            <div class="aw-selection-row">
+
+                <select name="assessment" id="assessment">
+
+                    {% for item in assessments %}
+
+                    <option value="{{ item.pk }}"
+                        {% if item.pk == assessment.pk %}
+                            selected
+                        {% endif %}>
+
+                        Assessment #{{ item.pk }}
+                        &mdash;
+                        {{ item.completed_at|date:"M d, Y · g:i A" }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button class="aw-button aw-primary"
+                        type="submit">
+                    View results
+                </button>
+
+                {% if assessment %}
+
+                <a class="aw-button"
+                   href="{% url 'assessment_detail' assessment.pk %}">
+                    Assessment details
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ANALYSIS ERROR STATE -->
+
+    {% if analysis_error %}
+
+        <section class="aw-panel aw-empty">
+
+            <h2>Analysis unavailable</h2>
+
+            <p>
+                The configured academic information could
+                not be analyzed. Please contact the administrator.
+            </p>
+
+        </section>
+
+
+    <!-- EMPTY ASSESSMENT STATE -->
+
+    {% elif not assessment %}
+
+        <section class="aw-panel aw-empty">
+
+            <span class="aw-empty-symbol">+</span>
+
+            <h2>No completed assessment yet</h2>
+
+            <p>
+                Complete a competency self-assessment
+                to view your academic analysis.
+            </p>
+
+            <a class="aw-button aw-primary"
+               href="{% url 'assessment_create' %}">
+                Start self-assessment
+            </a>
+
+        </section>
+
+
+    <!-- ANALYSIS RESULTS -->
+
+    {% elif analysis %}
+
+
+        <!-- SUMMARY METRICS -->
+
+        <div class="aw-metrics">
+
+            <article class="aw-metric">
+
+                <span>Competencies assessed</span>
+
+                <strong>
+                    {{ analysis.response_count }}
+                </strong>
+
+                <small>Recorded self-ratings</small>
+
+            </article>
+
+            <article class="aw-metric">
+
+                <span>Competency gaps</span>
+
+                <strong>
+                    {{ analysis.gap_count }}
+                </strong>
+
+                <small>Ratings of 1 to 3</small>
+
+            </article>
+
+            <article class="aw-metric">
+
+                <span>Affected subjects</span>
+
+                <strong>
+                    {{ analysis.affected_subject_count }}
+                </strong>
+
+                <small>Defined academic impacts</small>
+
+            </article>
+
+            <article class="aw-metric">
+
+                <span>Review recommendations</span>
+
+                <strong>
+                    {{ analysis.recommendations|length }}
+                </strong>
+
+                <small>Prioritized review activities</small>
+
+            </article>
+
+        </div>
+
+
+        <!-- ANALYTICAL MODULE NAVIGATION -->
+
+        <nav class="aw-tabs"
+             aria-label="Analysis modules">
+
+            <a href="{% url 'path_impact_analyzer' %}?assessment={{ assessment.pk }}"
+               {% if module == "analyzer" %}
+                   class="active"
+                   aria-current="page"
+               {% endif %}>
+                Path Impact
+            </a>
+
+            <a href="{% url 'readiness_results' %}?assessment={{ assessment.pk }}"
+               {% if module == "readiness" %}
+                   class="active"
+                   aria-current="page"
+               {% endif %}>
+                Readiness
+            </a>
+
+            <a href="{% url 'academic_visualization' %}?assessment={{ assessment.pk }}"
+               {% if module == "visualization" %}
+                   class="active"
+                   aria-current="page"
+               {% endif %}>
+                Visualization
+            </a>
+
+            <a href="{% url 'review_recommendations' %}?assessment={{ assessment.pk }}"
+               {% if module == "recommendations" %}
+                   class="active"
+                   aria-current="page"
+               {% endif %}>
+                Recommendations
+            </a>
+
+        </nav>
+
+
+        <!-- ANALYSIS STATUS -->
+
+        {% if analysis.status == "no_defined_impacts" %}
+
+            <div class="aw-notice">
+
+                This assessment has no configured competency
+                impact relationships. Readiness cannot be
+                determined from the available information.
+
+            </div>
+
+        {% elif analysis.status == "partial_information" %}
+
+            <div class="aw-notice">
+
+                Some required competency ratings are missing.
+                Affected subjects may have insufficient
+                readiness information.
+
+            </div>
+
+        {% elif analysis.status == "no_responses" %}
+
+            <div class="aw-notice">
+
+                This assessment has no saved competency responses.
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ============================================ -->
+        <!-- MODULE 01: PATH IMPACT ANALYZER              -->
+        <!-- ============================================ -->
+
+        {% if module == "analyzer" %}
+
+            <section class="aw-panel">
+
+                <div class="aw-panel-heading">
+
+                    <h2>Identified competency gaps</h2>
+
+                    <p>
+                        Competencies that may require
+                        further strengthening.
+                    </p>
+
+                </div>
+
+                <div class="aw-table-wrap">
+
+                    <table class="aw-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Competency</th>
+                                <th>Prerequisite subject</th>
+                                <th>Self-rating</th>
+                                <th>Review need</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for gap in analysis.gaps %}
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+                                        {{ gap.competency_name }}
+                                    </strong>
+
+                                    <small>
+                                        {{ gap.competency_code }}
+                                    </small>
+
+                                </td>
+
+                                <td>
+
+                                    {{ gap.subject_code }}
+
+                                </td>
+
+                                <td>
+
+                                    <span class="aw-tag">
+                                        {{ gap.rating }}/5
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    {{ gap.description }}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="4">
+
+                                    No competency gaps identified
+                                    from the available responses.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUCCEEDING SUBJECT IMPACTS -->
+
+            <section class="aw-panel">
+
+                <div class="aw-panel-heading">
+
+                    <h2>Succeeding subject impacts</h2>
+
+                    <p>
+                        Subjects connected through defined
+                        competency impact relationships.
+                    </p>
+
+                </div>
+
+                <div class="aw-subject-grid">
+
+                    {% for subject in analysis.subjects %}
+
+                    <article class="aw-subject">
+
+                        <span class="aw-eyebrow">
+
+                            {{ subject.subject_code }}
+
+                        </span>
+
+                        <h3>
+
+                            {{ subject.subject_name }}
+
+                        </h3>
+
+                        {% if subject.is_affected %}
+
+                            <span class="aw-tag">
+
+                                {{ subject.gap_count }}
+                                identified gaps
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="aw-neutral">
+
+                                No identified gap impacts
+
+                            </span>
+
+                        {% endif %}
+
+                        <ul class="aw-gap-list">
+
+                            {% for gap in subject.gaps %}
+
+                            <li>
+
+                                {{ gap.competency_name }}
+
+                                <small>
+
+                                    {{ gap.relevance_label }}
+                                    relevance
+
+                                </small>
+
+                            </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                        {% if subject.missing_count %}
+
+                            <small>
+
+                                {{ subject.missing_count }}
+                                required ratings missing
+
+                            </small>
+
+                        {% endif %}
+
+                    </article>
+
+                    {% empty %}
+
+                    <p class="aw-muted">
+
+                        No succeeding subject impacts are configured.
+
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+        <!-- ============================================ -->
+        <!-- MODULE 02: READINESS AND PRIORITY RESULTS    -->
+        <!-- ============================================ -->
+
+        {% elif module == "readiness" %}
+
+            <section class="aw-panel">
+
+                <div class="aw-panel-heading">
+
+                    <h2>Subject readiness results</h2>
+
+                    <p>
+
+                        Weighted scores based on your
+                        self-assessment and defined relevance.
+
+                    </p>
+
+                </div>
+
+                <div class="aw-table-wrap">
+
+                    <table class="aw-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Subject</th>
+                                <th>Readiness score</th>
+                                <th>Readiness level</th>
+                                <th>Gaps</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for subject in analysis.subjects %}
+
+                            <tr>
+
+                                <td>
+
+                                    <strong>
+
+                                        {{ subject.subject_code }}
+
+                                    </strong>
+
+                                    <small>
+
+                                        {{ subject.subject_name }}
+
+                                    </small>
+
+                                </td>
+
+                                <td>
+
+                                    {% if subject.readiness_score != None %}
+
+                                        <strong>
+
+                                            {{ subject.readiness_score|floatformat:2 }}/5
+
+                                        </strong>
+
+                                        <div class="aw-track">
+
+                                            <div class="aw-fill"
+                                                 style="width:{% widthratio subject.readiness_score 5 100 %}%">
+
+                                            </div>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <span class="aw-muted">
+
+                                            Not available
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {{ subject.readiness_level }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ subject.gap_count }}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="4">
+
+                                    No readiness results available.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- HIGHEST REVIEW PRIORITIES -->
+
+            <section class="aw-panel">
+
+                <div class="aw-panel-heading">
+
+                    <h2>Highest review priorities</h2>
+
+                    <p>
+
+                        Ordered by the defined priority score.
+
+                    </p>
+
+                </div>
+
+                {% for item in analysis.recommendations|slice:":5" %}
+
+                <div class="aw-priority-row">
+
+                    <span class="aw-rank">
+
+                        {{ item.priority_rank }}
+
+                    </span>
+
+                    <div>
+
+                        <strong>
+
+                            {{ item.competency_name }}
+
+                        </strong>
+
+                        <small>
+
+                            {{ item.subject_code }}
+                            &middot;
+                            {{ item.subject_name }}
+
+                        </small>
+
+                    </div>
+
+                    <span class="aw-tag">
+
+                        {{ item.priority_score }} points
+
+                    </span>
+
+                </div>
+
+                {% empty %}
+
+                    <p class="aw-muted aw-padding">
+
+                        No review priorities identified.
+
+                    </p>
+
+                {% endfor %}
+
+                <div class="aw-padding">
+
+                    <a class="aw-button"
+                       href="{% url 'review_recommendations' %}?assessment={{ assessment.pk }}">
+
+                        View all recommendations
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+        <!-- ============================================ -->
+        <!-- MODULE 03: ACADEMIC PATH VISUALIZATION       -->
+        <!-- ============================================ -->
+
+        {% elif module == "visualization" %}
+
+            <section class="aw-panel">
+
+                <div class="aw-panel-heading">
+
+                    <h2>Academic impact pathway</h2>
+
+                    <p>
+
+                        Trace each identified competency gap
+                        to its affected succeeding subject.
+
+                    </p>
+
+                </div>
+
+                <div class="aw-flow">
+
+                    <div class="aw-flow-labels">
+
+                        <span>Prerequisite</span>
+
+                        <span>Competency gap</span>
+
+                        <span>Succeeding subject</span>
+
+                    </div>
+
+                    {% for item in analysis.recommendations %}
+
+                    <div class="aw-flow-row">
+
+                        <!-- PREREQUISITE SUBJECT -->
+
+                        <div class="aw-node">
+
+                            <strong>
+
+                                {{ item.prerequisite_code }}
+
+                            </strong>
+
+                            <small>
+
+                                Prerequisite subject
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- CONNECTION -->
+
+                        <span class="aw-arrow"
+                              aria-hidden="true">
+
+                            &rarr;
+
+                        </span>
+
+
+                        <!-- COMPETENCY GAP -->
+
+                        <div class="aw-node aw-gap-node">
+
+                            <strong>
+
+                                {{ item.competency_name }}
+
+                            </strong>
+
+                            <small>
+
+                                Rating {{ item.rating }}/5
+                                &middot;
+                                {{ item.relevance_label }} relevance
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- CONNECTION -->
+
+                        <span class="aw-arrow"
+                              aria-hidden="true">
+
+                            &rarr;
+
+                        </span>
+
+
+                        <!-- SUCCEEDING SUBJECT -->
+
+                        <div class="aw-node">
+
+                            <strong>
+
+                                {{ item.subject_code }}
+
+                            </strong>
+
+                            <small>
+
+                                {{ item.subject_name }}
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                        <p class="aw-muted">
+
+                            No competency gap pathways are available
+                            for this assessment.
+
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+        <!-- ============================================ -->
+        <!-- MODULE 04: REVIEW RECOMMENDATIONS            -->
+        <!-- ============================================ -->
+
+        {% elif module == "recommendations" %}
+
+            <section class="aw-panel">
+
+                <div class="aw-panel-heading">
+
+                    <h2>Prioritized review recommendations</h2>
+
+                    <p>
+
+                        Review higher-priority competencies first.
+
+                    </p>
+
+                </div>
+
+                <div class="aw-recommendations">
+
+                    {% for item in analysis.recommendations %}
+
+                    <article class="aw-recommendation">
+
+                        <div class="aw-recommendation-top">
+
+                            <span class="aw-rank">
+
+                                {{ item.priority_rank }}
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+
+                                    {{ item.competency_name }}
+
+                                </h3>
+
+                                <small>
+
+                                    {{ item.competency_code }}
+
+                                </small>
+
+                            </div>
+
+                            <span class="aw-tag">
+
+                                {{ item.priority_score }} points
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- RECOMMENDATION DESCRIPTION -->
+
+                        <p>
+
+                            {{ item.recommendation_text }}
+
+                        </p>
+
+
+                        <!-- COMPETENCY INFORMATION -->
+
+                        <div class="aw-recommendation-meta">
+
+                            <span>
+
+                                Rating:
+
+                                <strong>
+
+                                    {{ item.rating }}/5
+
+                                </strong>
+
+                            </span>
+
+                            <span>
+
+                                Relevance:
+
+                                <strong>
+
+                                    {{ item.relevance_label }}
+
+                                </strong>
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- RELATED SUBJECT -->
+
+                        <div class="aw-related">
+
+                            <small>
+
+                                Related succeeding subject
+
+                            </small>
+
+                            <strong>
+
+                                {{ item.subject_code }}
+                                &mdash;
+                                {{ item.subject_name }}
+
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    {% empty %}
+
+                    <div class="aw-empty">
+
+                        <h2>No review recommendations</h2>
+
+                        <p>
+
+                            No recommendations were generated
+                            from the available competency ratings
+                            and defined relationships.
+
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+
+        <!-- ============================================ -->
+        <!-- ANALYSIS METHODOLOGY AND DISCLAIMER          -->
+        <!-- ============================================ -->
+
+        <section class="aw-panel aw-methodology">
+
+            <h3>About these results</h3>
+
+            <p>
+
+                {{ disclaimer }}
+
+            </p>
+
+            <small>
+
+                Current reference analysis
+                &middot;
+                Rule version {{ analysis.rule_version }}
+
+            </small>
+
+            {% if saved_results.generated_at %}
+
+                <small>
+
+                    Last saved results:
+                    {{ saved_results.generated_at|date:"M d, Y · g:i A" }}
+
+                </small>
+
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

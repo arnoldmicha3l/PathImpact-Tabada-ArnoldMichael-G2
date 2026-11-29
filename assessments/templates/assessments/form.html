@@ -1,3 +1,4 @@
+
 {% extends "accounts/base.html" %}
 {% load static %}
 
@@ -9,50 +10,86 @@
     {% endif %}
 {% endblock %}
 
-{% block content %}
-
+{% block extra_head %}
 <link rel="stylesheet"
-      href="{% static 'accounts/assessments.css' %}?v=20261127-04">
+      href="{% static 'accounts/assessments.css' %}?v=20261129-15d">
+{% endblock %}
+
+{% block content %}
 
 <style>
     .assessment-create {
         --ac-primary: #800020;
-        --ac-text: #171717;
+        --ac-dark: #650019;
+        --ac-text: #202024;
         --ac-muted: #71717a;
-        --ac-border: #e1e1e5;
-        --ac-soft: #f7edef;
+        --ac-border: #e4e4e7;
+        --ac-soft: #f8eef1;
 
         width: 100%;
         max-width: 1200px;
+        min-width: 0;
         margin: 0 auto;
+    }
+
+    .assessment-create *,
+    .assessment-create *::before,
+    .assessment-create *::after {
+        box-sizing: border-box;
     }
 
     .assessment-create .ac-heading {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .assessment-create .ac-eyebrow {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--ac-muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
     }
 
     .assessment-create .ac-heading h1 {
-        margin: 0 0 5px;
+        margin: 0 0 8px;
+        color: var(--ac-text);
         font-size: 28px;
         font-weight: 700;
         line-height: 1.3;
-        letter-spacing: -.6px;
+        letter-spacing: -.8px;
     }
 
     .assessment-create .ac-heading p {
         margin: 0;
         color: var(--ac-muted);
         font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .assessment-create .ac-heading .ac-subject {
+        color: var(--ac-primary);
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .assessment-create .ac-heading .ac-subject-meta {
+        margin-top: 5px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
     }
 
     .assessment-create .ac-panel {
         background: #ffffff;
         border: 1px solid var(--ac-border);
-        border-radius: 8px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(24, 24, 27, .035);
         overflow: hidden;
     }
 
@@ -61,14 +98,15 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 12px;
-        padding: 18px 20px;
+        gap: 20px;
+        padding: 22px 24px;
         border-bottom: 1px solid var(--ac-border);
     }
 
     .assessment-create .ac-panel-header h2 {
-        margin: 0 0 4px;
-        font-size: 16px;
+        margin: 0 0 5px;
+        color: var(--ac-text);
+        font-size: 17px;
         font-weight: 650;
     }
 
@@ -76,24 +114,27 @@
         margin: 0;
         color: var(--ac-muted);
         font-size: 12px;
+        line-height: 1.6;
     }
 
     .assessment-create .ac-progress {
-        min-width: 150px;
+        width: 210px;
+        max-width: 100%;
     }
 
     .assessment-create .ac-progress-label {
         display: block;
-        margin-bottom: 7px;
-        color: var(--ac-muted);
+        margin-bottom: 8px;
+        color: var(--ac-primary);
         font-size: 12px;
+        font-weight: 650;
         text-align: right;
     }
 
     .assessment-create .ac-progress-track {
-        height: 5px;
-        background: #eeeeef;
-        border-radius: 10px;
+        height: 7px;
+        background: #efedf0;
+        border-radius: 20px;
         overflow: hidden;
     }
 
@@ -101,22 +142,23 @@
         width: 0;
         height: 100%;
         background: var(--ac-primary);
-        border-radius: 10px;
-        transition: width .2s ease;
+        border-radius: 20px;
+        transition: width .25s ease;
     }
 
     .assessment-create .ac-scale {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        margin: 18px 20px;
-        padding: 14px 8px;
-        background: #f7f7f8;
+        margin: 20px 24px;
+        padding: 16px 8px;
+        background: #faf9fa;
         border: 1px solid var(--ac-border);
-        border-radius: 6px;
+        border-radius: 9px;
     }
 
     .assessment-create .ac-scale-item {
-        padding: 0 8px;
+        min-width: 0;
+        padding: 0 10px;
         text-align: center;
         border-right: 1px solid var(--ac-border);
     }
@@ -127,9 +169,9 @@
 
     .assessment-create .ac-scale-item strong {
         display: block;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
         color: var(--ac-primary);
-        font-size: 20px;
+        font-size: 21px;
         font-weight: 700;
     }
 
@@ -138,6 +180,7 @@
         color: #52525b;
         font-size: 11px;
         line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 
     .assessment-create .ac-form {
@@ -146,59 +189,66 @@
 
     .assessment-create .ac-question {
         display: grid;
-        grid-template-columns:
-            32px minmax(0, 1fr) 260px;
+        grid-template-columns: 34px minmax(0, 1fr) 260px;
         align-items: center;
-        gap: 14px;
+        gap: 16px;
         min-width: 0;
         margin: 0;
-        padding: 22px 20px;
+        padding: 23px 24px;
         border: 0;
         border-top: 1px solid var(--ac-border);
+        transition: background .15s ease;
+    }
+
+    .assessment-create .ac-question:hover {
+        background: #fcfbfc;
     }
 
     .assessment-create .ac-question-number {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 5px;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
         background: var(--ac-soft);
         color: var(--ac-primary);
         font-size: 12px;
-        font-weight: 650;
+        font-weight: 700;
     }
 
-    .assessment-create .ac-question-content {
+    .assessment-create .ac-question-content,
+    .assessment-create .ac-question-control {
         min-width: 0;
     }
 
     .assessment-create .ac-question-title {
         display: block;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
         color: var(--ac-text);
         font-size: 14px;
         font-weight: 650;
+        line-height: 1.5;
     }
 
     .assessment-create .ac-question-description {
         margin: 0;
         color: var(--ac-muted);
         font-size: 12px;
-        line-height: 1.6;
+        line-height: 1.7;
         overflow-wrap: anywhere;
     }
 
     .assessment-create .ac-rating-options {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 7px;
+        gap: 8px;
     }
 
     .assessment-create .ac-rating-option {
         position: relative;
         display: block;
+        min-width: 0;
         margin: 0;
         cursor: pointer;
     }
@@ -216,14 +266,17 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 42px;
+        height: 44px;
         border: 1px solid #d4d4d8;
-        border-radius: 6px;
+        border-radius: 8px;
         background: #ffffff;
         color: #52525b;
         font-size: 14px;
-        font-weight: 600;
-        transition: background .15s ease;
+        font-weight: 650;
+        transition:
+            background .15s ease,
+            border-color .15s ease,
+            color .15s ease;
     }
 
     .assessment-create .ac-rating-option:hover span {
@@ -243,6 +296,12 @@
         outline-offset: 3px;
     }
 
+    .assessment-create .ac-question.is-answered
+    .ac-question-number {
+        background: var(--ac-primary);
+        color: #ffffff;
+    }
+
     .assessment-create .ac-question.has-error {
         background: #fff8f8;
     }
@@ -253,17 +312,19 @@
         list-style: none;
         color: #a12838;
         font-size: 12px;
+        line-height: 1.5;
     }
 
     .assessment-create .ac-error-summary {
-        margin: 16px 20px;
-        padding: 12px 14px;
+        margin: 16px 24px;
+        padding: 14px 16px;
         border: 1px solid #edc8cd;
         border-left: 3px solid #a12838;
-        border-radius: 5px;
+        border-radius: 7px;
         background: #fff1f2;
         color: #a12838;
         font-size: 13px;
+        line-height: 1.6;
     }
 
     .assessment-create .ac-footer {
@@ -271,8 +332,8 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 12px;
-        padding: 16px 20px;
+        gap: 16px;
+        padding: 20px 24px;
         border-top: 1px solid var(--ac-border);
         background: #fafafa;
     }
@@ -280,33 +341,37 @@
     .assessment-create .ac-footer-note {
         color: var(--ac-muted);
         font-size: 12px;
+        line-height: 1.6;
     }
 
     .assessment-create .ac-actions {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
     }
 
     .assessment-create .ac-button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 40px;
+        gap: 9px;
+        min-height: 42px;
         padding: 10px 18px;
         border: 1px solid var(--ac-primary);
-        border-radius: 5px;
+        border-radius: 7px;
         background: var(--ac-primary);
         color: #ffffff;
         font-family: inherit;
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 650;
+        line-height: 1.5;
+        text-align: center;
         text-decoration: none;
         cursor: pointer;
     }
 
     .assessment-create .ac-button:hover {
-        background: #650019;
+        background: var(--ac-dark);
         color: #ffffff;
         text-decoration: none;
     }
@@ -322,34 +387,74 @@
         color: var(--ac-text);
     }
 
-    .assessment-create .ac-button:disabled {
-        opacity: .5;
+    .assessment-create .ac-button:focus-visible {
+        outline: 2px solid var(--ac-primary);
+        outline-offset: 3px;
+    }
+
+    .assessment-create .ac-button:disabled,
+    .assessment-create .ac-button[aria-disabled="true"] {
+        opacity: .7;
         cursor: not-allowed;
     }
 
+    .assessment-create .ac-button-spinner {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 15px;
+        height: 15px;
+        border: 2px solid rgba(255, 255, 255, .35);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: ac-spin .7s linear infinite;
+    }
+
+    .assessment-create .ac-button-spinner[hidden],
+    .assessment-create .ac-submission-status[hidden] {
+        display: none !important;
+    }
+
+    .assessment-create .ac-submission-status {
+        padding: 13px 24px;
+        border-top: 1px solid var(--ac-border);
+        background: var(--ac-soft);
+        color: var(--ac-primary);
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
     .assessment-create .ac-disclaimer {
-        margin: 14px 0 0;
+        margin: 16px 0 0;
         color: var(--ac-muted);
         font-size: 12px;
+        line-height: 1.7;
     }
 
     .assessment-create .ac-empty {
-        padding: 36px 20px;
+        padding: 36px 24px;
         color: var(--ac-muted);
         text-align: center;
     }
 
-    @media (max-width: 1100px) {
-        .assessment-create .ac-question {
-            grid-template-columns:
-                30px minmax(0, 1fr) 220px;
-            gap: 12px;
+    @keyframes ac-spin {
+        to {
+            transform: rotate(360deg);
         }
     }
 
-    @media (max-width: 950px) {
+    @media (max-width: 1100px) {
+
         .assessment-create .ac-question {
-            grid-template-columns: 30px minmax(0, 1fr);
+            grid-template-columns: 32px minmax(0, 1fr) 220px;
+            gap: 12px;
+        }
+
+    }
+
+    @media (max-width: 950px) {
+
+        .assessment-create .ac-question {
+            grid-template-columns: 32px minmax(0, 1fr);
         }
 
         .assessment-create .ac-question-control {
@@ -357,11 +462,13 @@
         }
 
         .assessment-create .ac-rating-options {
-            max-width: 280px;
+            max-width: 300px;
         }
+
     }
 
     @media (max-width: 600px) {
+
         .assessment-create .ac-heading h1 {
             font-size: 24px;
         }
@@ -374,7 +481,7 @@
 
         .assessment-create .ac-scale {
             margin: 14px 12px;
-            padding: 10px 2px;
+            padding: 12px 2px;
         }
 
         .assessment-create .ac-scale-item {
@@ -383,7 +490,6 @@
 
         .assessment-create .ac-scale-item span {
             font-size: 10px;
-            overflow-wrap: anywhere;
         }
 
         .assessment-create .ac-progress {
@@ -394,6 +500,14 @@
             text-align: left;
         }
 
+        .assessment-create .ac-question-control {
+            grid-column: 1 / -1;
+        }
+
+        .assessment-create .ac-rating-options {
+            max-width: none;
+        }
+
         .assessment-create .ac-actions {
             width: 100%;
         }
@@ -401,20 +515,38 @@
         .assessment-create .ac-button {
             flex: 1;
         }
+
+        .assessment-create .ac-error-summary {
+            margin: 14px 12px;
+        }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
+
         .assessment-create .ac-progress-fill,
-        .assessment-create .ac-rating-option span {
+        .assessment-create .ac-rating-option span,
+        .assessment-create .ac-question {
             transition: none;
         }
+
+        .assessment-create .ac-button-spinner {
+            animation: none;
+        }
+
     }
 </style>
 
 <div class="assessment-create">
 
     <header class="ac-heading">
+
         <div>
+
+            <span class="ac-eyebrow">
+                Academic workspace
+            </span>
+
             <h1>
                 {% if attempt %}
                     Edit self-assessment
@@ -423,13 +555,47 @@
                 {% endif %}
             </h1>
 
-            <p>Database Foundations</p>
+            {% if assessment_subject %}
+
+                <p class="ac-subject">
+                    {{ assessment_subject.code }}
+                    &mdash;
+                    {{ assessment_subject.name }}
+                </p>
+
+                <p class="ac-subject-meta">
+
+                    {{ assessment_subject.program.name }}
+
+                    {% if assessment_subject.year_level %}
+                        &middot;
+                        Year {{ assessment_subject.year_level }}
+                    {% endif %}
+
+                    {% if assessment_subject.semester %}
+                        &middot;
+                        Semester {{ assessment_subject.semester }}
+                    {% endif %}
+
+                    &middot;
+                    {{ competency_count }}
+                    competenc{{ competency_count|pluralize:"y,ies" }}
+
+                </p>
+
+            {% else %}
+
+                <p>Competency self-assessment</p>
+
+            {% endif %}
+
         </div>
 
         <a href="{% url 'assessment_index' %}"
            class="ac-button ac-button-secondary">
             Back to history
         </a>
+
     </header>
 
     <section class="ac-panel">
@@ -437,28 +603,45 @@
         <header class="ac-panel-header">
 
             <div>
+
                 <h2>Competency ratings</h2>
-                <p>Select one rating for each competency.</p>
+
+                <p>
+                    Select one rating for each competency.
+                </p>
+
             </div>
 
             <div class="ac-progress">
+
                 <span class="ac-progress-label"
                       id="assessment-progress"
                       aria-live="polite">
-                    0 answered
+
+                    0 of {{ competency_count }} answered
+
                 </span>
 
                 <div class="ac-progress-track"
-                     aria-hidden="true">
+                     id="assessment-progress-track"
+                     role="progressbar"
+                     aria-label="Assessment completion"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0">
+
                     <div class="ac-progress-fill"
                          id="assessment-progress-fill">
                     </div>
+
                 </div>
+
             </div>
 
         </header>
 
-        <div class="ac-scale" aria-label="Rating definitions">
+        <div class="ac-scale"
+             aria-label="Rating definitions">
 
             <div class="ac-scale-item">
                 <strong>1</strong>
@@ -495,15 +678,25 @@
             {% csrf_token %}
 
             {% if form.non_field_errors %}
-                <div class="ac-error-summary" role="alert">
+
+                <div class="ac-error-summary"
+                     role="alert">
+
                     {% for error in form.non_field_errors %}
                         <div>{{ error }}</div>
                     {% endfor %}
+
                 </div>
+
             {% elif form.errors %}
-                <div class="ac-error-summary" role="alert">
+
+                <div class="ac-error-summary"
+                     role="alert">
+
                     Please review the highlighted competencies.
+
                 </div>
+
             {% endif %}
 
             {% for hidden in form.hidden_fields %}
@@ -519,19 +712,25 @@
 
                     <span class="ac-question-number"
                           aria-hidden="true">
+
                         {{ forloop.counter|stringformat:"02d" }}
+
                     </span>
 
                     <div class="ac-question-content">
 
                         <strong class="ac-question-title"
                                 id="{{ field.auto_id }}_title">
+
                             {{ field.label }}
+
                         </strong>
 
                         <p class="ac-question-description"
                            id="{{ field.auto_id }}_helptext">
+
                             {{ field.help_text }}
+
                         </p>
 
                     </div>
@@ -559,6 +758,7 @@
                         </div>
 
                         {% if field.errors %}
+
                             <ul class="ac-errors"
                                 id="{{ field.auto_id }}_error">
 
@@ -567,6 +767,7 @@
                                 {% endfor %}
 
                             </ul>
+
                         {% endif %}
 
                     </div>
@@ -583,26 +784,42 @@
 
             <footer class="ac-footer">
 
-                <span class="ac-footer-note">
+                <span class="ac-footer-note"
+                      id="assessment-footer-note">
+
                     All ratings are required.
+
                 </span>
 
                 <div class="ac-actions">
 
                     <a class="ac-button ac-button-secondary"
                        href="{% if attempt %}{% url 'assessment_detail' attempt.pk %}{% else %}{% url 'assessment_index' %}{% endif %}">
+
                         Cancel
+
                     </a>
 
                     <button type="submit"
                             class="ac-button"
+                            id="assessment-submit"
                             {% if not form.visible_fields %}disabled{% endif %}>
 
-                        {% if attempt %}
-                            Save changes
-                        {% else %}
-                            Save self-assessment
-                        {% endif %}
+                        <span class="ac-button-spinner"
+                              id="assessment-spinner"
+                              aria-hidden="true"
+                              hidden>
+                        </span>
+
+                        <span id="assessment-submit-label">
+
+                            {% if attempt %}
+                                Save changes
+                            {% else %}
+                                Save self-assessment
+                            {% endif %}
+
+                        </span>
 
                     </button>
 
@@ -610,24 +827,76 @@
 
             </footer>
 
+            <div class="ac-submission-status"
+                 id="assessment-submission-status"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+
+                Saving your assessment and calculating your academic
+                readiness results. Please wait.
+
+            </div>
+
         </form>
 
     </section>
 
     <p class="ac-disclaimer">
-        Self-assessment ratings are not official academic grades
-        or automated readiness predictions.
+
+        Results are advisory and based on your self-reported
+        competency ratings. They are not official academic grades,
+        objective measures of competency, or predictions of
+        academic performance.
+
     </p>
 
 </div>
 
+{% endblock %}
+
+{% block extra_scripts %}
 <script>
     (() => {
-        const form = document.getElementById("assessment-form");
-        const label = document.getElementById("assessment-progress");
-        const fill = document.getElementById("assessment-progress-fill");
+        "use strict";
 
-        if (!form || !label || !fill) {
+        const form = document.getElementById(
+            "assessment-form"
+        );
+
+        const label = document.getElementById(
+            "assessment-progress"
+        );
+
+        const fill = document.getElementById(
+            "assessment-progress-fill"
+        );
+
+        const track = document.getElementById(
+            "assessment-progress-track"
+        );
+
+        const submitButton = document.getElementById(
+            "assessment-submit"
+        );
+
+        const submitLabel = document.getElementById(
+            "assessment-submit-label"
+        );
+
+        const spinner = document.getElementById(
+            "assessment-spinner"
+        );
+
+        const status = document.getElementById(
+            "assessment-submission-status"
+        );
+
+        const footerNote = document.getElementById(
+            "assessment-footer-note"
+        );
+
+        if (!form || !label || !fill || !submitButton) {
             return;
         }
 
@@ -635,29 +904,167 @@
             form.querySelectorAll(".ac-question")
         );
 
+        const originalLabel = submitLabel
+            ? submitLabel.textContent.trim()
+            : "Save self-assessment";
+
+        const originallyDisabled = submitButton.disabled;
+
+        let submitting = false;
+
         function updateProgress() {
+
             const total = questions.length;
 
-            const answered = questions.filter(question =>
-                question.querySelector(
-                    'input[type="radio"]:checked'
-                )
-            ).length;
+            let answered = 0;
+
+            questions.forEach(question => {
+
+                const hasAnswer = Boolean(
+                    question.querySelector(
+                        'input[type="radio"]:checked'
+                    )
+                );
+
+                question.classList.toggle(
+                    "is-answered",
+                    hasAnswer
+                );
+
+                if (hasAnswer) {
+                    answered += 1;
+                }
+
+            });
 
             const percentage = total
-                ? (answered / total) * 100
+                ? Math.round((answered / total) * 100)
                 : 0;
 
             label.textContent =
                 `${answered} of ${total} answered`;
 
             fill.style.width = `${percentage}%`;
+
+            if (track) {
+
+                track.setAttribute(
+                    "aria-valuenow",
+                    String(percentage)
+                );
+
+                track.setAttribute(
+                    "aria-valuetext",
+                    `${answered} of ${total} competencies answered`
+                );
+
+            }
+
+            if (footerNote) {
+
+                const remaining = total - answered;
+
+                if (total === 0) {
+
+                    footerNote.textContent =
+                        "No competencies available.";
+
+                } else if (remaining === 0) {
+
+                    footerNote.textContent =
+                        "All competencies answered. Ready to save.";
+
+                } else {
+
+                    footerNote.textContent =
+                        `${remaining} of ${total} competencies remaining.`;
+
+                }
+
+            }
+
         }
 
-        form.addEventListener("change", updateProgress);
+        function resetSubmission() {
+
+            submitting = false;
+
+            form.removeAttribute("aria-busy");
+
+            submitButton.disabled = originallyDisabled;
+
+            submitButton.removeAttribute("aria-disabled");
+
+            if (submitLabel) {
+                submitLabel.textContent = originalLabel;
+            }
+
+            if (spinner) {
+                spinner.hidden = true;
+            }
+
+            if (status) {
+                status.hidden = true;
+            }
+
+            updateProgress();
+
+        }
+
+        form.addEventListener(
+            "change",
+            updateProgress
+        );
+
+        form.addEventListener("submit", event => {
+
+            if (event.defaultPrevented) {
+                return;
+            }
+
+            if (submitting || originallyDisabled) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            submitting = true;
+
+            form.setAttribute("aria-busy", "true");
+
+            submitButton.setAttribute(
+                "aria-disabled",
+                "true"
+            );
+
+            if (submitLabel) {
+
+                submitLabel.textContent = "Saving assessment...";
+
+            }
+
+            if (spinner) {
+                spinner.hidden = false;
+            }
+
+            if (status) {
+                status.hidden = false;
+            }
+
+            // Preserve native form submission and Django validation.
+            // Do not disable rating inputs or remove the CSRF token.
+
+        });
+
+        window.addEventListener(
+            "pageshow",
+            resetSubmission
+        );
 
         updateProgress();
+
     })();
 </script>
-
 {% endblock %}

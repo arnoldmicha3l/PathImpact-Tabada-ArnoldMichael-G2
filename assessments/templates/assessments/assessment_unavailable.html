@@ -1,0 +1,117 @@
+
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}
+Competency Self-Assessment | PathImpact
+{% endblock %}
+
+{% block extra_head %}
+
+<link rel="stylesheet"
+      href="{% static 'accounts/analysis_workspace.css' %}?v=14f">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="aw-workspace">
+
+    <header class="aw-header">
+
+        <div>
+
+            <span class="aw-eyebrow">
+                Academic workspace
+            </span>
+
+            <h1>Competency Self-Assessment</h1>
+
+            <p>
+                Evaluate your foundational academic
+                competencies and prepare for succeeding subjects.
+            </p>
+
+        </div>
+
+    </header>
+
+    <section class="aw-panel aw-empty">
+
+        <span class="aw-empty-symbol">!</span>
+
+        {% if eligibility.status == "profile_required" or eligibility.status == "invalid_profile" %}
+
+            <h2>Complete your academic profile</h2>
+
+        {% elif eligibility.status == "unsupported_program" %}
+
+            <h2>Assessment not available for your program</h2>
+
+        {% else %}
+
+            <h2>Assessment currently unavailable</h2>
+
+        {% endif %}
+
+        <p>
+            {{ eligibility.message }}
+        </p>
+
+        <div style="
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        ">
+
+            {% if eligibility.status == "profile_required" or eligibility.status == "invalid_profile" or eligibility.status == "unsupported_program" %}
+
+                <a class="aw-button aw-primary"
+                   href="{% url 'accounts:edit_profile' %}">
+
+                    Update academic profile
+
+                </a>
+
+            {% endif %}
+
+            <a class="aw-button"
+               href="{% url 'assessment_index' %}">
+
+                Assessment history
+
+            </a>
+
+            <a class="aw-button"
+               href="{% url 'accounts:student_dashboard' %}">
+
+                Back to dashboard
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="aw-panel aw-methodology">
+
+        <h3>Assessment availability</h3>
+
+        <p>
+            PathImpact currently supports Information
+            Management 1 (CSIT226) within the BS Information
+            Technology academic program.
+        </p>
+
+        <p>
+            Academic information is self-reported and is used
+            to provide advisory competency assessment results.
+            It does not determine official enrollment eligibility.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

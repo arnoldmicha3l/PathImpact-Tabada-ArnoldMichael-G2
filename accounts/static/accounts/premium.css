@@ -1,0 +1,419 @@
+
+/* =========================================================
+   PATHIMPACT
+   Maroon Meridian - Premium Academic Experience
+   Phase 15B / 15C
+   ========================================================= */
+
+:root {
+    --pi-primary: #800020;
+    --pi-primary-dark: #590018;
+    --pi-primary-soft: #f8edf0;
+
+    --pi-surface: #ffffff;
+    --pi-canvas: #f6f7f9;
+    --pi-border: #e5e7eb;
+
+    --pi-text: #20242c;
+    --pi-muted: #667085;
+
+    --pi-success: #18794e;
+    --pi-warning: #946200;
+    --pi-danger: #b42318;
+
+    --pi-radius-sm: 8px;
+    --pi-radius-md: 12px;
+    --pi-radius-lg: 18px;
+
+    --pi-shadow:
+        0 4px 18px rgba(25, 30, 40, 0.05);
+
+    --pi-transition: 180ms ease;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.pi-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pi-button:focus-visible,
+.pi-icon-button:focus-visible {
+    outline: 3px solid #bd8292;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   REUSABLE PREMIUM SURFACES
+   ========================================================= */
+
+.pi-card {
+    min-width: 0;
+    padding: 24px;
+    background: var(--pi-surface);
+    border: 1px solid var(--pi-border);
+    border-radius: var(--pi-radius-md);
+    box-shadow: var(--pi-shadow);
+}
+
+.pi-card-interactive {
+    transition:
+        transform var(--pi-transition),
+        box-shadow var(--pi-transition),
+        border-color var(--pi-transition);
+}
+
+@media (hover: hover) {
+    .pi-card-interactive:hover {
+        transform: translateY(-2px);
+        border-color: #d7b3bd;
+        box-shadow:
+            0 8px 24px rgba(80, 0, 20, 0.07);
+    }
+}
+
+.pi-eyebrow {
+    margin: 0 0 8px;
+    color: var(--pi-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.pi-heading {
+    margin: 0;
+    color: var(--pi-text);
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.pi-description {
+    margin: 8px 0 0;
+    color: var(--pi-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.pi-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 18px;
+
+    border: 1px solid transparent;
+    border-radius: var(--pi-radius-sm);
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background var(--pi-transition),
+        border-color var(--pi-transition),
+        transform var(--pi-transition);
+}
+
+.pi-button-primary {
+    color: #ffffff;
+    background: var(--pi-primary);
+    border-color: var(--pi-primary);
+}
+
+.pi-button-primary:hover {
+    color: #ffffff;
+    background: var(--pi-primary-dark);
+    border-color: var(--pi-primary-dark);
+}
+
+.pi-button-secondary {
+    color: var(--pi-text);
+    background: #ffffff;
+    border-color: var(--pi-border);
+}
+
+.pi-button-secondary:hover {
+    color: var(--pi-primary);
+    background: var(--pi-primary-soft);
+    border-color: #d7b3bd;
+}
+
+.pi-button:disabled,
+.pi-button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pi-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.pi-icon-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================================================
+   ACADEMIC ASSURANCE
+   ========================================================= */
+
+.pi-assurance {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px 18px;
+
+    color: #633044;
+    background: var(--pi-primary-soft);
+    border: 1px solid #ead4db;
+    border-radius: var(--pi-radius-md);
+}
+
+.pi-assurance-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+
+    color: var(--pi-primary);
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.pi-assurance-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.pi-assurance strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+.pi-assurance p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   LOADING OVERLAY
+   ========================================================= */
+
+.pi-loading[hidden] {
+    display: none !important;
+}
+
+.pi-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(246, 247, 249, 0.88);
+    backdrop-filter: blur(4px);
+}
+
+.pi-loading-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: min(100%, 390px);
+    padding: 36px 28px;
+
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid var(--pi-border);
+    border-radius: var(--pi-radius-lg);
+
+    box-shadow:
+        0 16px 60px rgba(45, 15, 25, 0.12);
+
+    animation: pi-panel-enter 180ms ease-out;
+}
+
+.pi-loader {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 68px;
+    height: 68px;
+    margin-bottom: 22px;
+}
+
+.pi-loader-ring {
+    position: absolute;
+    inset: 0;
+
+    border: 4px solid #f0dfe5;
+    border-top-color: var(--pi-primary);
+    border-radius: 50%;
+
+    animation: pi-spin 850ms linear infinite;
+}
+
+.pi-loader-symbol {
+    width: 30px;
+    height: 30px;
+    color: var(--pi-primary);
+}
+
+.pi-loading-brand {
+    margin: 0 0 10px;
+
+    color: var(--pi-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pi-loading-title {
+    margin: 0 0 8px;
+
+    color: var(--pi-text);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.pi-loading-message {
+    margin: 0;
+
+    color: var(--pi-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pi-loading-notice {
+    margin: 16px 0 0;
+
+    color: var(--pi-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   SUBMISSION STATES
+   ========================================================= */
+
+form[data-pi-submitting="true"]
+button[type="submit"],
+form[data-pi-submitting="true"]
+input[type="submit"] {
+    cursor: progress;
+    opacity: 0.7;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes pi-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pi-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .pi-card {
+        padding: 18px;
+    }
+
+    .pi-loading {
+        padding: 16px;
+    }
+
+    .pi-loading-panel {
+        padding: 28px 20px;
+    }
+
+    .pi-assurance {
+        padding: 14px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-card-interactive,
+    .pi-button {
+        transition: none;
+    }
+
+    .pi-card-interactive:hover {
+        transform: none;
+    }
+
+    .pi-loading-panel,
+    .pi-loader-ring {
+        animation: none;
+    }
+}

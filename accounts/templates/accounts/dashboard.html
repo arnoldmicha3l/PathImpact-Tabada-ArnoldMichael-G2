@@ -1,3 +1,4 @@
+
 {% extends "accounts/base.html" %}
 {% load static %}
 
@@ -5,85 +6,140 @@
 
 {% block extra_head %}
 <link rel="stylesheet"
-      href="{% static 'accounts/dashboard.css' %}?v=phase05">
+      href="{% static 'accounts/analysis_workspace.css' %}?v=14f">
+<link rel="stylesheet"
+      href="{% static 'accounts/student_dashboard.css' %}?v=14g">
 {% endblock %}
 
 {% block content %}
 
-<div class="pi-dashboard">
+<div class="aw-workspace sd-dashboard">
 
-    {% if role_view == "student" %}
-
-    <header class="db-heading">
+    <header class="aw-header">
 
         <div>
+            <span class="aw-eyebrow">
+                Student workspace
+            </span>
+
             <h1>Dashboard</h1>
-            <p>Manage your competency self-assessments.</p>
+
+            <p>
+                Monitor your academic competencies,
+                readiness and review priorities.
+            </p>
         </div>
 
-        <a href="{% url 'assessment_create' %}"
-           class="db-button db-primary">
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.8"
-                 aria-hidden="true">
-                <path d="M12 5v14M5 12h14"/>
-            </svg>
-
-            New assessment
+        <a class="aw-button aw-primary"
+           href="{% url 'assessment_create' %}">
+            + New assessment
         </a>
 
     </header>
 
-    <section class="db-stat-grid"
-             aria-label="Assessment statistics">
 
-        <article class="db-stat">
+    <!-- STUDENT ACADEMIC PROFILE -->
 
-            <div class="db-stat-top">
+    <section class="sd-welcome">
 
-                <span>Total assessments</span>
+        <div class="sd-welcome-content">
 
-                <div class="db-icon">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.6"
-                         aria-hidden="true">
-                        <rect x="5" y="4"
-                              width="14" height="17" rx="2"/>
-                        <path d="M9 4V2h6v2M9 10h6M9 14h6"/>
-                    </svg>
+            <span class="sd-eyebrow">
+                YOUR ACADEMIC JOURNEY
+            </span>
+
+            <h2>
+                Welcome, {{ request.user.first_name|default:request.user.username }}.
+            </h2>
+
+            <p>
+                Understand your foundational competencies
+                and prepare for succeeding academic subjects.
+            </p>
+
+            {% if academic_profile %}
+
+                <div class="sd-profile-meta">
+
+                    <span>
+                        {{ academic_profile.program.name }}
+                    </span>
+
+                    <span>
+                        {{ academic_profile.get_year_level_display }}
+                    </span>
+
                 </div>
 
+            {% else %}
+
+                <div class="sd-profile-meta">
+                    <span>Academic profile incomplete</span>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <a class="sd-light-button"
+           href="{% url 'accounts:edit_profile' %}">
+            Update profile
+        </a>
+
+    </section>
+
+
+    <!-- ASSESSMENT ELIGIBILITY -->
+
+    {% if not eligibility.allowed %}
+
+        <section class="sd-notice">
+
+            <div>
+
+                <strong>
+                    {% if eligibility.status == "profile_required" %}
+                        Complete your academic profile
+                    {% else %}
+                        Assessment availability
+                    {% endif %}
+                </strong>
+
+                <p>{{ eligibility.message }}</p>
+
             </div>
+
+            {% if eligibility.status == "profile_required" or eligibility.status == "invalid_profile" or eligibility.status == "unsupported_program" %}
+
+                <a class="aw-button"
+                   href="{% url 'accounts:edit_profile' %}">
+                    Edit profile
+                </a>
+
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="aw-metrics">
+
+        <article class="aw-metric">
+
+            <span>Total assessments</span>
 
             <strong>{{ assessment_count }}</strong>
 
-            <small>Saved assessment records</small>
+            <small>Your assessment history</small>
 
         </article>
 
-        <article class="db-stat">
+        <article class="aw-metric">
 
-            <div class="db-stat-top">
-
-                <span>Completed</span>
-
-                <div class="db-icon">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.6"
-                         aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="m8 12 3 3 5-6"/>
-                    </svg>
-                </div>
-
-            </div>
+            <span>Completed assessments</span>
 
             <strong>{{ completed_count }}</strong>
 
@@ -91,147 +147,421 @@
 
         </article>
 
-        <article class="db-stat">
+        <article class="aw-metric">
 
-            <div class="db-stat-top">
+            <span>Competency gaps</span>
 
-                <span>Latest assessment</span>
+            <strong>
+                {% if analysis %}
+                    {{ analysis.gap_count }}
+                {% else %}
+                    &mdash;
+                {% endif %}
+            </strong>
 
-                <div class="db-icon">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.6"
-                         aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M12 7v5l3 2"/>
-                    </svg>
-                </div>
-
-            </div>
-
-            {% if latest_assessment %}
-
-                <strong class="db-date">
-                    {{ latest_assessment.started_at|date:"M j, Y" }}
-                </strong>
-
-                <small>
-                    Assessment #{{ latest_assessment.pk }}
-                </small>
-
-            {% else %}
-
-                <strong class="db-date">—</strong>
-                <small>No assessment recorded</small>
-
-            {% endif %}
+            <small>Latest completed assessment</small>
 
         </article>
 
-    </section>
+        <article class="aw-metric">
 
-    <a href="{% url 'assessment_create' %}"
-       class="db-assessment-action">
+            <span>Affected subjects</span>
 
-        <div class="db-action-icon">
+            <strong>
+                {% if analysis %}
+                    {{ analysis.affected_subject_count }}
+                {% else %}
+                    &mdash;
+                {% endif %}
+            </strong>
 
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.6"
-                 aria-hidden="true">
+            <small>Latest defined academic impacts</small>
 
-                <rect x="5" y="4"
-                      width="14" height="17" rx="2"/>
+        </article>
 
-                <path d="M9 4V2h6v2"/>
-                <path d="m9 13 2 2 4-5"/>
+    </div>
 
-            </svg>
+
+    <!-- ACADEMIC WORKSPACE -->
+
+    <section class="sd-section">
+
+        <div class="sd-section-heading">
+
+            <div>
+                <h2>Academic workspace</h2>
+                <p>Explore your academic pathway and assessment results.</p>
+            </div>
 
         </div>
 
-        <div class="db-action-content">
+        <div class="sd-module-grid">
 
-            <h2>Competency self-assessment</h2>
+            <a class="sd-module"
+               href="{% url 'academic_pathway' %}">
 
-            <p>Evaluate your current understanding of academic competencies.</p>
+                <span class="sd-module-number">01</span>
 
-        </div>
+                <h3>My Academic Pathway</h3>
 
-        <svg class="db-arrow"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             aria-hidden="true">
+                <p>
+                    Explore curriculum subjects and
+                    prerequisite relationships.
+                </p>
 
-            <path d="M5 12h14m-6-6 6 6-6 6"/>
+                <span class="sd-module-link">
+                    Explore pathway &rarr;
+                </span>
 
-        </svg>
-
-    </a>
-
-    <section class="db-panel"
-             aria-labelledby="recent-assessments-title">
-
-        <header class="db-panel-header">
-
-            <h2 id="recent-assessments-title">
-                Recent assessments
-            </h2>
-
-            <a class="db-link"
-               href="{% url 'assessment_index' %}">
-                View all
             </a>
 
-        </header>
+            <a class="sd-module"
+               href="{% url 'assessment_create' %}">
 
-        <div class="db-table-wrap">
+                <span class="sd-module-number">02</span>
 
-            <table class="db-table">
+                <h3>Competency Self-Assessment</h3>
+
+                <p>
+                    Evaluate your foundational
+                    academic competencies.
+                </p>
+
+                <span class="sd-module-link">
+                    Start assessment &rarr;
+                </span>
+
+            </a>
+
+            <a class="sd-module"
+               href="{% url 'path_impact_analyzer' %}">
+
+                <span class="sd-module-number">03</span>
+
+                <h3>Path Impact Analyzer</h3>
+
+                <p>
+                    Identify competency gaps and
+                    affected succeeding subjects.
+                </p>
+
+                <span class="sd-module-link">
+                    View analysis &rarr;
+                </span>
+
+            </a>
+
+            <a class="sd-module"
+               href="{% url 'readiness_results' %}">
+
+                <span class="sd-module-number">04</span>
+
+                <h3>Readiness and Priority Results</h3>
+
+                <p>
+                    Understand advisory readiness
+                    and competency review priorities.
+                </p>
+
+                <span class="sd-module-link">
+                    View readiness &rarr;
+                </span>
+
+            </a>
+
+            <a class="sd-module"
+               href="{% url 'academic_visualization' %}">
+
+                <span class="sd-module-number">05</span>
+
+                <h3>Academic Path Visualization</h3>
+
+                <p>
+                    Visualize relationships between
+                    competency gaps and succeeding subjects.
+                </p>
+
+                <span class="sd-module-link">
+                    View visualization &rarr;
+                </span>
+
+            </a>
+
+            <a class="sd-module"
+               href="{% url 'review_recommendations' %}">
+
+                <span class="sd-module-number">06</span>
+
+                <h3>Review Recommendations</h3>
+
+                <p>
+                    Discover prioritized activities
+                    for strengthening your competencies.
+                </p>
+
+                <span class="sd-module-link">
+                    View recommendations &rarr;
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- LATEST ANALYTICAL RESULTS -->
+
+    <div class="sd-results-grid">
+
+        <section class="aw-panel">
+
+            <div class="aw-panel-heading">
+
+                <h2>Subject readiness</h2>
+
+                <p>
+                    Based on your latest completed assessment.
+                </p>
+
+            </div>
+
+            {% if analysis_error %}
+
+                <div class="sd-empty">
+                    Analysis is currently unavailable.
+                </div>
+
+            {% elif analysis.subjects %}
+
+                <div class="sd-readiness-list">
+
+                    {% for subject in analysis.subjects %}
+
+                    <div class="sd-readiness-item">
+
+                        <div class="sd-readiness-top">
+
+                            <div>
+                                <strong>
+                                    {{ subject.subject_code }}
+                                </strong>
+
+                                <small>
+                                    {{ subject.subject_name }}
+                                </small>
+                            </div>
+
+                            <strong>
+
+                                {% if subject.readiness_score != None %}
+
+                                    {{ subject.readiness_score|floatformat:2 }}/5
+
+                                {% else %}
+
+                                    N/A
+
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+                        {% if subject.readiness_score != None %}
+
+                            <div class="sd-progress">
+
+                                <div style="width:{% widthratio subject.readiness_score 5 100 %}%">
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                        <small class="sd-readiness-label">
+                            {{ subject.readiness_level }}
+                        </small>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="sd-panel-footer">
+
+                    <a href="{% url 'readiness_results' %}?assessment={{ latest_completed.pk }}">
+                        View full readiness results &rarr;
+                    </a>
+
+                </div>
+
+            {% else %}
+
+                <div class="sd-empty">
+
+                    <h3>No readiness results available</h3>
+
+                    <p>
+                        Complete an assessment with configured
+                        competency impact relationships.
+                    </p>
+
+                    <a class="aw-button"
+                       href="{% url 'assessment_create' %}">
+                        Start assessment
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PRIORITY RECOMMENDATIONS -->
+
+        <section class="aw-panel">
+
+            <div class="aw-panel-heading">
+
+                <h2>Top review priorities</h2>
+
+                <p>
+                    Recommended competencies to strengthen.
+                </p>
+
+            </div>
+
+            {% if priority_recommendations %}
+
+                {% for item in priority_recommendations %}
+
+                    <div class="sd-priority">
+
+                        <span class="aw-rank">
+                            {{ item.priority_rank }}
+                        </span>
+
+                        <div>
+
+                            <h3>{{ item.competency_name }}</h3>
+
+                            <small>
+                                {{ item.subject_code }}
+                                &middot;
+                                {{ item.subject_name }}
+                            </small>
+
+                            <p>{{ item.recommendation_text }}</p>
+
+                            <span class="aw-tag">
+                                {{ item.priority_score }} priority points
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="sd-panel-footer">
+
+                    <a href="{% url 'review_recommendations' %}?assessment={{ latest_completed.pk }}">
+                        View all recommendations &rarr;
+                    </a>
+
+                </div>
+
+            {% else %}
+
+                <div class="sd-empty">
+
+                    <h3>No review priorities available</h3>
+
+                    <p>
+                        Recommendations will appear when
+                        defined competency gaps are identified.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+
+    <!-- ASSESSMENT HISTORY -->
+
+    <section class="aw-panel">
+
+        <div class="sd-history-heading">
+
+            <div>
+
+                <h2>Recent assessments</h2>
+
+                <p>Your latest competency self-assessments.</p>
+
+            </div>
+
+            <a class="aw-button"
+               href="{% url 'assessment_index' %}">
+                View history
+            </a>
+
+        </div>
+
+        <div class="aw-table-wrap">
+
+            <table class="aw-table">
 
                 <thead>
+
                     <tr>
-                        <th scope="col">Assessment</th>
-                        <th scope="col">Date created</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Actions</th>
+                        <th>Assessment</th>
+                        <th>Date started</th>
+                        <th>Status</th>
+                        <th>Action</th>
                     </tr>
+
                 </thead>
 
                 <tbody>
 
-                    {% for assessment in recent_assessments %}
+                    {% for item in recent_assessments %}
 
                     <tr>
 
                         <td>
 
                             <strong>
-                                Assessment #{{ assessment.pk }}
+                                Assessment #{{ item.pk }}
                             </strong>
 
                         </td>
 
                         <td>
-                            {{ assessment.started_at|date:"M j, Y" }}
+
+                            {{ item.started_at|date:"M d, Y" }}
+
                         </td>
 
                         <td>
 
-                            {% if assessment.completed_at %}
+                            {% if item.completed_at %}
 
-                                <span class="db-status db-completed">
+                                <span class="sd-status-complete">
                                     Completed
                                 </span>
 
                             {% else %}
 
-                                <span class="db-status db-pending">
-                                    Incomplete
+                                <span class="aw-neutral">
+                                    In progress
                                 </span>
 
                             {% endif %}
@@ -240,19 +570,10 @@
 
                         <td>
 
-                            <div class="db-row-actions">
-
-                                <a href="{% url 'assessment_detail' assessment.pk %}"
-                                   class="db-small-button">
-                                    View
-                                </a>
-
-                                <a href="{% url 'assessment_edit' assessment.pk %}"
-                                   class="db-small-button">
-                                    Edit
-                                </a>
-
-                            </div>
+                            <a class="sd-table-link"
+                               href="{% url 'assessment_detail' item.pk %}">
+                                View details &rarr;
+                            </a>
 
                         </td>
 
@@ -264,31 +585,7 @@
 
                         <td colspan="4">
 
-                            <div class="db-empty">
-
-                                <svg viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="1.5"
-                                     aria-hidden="true">
-
-                                    <rect x="5" y="4"
-                                          width="14" height="17" rx="2"/>
-
-                                    <path d="M9 4V2h6v2M9 10h6M9 14h6"/>
-
-                                </svg>
-
-                                <strong>No assessments yet</strong>
-
-                                <p>Your saved assessments will appear here.</p>
-
-                                <a class="db-link"
-                                   href="{% url 'assessment_create' %}">
-                                    Start an assessment
-                                </a>
-
-                            </div>
+                            No assessments recorded yet.
 
                         </td>
 
@@ -304,78 +601,21 @@
 
     </section>
 
-    <aside class="db-note">
 
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.6"
-             aria-hidden="true">
+    <!-- ADVISORY DISCLAIMER -->
 
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 11v6M12 7h.01"/>
+    <section class="sd-disclaimer">
 
-        </svg>
+        <strong>Academic guidance only</strong>
 
-        <span>
-            Self-assessment ratings are not official academic grades.
-        </span>
-
-    </aside>
-
-    {% elif role_view == "administrator" %}
-
-    <header class="db-heading">
-
-        <div>
-            <h1>Administrator dashboard</h1>
-            <p>Manage your administrator account.</p>
-        </div>
-
-        <a href="{% url 'accounts:edit_profile' %}"
-           class="db-button db-primary">
-            Edit profile
-        </a>
-
-    </header>
-
-    <section class="db-panel">
-
-        <header class="db-panel-header">
-            <h2>Account overview</h2>
-        </header>
-
-        <dl class="db-account-grid">
-
-            <div>
-                <dt>Username</dt>
-                <dd>{{ request.user.username }}</dd>
-            </div>
-
-            <div>
-                <dt>Email address</dt>
-                <dd>{{ request.user.email|default:"Not set" }}</dd>
-            </div>
-
-            <div>
-                <dt>Account role</dt>
-                <dd>{{ request.user.get_role_display }}</dd>
-            </div>
-
-            <div>
-                <dt>Member since</dt>
-                <dd>{{ request.user.date_joined|date:"M j, Y" }}</dd>
-            </div>
-
-        </dl>
+        <p>
+            These results are based on student self-assessment
+            and defined academic relationships. They do not
+            establish actual competence, predict grades or
+            determine enrollment eligibility.
+        </p>
 
     </section>
-
-    <aside class="db-note">
-        Student self-assessment records are private to their respective owners.
-    </aside>
-
-    {% endif %}
 
 </div>
 

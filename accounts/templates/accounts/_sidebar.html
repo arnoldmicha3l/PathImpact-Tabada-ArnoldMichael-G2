@@ -1,14 +1,17 @@
 
 <aside class="mm-sidebar" id="workspace-sidebar">
 
-    <nav class="mm-sidebar-nav" aria-label="Workspace navigation">
+    <nav class="mm-sidebar-nav"
+         aria-label="Workspace navigation">
 
         {% with current=request.resolver_match.url_name %}
+
+        <!-- OVERVIEW -->
 
         <div class="mm-nav-group">
 
             <a href="{% url 'accounts:dashboard' %}"
-               {% if current == "dashboard" or current == "student_dashboard" or current == "administrator_dashboard" %}
+               {% if current == "dashboard" or current == "student_dashboard" %}
                    class="mm-active"
                    aria-current="page"
                {% endif %}>
@@ -32,40 +35,213 @@
 
             </a>
 
-            {% if user.role == "student" %}
+        </div>
 
-                <a href="{% url 'assessment_index' %}"
-                   {% if current == "assessment_index" or current == "assessment_create" or current == "assessment_detail" or current == "assessment_edit" or current == "assessment_delete" %}
-                       class="mm-active"
-                       {% if current == "assessment_index" %}
-                           aria-current="page"
-                       {% endif %}
-                   {% endif %}>
+        {% if user.role == "student" %}
 
-                    <svg class="mm-icon"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
+        <div class="mm-nav-divider"></div>
 
-                        <rect x="5" y="4" width="14" height="18" rx="2"/>
-                        <path d="M9 2h6v4H9z"/>
-                        <path d="M9 11h6M9 15h6M9 19h4"/>
+        <!-- ACADEMIC WORKSPACE -->
 
-                    </svg>
+        <div class="mm-nav-group">
 
-                    <span>Self-assessments</span>
+            <a href="{% url 'academic_pathway' %}"
+               {% if current == "academic_pathway" %}
+                   class="mm-active"
+                   aria-current="page"
+               {% endif %}>
 
-                </a>
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-            {% endif %}
+                    <path d="m2 10 10-5 10 5-10 5-10-5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    <path d="M22 10v6"/>
+
+                </svg>
+
+                <span>Academic pathway</span>
+
+            </a>
+
+            <a href="{% url 'assessment_create' %}"
+               {% if current == "assessment_create" %}
+                   class="mm-active"
+                   aria-current="page"
+               {% endif %}>
+
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="5" y="4" width="14" height="18" rx="2"/>
+                    <path d="M9 2h6v4H9z"/>
+                    <path d="m9 14 2 2 4-5"/>
+
+                </svg>
+
+                <span>Self-assessment</span>
+
+            </a>
+
+            <a href="{% url 'assessment_index' %}"
+               {% if current == "assessment_index" or current == "assessment_detail" or current == "assessment_edit" or current == "assessment_delete" %}
+                   class="mm-active"
+                   {% if current == "assessment_index" %}
+                       aria-current="page"
+                   {% endif %}
+               {% endif %}>
+
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M3 12a9 9 0 1 0 3-7"/>
+                    <path d="M3 3v6h6"/>
+                    <path d="M12 7v5l3 2"/>
+
+                </svg>
+
+                <span>Assessment history</span>
+
+            </a>
 
         </div>
 
         <div class="mm-nav-divider"></div>
+
+        <!-- ANALYSIS AND RESULTS -->
+
+        <div class="mm-nav-group">
+
+            <a href="{% url 'path_impact_analyzer' %}"
+               {% if current == "path_impact_analyzer" %}
+                   class="mm-active"
+                   aria-current="page"
+               {% endif %}>
+
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="3" width="6" height="6" rx="1"/>
+                    <rect x="15" y="15" width="6" height="6" rx="1"/>
+                    <path d="M6 9v6a3 3 0 0 0 3 3h6"/>
+                    <path d="m12 15 3 3-3 3"/>
+
+                </svg>
+
+                <span>Path impact analyzer</span>
+
+            </a>
+
+            <a href="{% url 'readiness_results' %}"
+               {% if current == "readiness_results" %}
+                   class="mm-active"
+                   aria-current="page"
+               {% endif %}>
+
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 16v-4"/>
+                    <path d="M12 16V8"/>
+                    <path d="M17 16V5"/>
+
+                </svg>
+
+                <span>Readiness &amp; priority</span>
+
+            </a>
+
+            <a href="{% url 'academic_visualization' %}"
+               {% if current == "academic_visualization" %}
+                   class="mm-active"
+                   aria-current="page"
+               {% endif %}>
+
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="9" y="2" width="6" height="6" rx="1"/>
+                    <rect x="2" y="16" width="6" height="6" rx="1"/>
+                    <rect x="16" y="16" width="6" height="6" rx="1"/>
+                    <path d="M12 8v4H5v4"/>
+                    <path d="M12 12h7v4"/>
+
+                </svg>
+
+                <span>Academic visualization</span>
+
+            </a>
+
+            <a href="{% url 'review_recommendations' %}"
+               {% if current == "review_recommendations" %}
+                   class="mm-active"
+                   aria-current="page"
+               {% endif %}>
+
+                <svg class="mm-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 7v14"/>
+                    <path d="M12 7C9 4 5 4 2 5v14c4-1 7 0 10 2"/>
+                    <path d="M12 7c3-3 7-3 10-2v14c-4-1-7 0-10 2"/>
+                    <path d="m15 12 2 2 3-4"/>
+
+                </svg>
+
+                <span>Review recommendations</span>
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+        <div class="mm-nav-divider"></div>
+
+        <!-- ACCOUNT -->
 
         <div class="mm-nav-group">
 
@@ -122,6 +298,8 @@
 
     </nav>
 
+    <!-- LOGOUT -->
+
     <div class="mm-sidebar-bottom">
 
         <form method="post"
@@ -129,7 +307,8 @@
 
             {% csrf_token %}
 
-            <button type="submit" class="mm-logout">
+            <button type="submit"
+                    class="mm-logout">
 
                 <svg class="mm-icon"
                      viewBox="0 0 24 24"

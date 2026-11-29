@@ -1,16 +1,13 @@
-from django.contrib import admin
 
-from .models import Application, Opportunity
+"""
+PathImpact - Legacy Administration Configuration.
 
+The historical Opportunities application is retained
+for database and migration compatibility only.
 
-@admin.register(Opportunity)
-class OpportunityAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "event_date", "deadline", "slots", "status")
-    list_filter = ("category", "status")
-    search_fields = ("title", "location")
+Opportunity and Application models are intentionally
+not registered with Django's administration site.
 
-
-@admin.register(Application)
-class ApplicationAdmin(admin.ModelAdmin):
-    list_display = ("applicant", "opportunity", "status", "created_at")
-    list_filter = ("status",)
+PathImpact's active functionality is limited to its
+academic competency assessment and analysis workspace.
+"""

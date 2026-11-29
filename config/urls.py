@@ -30,7 +30,9 @@ urlpatterns = [
 ]
 
 
-# Custom HTTP error handlers
+# =========================================================
+# CUSTOM HTTP ERROR HANDLERS
+# =========================================================
 
 handler400 = "accounts.error_views.bad_request"
 handler403 = "accounts.error_views.permission_denied"
