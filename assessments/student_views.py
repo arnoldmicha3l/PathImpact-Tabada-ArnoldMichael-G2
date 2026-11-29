@@ -1,15 +1,16 @@
 
+from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from accounts.access import student_required
+from accounts.models import StudentProfile
 
 from .analysis_rules import DISCLAIMER
 from .analysis_services import analyze_assessment
 from .result_services import get_saved_assessment_results
 from .models import (
-    AcademicProgram,
     Subject,
     SubjectPrerequisite,
     SubjectCompetency,
@@ -83,7 +84,10 @@ def select_assessment(request):
         "-pk",
     )
 
-    selected = request.GET.get("assessment", "").strip()
+    selected = request.GET.get(
+        "assessment",
+        "",
+    ).strip()
 
     if selected:
 
@@ -92,9 +96,6 @@ def select_assessment(request):
             or not selected.isdecimal()
             or len(selected) > 18
         ):
-
-            from django.http import Http404
-
             raise Http404("Assessment not found.")
 
         assessment = get_object_or_404(
@@ -222,9 +223,18 @@ def review_recommendations(request):
 @require_safe
 def academic_pathway(request):
 
-    program = AcademicProgram.objects.filter(
-        code="BSIT",
-    ).first()
+    profile = (
+        StudentProfile.objects
+        .select_related("program")
+        .filter(user=request.user)
+        .first()
+    )
+
+    program = (
+        profile.program
+        if profile is not None
+        else None
+    )
 
     subjects = Subject.objects.none()
 
@@ -261,12 +271,32 @@ def academic_pathway(request):
             subject__in=subjects,
         ).count()
 
+    subject_records = list(subjects)
+
+    grouped_subjects = {}
+
+    unclassified_subjects = []
+
+    for subject in subject_records:
+
+        if subject.year_level is None:
+
+            unclassified_subjects.append(subject)
+
+        else:
+
+            grouped_subjects.setdefault(
+                subject.year_level,
+                [],
+            ).append(subject)
+
     year_groups = []
 
     for year, label in Subject.YearLevel.choices:
 
-        records = list(
-            subjects.filter(year_level=year)
+        records = grouped_subjects.get(
+            year,
+            [],
         )
 
         if records:
@@ -283,16 +313,16 @@ def academic_pathway(request):
         "module": "pathway",
         "heading": configuration["title"],
         "description": configuration["description"],
+        "profile": profile,
+        "profile_required": profile is None,
         "program": program,
         "subjects": subjects,
-        "subject_count": subjects.count(),
+        "subject_count": len(subject_records),
         "relationships": relationships,
         "relationship_count": relationships.count(),
         "mapping_count": mapping_count,
         "year_groups": year_groups,
-        "unclassified_subjects": subjects.filter(
-            year_level__isnull=True,
-        ),
+        "unclassified_subjects": unclassified_subjects,
         "disclaimer": DISCLAIMER,
     }
 
