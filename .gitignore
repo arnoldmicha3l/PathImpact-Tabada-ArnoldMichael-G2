@@ -1,8 +1,41 @@
+
+# Python virtual environments
 .venv/
 venv/
+env/
+
+# Python generated files
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Private environment configuration
 .env
 .env.*
 !.env.example
+
+# Local databases
 db.sqlite3
+db.sqlite3-journal
+
+# Testing and coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+PathImpact_Local_Regression_*.txt
+
+# Private database backups
+Private_Backups/
+private_backups/
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Runtime logs
+*.log

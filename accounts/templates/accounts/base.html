@@ -4,10 +4,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-
     <meta name="theme-color" content="#800020">
 
     <title>
@@ -22,6 +20,9 @@
     <link rel="stylesheet"
           href="{% static 'accounts/workspace.css' %}?v=phase05-restored">
 
+    {% if user.is_authenticated %}
+        {% include "accounts/_premium_assets.html" %}
+    {% endif %}
 </head>
 
 <body class="{% if user.is_authenticated %}mm-authenticated{% else %}mm-public{% endif %} {% block body_class %}{% endblock %}">
@@ -188,6 +189,7 @@
 
     <script>
         (function () {
+            "use strict";
 
             const sidebar = document.getElementById(
                 "workspace-sidebar"
@@ -244,7 +246,10 @@
                 backdrop.addEventListener("click", function () {
 
                     setSidebar(false);
-                    toggle.focus();
+
+                    if (toggle) {
+                        toggle.focus();
+                    }
 
                 });
 
@@ -252,22 +257,31 @@
 
             document.addEventListener("keydown", function (event) {
 
-                if (event.key === "Escape") {
+                if (event.key !== "Escape") {
+                    return;
+                }
 
-                    if (sidebar &&
-                        sidebar.classList.contains("is-open")) {
+                if (
+                    sidebar &&
+                    sidebar.classList.contains("is-open")
+                ) {
 
-                        setSidebar(false);
+                    setSidebar(false);
+
+                    if (toggle) {
                         toggle.focus();
-
                     }
 
-                    if (account && account.open) {
+                }
 
-                        account.open = false;
+                if (account && account.open) {
 
-                        account.querySelector("summary").focus();
+                    account.open = false;
 
+                    const summary = account.querySelector("summary");
+
+                    if (summary) {
+                        summary.focus();
                     }
 
                 }
@@ -276,9 +290,11 @@
 
             document.addEventListener("click", function (event) {
 
-                if (account &&
+                if (
+                    account &&
                     account.open &&
-                    !account.contains(event.target)) {
+                    !account.contains(event.target)
+                ) {
 
                     account.open = false;
 
@@ -290,6 +306,16 @@
 
                 if (window.innerWidth > 800) {
                     setSidebar(false);
+                }
+
+            });
+
+            window.addEventListener("pageshow", function () {
+
+                setSidebar(false);
+
+                if (account) {
+                    account.open = false;
                 }
 
             });
