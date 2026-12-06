@@ -159,7 +159,7 @@ $TestExitCode = 1
 try {
     $ErrorActionPreference = "Continue"
 
-    & $Python @Arguments 2>&1 |
+    & cmd.exe /d /c "`"$Python`" $($Arguments -join ' ') 2>&1" |
         Tee-Object -FilePath $LogFile
 
     $TestExitCode = $LASTEXITCODE
