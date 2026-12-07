@@ -1,630 +1,374 @@
-
 # PathImpact
 
-### Academic Pathway and Competency Impact Analysis System
+## Academic Prerequisite Impact and Readiness Analyzer
 
-PathImpact is a web-based academic decision-support system designed to help students understand how their current competencies may influence their readiness for succeeding academic subjects.
+**Final Deployed System - PD4**
 
-The system combines competency self-assessment, curriculum prerequisite relationships, readiness analysis, and prioritized review recommendations within a centralized academic workspace.
+Cebu Institute of Technology - University
+College of Computer Studies
+CSIT 327 - Group 2
+Developer: Arnold Michael P. Tabada
+Instructor: Frederick Revilleza
 
----
+## 1. Live Deployment
 
-## 1. Project Information
+- Application: https://pathimpact-tabada-g2.onrender.com/
+- Repository: https://github.com/arnoldmicha3l/PathImpact-Tabada-ArnoldMichael-G2
+- Hosting: Render
+- Production Database: Supabase PostgreSQL
+- Production Branch: main
+- Deployment Protocol: HTTPS
 
-| Information | Details |
-|---|---|
-| System Name | PathImpact |
-| Developer | Arnold Michael P. Tabada |
-| Group | G2 |
-| Institution | Cebu Institute of Technology - University |
-| Academic Program | Bachelor of Science in Information Technology |
-| Course | Information Management 2 |
-| Application Type | Web-based Academic Decision-Support System |
-| Architecture | Django and PostgreSQL |
+The application is publicly deployed using Django,
+Gunicorn, WhiteNoise, and hosted PostgreSQL.
 
----
+The free hosting service may require additional time
+to respond after a period of inactivity.
 
-## 2. Project Objectives
+## 2. System Overview
 
-PathImpact aims to:
+PathImpact is a web-based academic support system
+that helps students evaluate their prerequisite
+competencies, identify knowledge gaps, understand
+their academic dependencies, and prepare for
+succeeding subjects.
 
-- Identify potential competency gaps through structured self-assessment.
-- Explain how competency gaps may affect succeeding subjects.
-- Present academic prerequisite relationships.
-- Calculate advisory subject readiness scores.
-- Generate prioritized competency review recommendations.
-- Provide a secure and organized academic workspace.
-- Support controlled academic reference data administration.
+The system provides evidence-based readiness
+indicators and prioritized review recommendations
+using student self-assessment responses and
+configured academic relationships.
 
-PathImpact is an advisory system. It does not replace official academic evaluation, enrollment decisions, instructor assessment, or academic advising.
+The application supports two primary roles:
+Student and Administrator.
 
----
+## 3. Demonstration Accounts
 
-## 3. Student Features
+Use the deployed application login page:
 
-### 3.1 Account Management
+https://pathimpact-tabada-g2.onrender.com/accounts/login/
 
-- Account registration
-- Secure authentication
-- Student dashboard
-- Academic profile management
-- Program and year-level information
-- Secure logout
+| Role | Username | Password |
+|---|---|---|
+| Student | student_demo1 | Pending evaluation credential publication |
+| Administrator | admin_demo | Pending secure evaluation credential delivery |
 
-### 3.2 Academic Workspace
+Both accounts are active in the production Supabase
+database and were successfully tested during
+production acceptance testing.
 
-- My Academic Pathway
-- Competency Self-Assessment
-- Assessment History
+A secondary student demonstration account,
+student_demo2, also exists in production.
 
-### 3.3 Analysis and Results
+Database credentials, secret keys, and personal
+account passwords are not included in this repository.
 
-- Path Impact Analyzer
-- Readiness and Priority Results
-- Academic Path Visualization
-- Review Recommendations
-
-### 3.4 Assessment Management
-
-Students can:
-
-- Complete competency self-assessments.
-- View their previous assessments.
-- Update existing assessment responses.
-- Review generated academic analysis.
-- Delete their own assessments through a confirmation process.
-
-Students are restricted to their own assessment records.
-
----
-
-## 4. Administrator Features
-
-The administrator workspace supports controlled academic reference data management.
-
-### Academic Management
-
-- Academic programs
-- Academic subjects
-- Subject prerequisite relationships
-- Competency definitions
-- Subject competency mappings
-- Competency impact relationships
-
-### System Administration
-
-- Administrator dashboard
-- Student account management
-- Account activation and deactivation
-- Academic catalog health monitoring
-- Analysis rules and simulation
-- Aggregate assessment reports
-- CSV report export
-
-Administrator access is restricted through role-based authorization.
-
----
-
-## 5. Academic Reference Scope
-
-The current implementation focuses on selected subjects from the Bachelor of Science in Information Technology curriculum for Academic Year 2023-2024.
-
-| Reference Component | Quantity |
-|---|---:|
-| Curriculum Reference Subjects | 17 |
-| Prerequisite Relationships | 18 |
-| Primary Assessment Subject | 1 |
-| Assessment Competencies | 8 |
-| Directly Connected Successor Subjects | 6 |
-| Competency Impact Relationships | 48 |
-
-### Primary Assessment Subject
-
-CSIT226 - Information Management 1
-
-### Assessment Competencies
-
-| Code | Competency |
-|---|---|
-| IM1-01 | Database Fundamentals |
-| IM1-02 | Entity-Relationship Modeling |
-| IM1-03 | Primary and Foreign Keys |
-| IM1-04 | Database Normalization |
-| IM1-05 | SQL Fundamentals |
-| IM1-06 | SQL Joins |
-| IM1-07 | Data Integrity |
-| IM1-08 | Database Design |
-
-### Connected Successor Subjects
-
-| Code | Subject |
-|---|---|
-| CSIT321 | Applications Development and Emerging Technologies |
-| CSIT327 | Information Management 2 |
-| CSITELEC1 | CSIT Elective 1 |
-| IT317 | Project Management for IT |
-| IT365 | Data Analytics 1 |
-| ITFREEEL1 | Free Elective 1 |
-
-Competency definitions and relevance weights are developer-defined academic reference data.
-
-The current implementation does not represent the entire BSIT curriculum.
-
----
-
-## 6. Analysis Methodology
-
-### 6.1 Competency Rating Scale
-
-Students assess their competencies using a five-point rating scale.
-
-| Rating | Interpretation |
-|---|---|
-| 1 | Lowest self-assessed competency |
-| 2 | Limited competency |
-| 3 | Developing competency |
-| 4 | Strong competency |
-| 5 | Highest self-assessed competency |
-
-These descriptions summarize the numerical scale and are not official academic grades.
-
-### 6.2 Competency Gap Identification
-
-A competency is identified as a potential gap when its self-assessment rating is less than or equal to 3.
-
-### 6.3 Relevance Weights
-
-| Weight | Relative Relevance |
-|---|---|
-| 1 | Low |
-| 2 | Moderate |
-| 3 | High |
-
-### 6.4 Subject Readiness
-
-Subject readiness is calculated using a weighted average:
-
-    Readiness = Sum(Rating x Relevance Weight)
-                / Sum(Relevance Weight)
-
-### 6.5 Readiness Classification
-
-| Readiness Score | Classification |
-|---|---|
-| Below 3.00 | Needs strengthening |
-| 3.00 to below 4.00 | Developing readiness |
-| 4.00 and above | Higher readiness |
-
-### 6.6 Recommendation Priority
-
-    Priority Score = (5 - Competency Rating) x Relevance Weight
-
-Review recommendations are prioritized according to the calculated priority scores for identified competency gaps.
-
-Analysis results are advisory and depend on student-provided ratings and configured academic reference relationships.
-
----
-
-## 7. Technology Stack
-
-| Layer | Technology |
-|---|---|
-| Programming Language | Python |
-| Backend Framework | Django |
-| Frontend | HTML, CSS, JavaScript |
-| Template Engine | Django Templates |
-| Database | PostgreSQL |
-| Application Database Hosting | Supabase |
-| Database Driver | Psycopg |
-| Environment Configuration | Python-dotenv |
-| Version Control | Git |
-| Repository Hosting | GitHub |
-| Automated Testing | Django Test Framework |
-| Local Test Automation | PowerShell |
-
----
-
-## 8. Project Structure
-
-    PathImpact/
-    |
-    |-- accounts/
-    |   |-- migrations/
-    |   |-- management/
-    |   |-- static/
-    |   |-- templates/
-    |   |-- forms.py
-    |   |-- models.py
-    |   |-- urls.py
-    |   |-- views.py
-    |   |-- test_*.py
-    |
-    |-- assessments/
-    |   |-- migrations/
-    |   |-- management/
-    |   |-- templates/
-    |   |-- models.py
-    |   |-- forms.py
-    |   |-- urls.py
-    |   |-- views.py
-    |   |-- student_views.py
-    |   |-- curriculum_reference.py
-    |   |-- competency_reference.py
-    |   |-- eligibility.py
-    |   |-- test_*.py
-    |
-    |-- config/
-    |   |-- settings.py
-    |   |-- test_settings.py
-    |   |-- verify_test_database.py
-    |   |-- urls.py
-    |
-    |-- manage.py
-    |-- requirements.txt
-    |-- test_local.ps1
-    |-- .gitignore
-    |-- README.md
-
-The structure above highlights the primary academic application components and testing utilities.
-
-Historical prototype components may remain in the repository for migration compatibility. They are not part of the intended academic feature scope.
-
----
-
-## 9. Installation and Setup
-
-### 9.1 Requirements
-
-- Python 3.12 or a compatible supported version
-- Git
-- PostgreSQL database access
-- Windows PowerShell for the provided local test runner
-- Internet connection when using the hosted application database
-
-### 9.2 Clone the Repository
-
-```powershell
-git clone https://github.com/arnoldmicha3l/PathImpact-Tabada-ArnoldMichael-G2.git
-```
-
-```powershell
-cd PathImpact-Tabada-ArnoldMichael-G2
-```
-
-Use the branch corresponding to the intended project version.
-
-### 9.3 Create a Virtual Environment
-
-```powershell
-python -m venv .venv
-```
-
-### 9.4 Activate the Virtual Environment
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 9.5 Install Dependencies
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### 9.6 Configure Environment Variables
-
-Create a private `.env` file in the project root.
-
-Example configuration:
-
-```dotenv
-DJANGO_SECRET_KEY=replace-with-a-secure-secret-key
-DJANGO_DEBUG=False
-DJANGO_PRODUCTION=False
-DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
-DJANGO_CSRF_TRUSTED_ORIGINS=
-DJANGO_HSTS_SECONDS=0
-
-DB_NAME=postgres
-DB_USER=replace-with-database-user
-DB_PASSWORD=replace-with-database-password
-DB_HOST=replace-with-database-host
-DB_PORT=5432
-DB_SSLMODE=require
-```
-
-Replace all placeholders with authorized database configuration values.
-
-Never commit actual database credentials or application secret keys.
-
-### 9.7 Apply Database Migrations
-
-For a newly configured application database:
-
-```powershell
-python manage.py migrate
-```
-
-For an existing application database, review the migration plan and create an appropriate backup before applying schema changes.
-
-### 9.8 Verify Application Configuration
-
-```powershell
-python manage.py check
-```
-
-```powershell
-python manage.py makemigrations --check --dry-run
-```
-
-```powershell
-python manage.py migrate --check
-```
-
----
-
-## 10. Academic Reference Data
-
-For a newly configured academic database, preview the curriculum catalog:
-
-```powershell
-python manage.py load_academic_catalog
-```
-
-Apply the curriculum reference data:
-
-```powershell
-python manage.py load_academic_catalog --apply
-```
-
-Preview the competency catalog:
-
-```powershell
-python manage.py load_competency_catalog
-```
-
-Apply the competency reference data:
-
-```powershell
-python manage.py load_competency_catalog --apply
-```
-
-The reference loaders validate academic relationships and preserve compatible existing records.
-
-Existing populated databases should be backed up before reference data changes.
-
----
-
-## 11. Running the Application
-
-Start the local development server:
-
-```powershell
-python manage.py runserver 127.0.0.1:8000 --insecure
-```
-
-Open:
-
-    http://127.0.0.1:8000/
-
-The `--insecure` option is intended only for local development when DEBUG is disabled.
-
-Do not use Django's development server or this option for public production hosting.
-
-The normal application uses the database configuration defined in the private `.env` file.
-
----
-
-## 12. Automated Testing
-
-PathImpact includes automated tests covering:
+## 4. Student Features
 
 - Account registration and authentication
-- Student academic profiles
-- Role-based authorization
-- Assessment ownership
-- Form validation
-- Academic reference validation
-- Database constraints
-- CSRF protection
-- HTTP request method restrictions
-- Assessment creation, editing, and deletion
-- Competency gap identification
-- Subject readiness calculations
-- Recommendation prioritization
-- Persistent analysis results
-- Academic catalog imports
-- Administrator reports
-- CSV export protection
-- Custom error pages
+- Student dashboard
+- Academic profile management
+- Program-based academic pathway
+- Subject selection
+- Competency self-assessment
+- Assessment history
+- Assessment editing and deletion
+- Path impact analysis
+- Individual readiness results
+- Consolidated academic readiness
+- Interactive academic visualization
+- Prioritized review recommendations
+- Consolidated review plan
+- Notifications
+- Student onboarding
+- Secure logout
 
-### 12.1 Standard Django Test Command
+## 5. Administrator Features
 
-```powershell
-python manage.py test
-```
+- Administrator dashboard
+- Academic program management
+- Subject management
+- Prerequisite relationship management
+- Competency management
+- Subject-competency mapping management
+- Competency impact configuration
+- Academic management workspace
+- User management
+- Academic reports
+- CSV report exports
+- Analysis rule information
+- Role-based access enforcement
 
-The standard command uses the configured application database server to create a separate Django test database.
+## 6. Technology Stack
 
-It requires appropriate database permissions.
-
-For routine development, the isolated local PostgreSQL configuration described below is preferred.
-
-### 12.2 Local PostgreSQL Test Environment
-
-The local testing configuration is separated from the normal application database.
-
-| Configuration | Value |
+| Component | Technology |
 |---|---|
-| Database Engine | PostgreSQL |
-| Database Host | 127.0.0.1 |
-| Database Port | 5432 |
-| Local Configuration Database | pathimpact_local |
-| Dedicated Test User | pathimpact_test |
-| Django Test Database | test_pathimpact_local |
-| Test Settings | config.test_settings |
-| Credential File | .env.test |
+| Programming Language | Python 3.12 |
+| Backend Framework | Django 6.1.3 |
+| Frontend | HTML, CSS, JavaScript |
+| Database | PostgreSQL |
+| Hosted Database | Supabase |
+| Application Hosting | Render |
+| Production Server | Gunicorn |
+| Static File Management | WhiteNoise |
+| Database Driver | Psycopg |
+| Version Control | Git and GitHub |
 
-Install and start a local PostgreSQL server.
+## 7. System Architecture
 
-Create a dedicated PostgreSQL role with login and CREATEDB permissions. The role does not require superuser privileges.
+Browser
+  -> HTTPS
+  -> Render Web Service
+  -> Gunicorn
+  -> Django Application
+  -> Supabase PostgreSQL
 
-Create the `pathimpact_local` database owned by the dedicated test role.
+Django handles authentication, authorization,
+application logic, academic calculations,
+database transactions, and HTML rendering.
 
-Create a private `.env.test` file:
+Supabase provides persistent hosted PostgreSQL
+storage for the deployed application.
 
-```dotenv
-TEST_DB_PASSWORD='replace-with-your-local-test-password'
-```
+## 8. Academic Catalog
 
-The `.env.test` file must not be committed.
+| Academic Component | Active Catalog |
+|---|---:|
+| Academic Programs | 10 |
+| Academic Subjects | 366 |
+| Subject-Competency Mappings | 1257 |
+| Prerequisite Relationships | 307 |
+| Competency Impacts | 1081 |
 
-### 12.3 Run the Local Regression
+The production database retains 367 subject records
+and 1260 competency mappings because one historical
+prototype subject, DB-FND, and its three mappings
+are preserved for compatibility.
 
-On Windows PowerShell:
+These historical records are excluded from the
+active academic assessment catalog.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\test_local.ps1
-```
+The BSIT curriculum follows the supplied curriculum
+reference. Nine additional programs contain
+demonstration academic datasets.
 
-The runner verifies local database connectivity and isolation before executing the complete automated test suite.
+Developer-configured competency topics and relevance
+weights are provisional academic reference data,
+not officially validated institutional standards.
 
-The existing test database may be reused to reduce execution time.
+## 9. Academic Analysis
 
-### 12.4 Direct Local Test Command
+Students assess their competencies using a
+five-point self-rating scale.
 
-```powershell
-python manage.py test --settings=config.test_settings --keepdb --verbosity 2
-```
+Configured competency impact relationships connect
+prerequisite competencies to succeeding subjects.
 
-### 12.5 Latest Recorded Regression
+Readiness calculations use available assessment
+evidence and configured relevance weights.
 
-Recorded on November 29, 2026.
+Missing evidence is distinguished from low readiness.
 
-| Metric | Result |
+Review recommendation priority is calculated using:
+
+Priority Score = (5 - Self Rating) x Relevance
+
+Recommendations support academic preparation and
+do not represent official grades, enrollment
+decisions, or guaranteed academic performance.
+
+## 10. Production Deployment Procedure
+
+### 10.1 Hosted PostgreSQL
+
+A Supabase PostgreSQL project was configured as
+the persistent production database.
+
+Django database connection settings are supplied
+through private environment variables.
+
+Required Django migrations were applied to the
+hosted database, and academic reference data
+was configured and verified.
+
+### 10.2 Render Web Service
+
+The GitHub repository was connected to a Render
+web service using the main branch.
+
+Runtime: Python 3.12.7
+
+Build command:
+
+    pip install -r requirements.txt && python manage.py collectstatic --noinput
+
+Start command:
+
+    gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
+
+### 10.3 Production Environment
+
+| Variable | Configuration |
 |---|---|
-| Total Tests | 437 |
-| Passed | 437 |
-| Failures | 0 |
-| Errors | 0 |
-| Success Rate | 100% |
-| Django Test Duration | 103.321 seconds |
-| Total Runner Duration | 1 minute and 46 seconds |
-| Exit Code | 0 |
-| Database Isolation | Passed |
-| Overall Result | Passed |
+| PYTHON_VERSION | 3.12.7 |
+| DJANGO_SETTINGS_MODULE | config.production_settings |
+| DJANGO_DEBUG | False |
+| DJANGO_PRODUCTION | True |
+| PATHIMPACT_PRODUCTION_HOSTS | pathimpact-tabada-g2.onrender.com |
+| DJANGO_SECRET_KEY | Private environment variable |
+| DB_NAME | postgres |
+| DB_HOST | Hosted Supabase database endpoint |
+| DB_PORT | 5432 |
+| DB_USER | Private environment variable |
+| DB_PASSWORD | Private environment variable |
+| DB_SSLMODE | require |
+| PATHIMPACT_EMAIL_MODE | disabled |
 
-Recorded terminal result:
+Production settings configure allowed hosts,
+trusted origins, HTTPS-related security settings,
+database connectivity, and WhiteNoise static
+file handling.
 
-    Ran 437 tests in 103.321s
+### 10.4 Database Migrations
 
-    OK
+Required migrations must be applied using the
+configured production environment:
 
-    REGRESSION PASSED
+    python manage.py migrate --settings=config.production_settings
 
-These results describe the verified academic workspace checkpoint. Future modifications require appropriate regression verification.
+Migration status can be checked using:
 
-Automated tests do not replace manual browser acceptance testing.
+    python manage.py migrate --check --settings=config.production_settings
 
----
+Do not run database reset commands against
+the production database.
 
-## 13. Security and Data Integrity
+### 10.5 Production Verification
 
-The implementation includes:
+The deployed homepage, login page, registration
+page, and invalid URL response were verified.
+
+Student and administrator login and core
+application workflows were manually tested.
+
+The hosted academic catalog was verified directly
+through the Supabase SQL Editor.
+
+## 11. Testing and Quality Assurance
+
+### Final Recorded Results
+
+| Verification | Result |
+|---|---|
+| Automated Regression Tests | 798/798 passed |
+| Recorded Production Smoke Checks | 22/22 passed |
+| Student Manual Acceptance Checks | 10/10 passed |
+| Administrator Manual Acceptance Checks | 6/6 passed |
+| Public Homepage | HTTP 200 |
+| Login Page | HTTP 200 |
+| Registration Page | HTTP 200 |
+| Invalid URL | HTTP 404 |
+| Production Academic Catalog | Verified |
+| Production Demonstration Accounts | Verified |
+
+Manual acceptance results were confirmed on
+December 7, 2026.
+
+Automated regression tests were performed using
+an isolated PostgreSQL test environment, not
+the live production database.
+
+These results describe the recorded test scope
+and do not establish exhaustive security or
+cross-browser certification.
+
+## 12. Security and Data Integrity
 
 - Django password hashing
-- Server-side form validation
-- Authentication requirements
-- Role-based access restrictions
+- Authentication and role-based authorization
 - Assessment ownership enforcement
 - CSRF protection
+- Server-side input validation
 - Controlled HTTP request methods
 - Database uniqueness and check constraints
 - Protected academic relationships
 - Transactional assessment processing
-- Delete confirmation workflows
 - Environment-based credential configuration
+- HTTPS production deployment
 - Custom error handling
-- Protected aggregate report exports
+- CSV export protection
 
-Production deployment requires additional infrastructure verification, including HTTPS configuration, database access restrictions, and environment-specific security settings.
+Production database credentials and Django secret
+keys must never be committed to GitHub.
 
----
+## 13. Project Documentation
 
-## 14. Data Integrity Verification
+- [Final Software Design Document](docs/PathImpact-Tabada-ArnoldMichael-G2-SDD.pdf)
+- [Final Technical Documentation](docs/final/)
+- [Deployment Guide](docs/final/DEPLOYMENT_GUIDE.md)
+- [Student User Manual](docs/final/STUDENT_USER_MANUAL.md)
+- [Administrator Manual](docs/final/ADMINISTRATOR_MANUAL.md)
+- [Academic Calculations](docs/final/ACADEMIC_CALCULATIONS.md)
+- [Final QA Report](docs/final/FINAL_QA_REPORT.md)
+- [Database Dictionary](docs/final/generated/DATABASE_DICTIONARY.md)
+- [Entity Relationship Documentation](docs/final/generated/ENTITY_RELATIONSHIP_DIAGRAM.md)
+- [Known Limitations](docs/final/KNOWN_LIMITATIONS.md)
 
-Run the application data integrity audit:
+## 14. Development and Regression Testing
 
-```powershell
-python manage.py audit_data_integrity
-```
+Local development and automated testing are
+separated from the hosted production environment.
 
-Check migration consistency:
+See the final installation and technical
+documentation for environment setup.
 
-```powershell
-python manage.py makemigrations --check --dry-run
-```
+Windows isolated regression command:
 
-```powershell
-python manage.py migrate --check
-```
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\test_local.ps1
 
-Check repository whitespace consistency:
+The local test environment is not used as the
+public production database.
 
-```powershell
-git diff --check
-```
+## 15. GitHub Workflow
 
-These commands support application and repository verification without intentionally changing academic records.
+The repository follows a development and
+production branch workflow.
 
----
+- main: production release
+- develop: development integration
+- feature/*: feature implementation
+- fix/*: defect correction
+- deploy/*: deployment and release preparation
 
-## 15. Version Control Workflow
+Required final release workflow:
 
-The project uses Git and GitHub for source code management.
+    deploy/final-documentation
+        -> Pull Request into develop
+        -> Pull Request from develop into main
 
-### Branch Categories
+The main branch contains the final deployed
+release and submission documentation.
 
-- main
-- develop
-- feature/*
-- fix/*
-- hardening/*
-- test/*
+## 16. Known Limitations
 
-Changes should be reviewed before merging into the development or main branch.
-
-Application credentials, virtual environments, private backups, and personal student records must not be included in the public repository.
-
----
-
-## 16. System Limitations
-
-- Analysis depends on student self-assessment.
-- Academic reference coverage is limited to configured subjects.
-- Competency relevance weights are developer-defined.
-- Results do not represent official academic grades.
-- The system does not predict final grades.
+- Results depend on student self-assessment.
+- Academic relevance weights are provisional.
+- Additional program datasets are demonstrations.
+- Results are not official academic grades.
 - The system does not make enrollment decisions.
-- The system is not integrated with an official student information system.
-- Elective subject interpretations depend on the configured reference data.
-- Production infrastructure requires separate deployment verification.
-
----
+- No official student information system integration.
+- Email delivery is disabled in the demonstration deployment.
+- Free hosting may experience cold-start delays.
+- Notifications use periodic polling rather than real-time push.
 
 ## 17. Academic Disclaimer
 
-PathImpact is developed as an academic software project.
+PathImpact is an academic software project.
 
-Its readiness scores, competency gap classifications, and review recommendations are intended to support academic reflection and preparation.
+Its readiness indicators and recommendations
+support student reflection and academic preparation.
 
-Students should consult qualified instructors and academic advisers for official academic guidance.
-
----
+Students should consult qualified instructors
+and academic advisers for official academic guidance.
 
 ## 18. Developer
 
@@ -634,8 +378,6 @@ Bachelor of Science in Information Technology
 
 Cebu Institute of Technology - University
 
-Information Management 2 | Group 2
+CSIT 327 - Group 2
 
-Repository:
-
-https://github.com/arnoldmicha3l/PathImpact-Tabada-ArnoldMichael-G2
+Final Deployment Submission - December 2026
