@@ -6,7 +6,7 @@
 {% if experience %}
 
 <link rel="stylesheet"
-      href="{% static 'accounts/persistent_experience.css' %}?v=24c-1">
+      href="{% static 'accounts/persistent_experience.css' %}?v=ux15f-1">
 
 <div class="pxe-header-tools">
 
@@ -26,7 +26,8 @@
         </svg>
     </button>
 
-    <details class="pxe-notifications">
+    <details class="pxe-notifications"
+             data-notification-feed="{% url 'accounts:notification_feed' %}">
 
         <summary class="pxe-bell"
                  aria-label="Notifications: {{ experience.unread_count }} unread">
@@ -58,11 +59,12 @@
             <header class="pxe-panel-header">
                 <div>
                     <h2>Notifications</h2>
-                    <p>{{ experience.unread_count }} unread</p>
+                    <p data-live-unread aria-live="polite">{{ experience.unread_count }} unread</p>
                 </div>
 
-                {% if experience.unread_count %}
                 <form method="post"
+                      data-live-mark-all
+                      {% if not experience.unread_count %}hidden{% endif %}
                       action="{% url 'accounts:notifications_read_all' %}">
                     {% csrf_token %}
                     <input type="hidden"
@@ -73,8 +75,18 @@
                         Mark all as read
                     </button>
                 </form>
-                {% endif %}
             </header>
+
+            <div class="pxe-live-filters" hidden>
+                <button type="button"
+                        data-live-filter="all"
+                        aria-pressed="true">All updates</button>
+                <button type="button"
+                        data-live-filter="unread"
+                        aria-pressed="false">Unread</button>
+            </div>
+
+            <p class="pxe-live-error" role="status" hidden></p>
 
             <div class="pxe-notification-list">
 
@@ -82,7 +94,8 @@
 
                 <form method="post"
                       action="{% url 'accounts:notification_read' notification.pk %}"
-                      class="pxe-notification-form">
+                      class="pxe-notification-form"
+                      data-notification-id="{{ notification.pk }}">
 
                     {% csrf_token %}
 
@@ -216,7 +229,7 @@
 
             <span class="pxe-guide-symbol">02</span>
 
-            <h2>Your academic profile</h2>
+            <h2>Set up your profile</h2>
 
             <p>
                 Keep your academic program and year level
@@ -235,7 +248,7 @@
 
             <span class="pxe-guide-symbol">03</span>
 
-            <h2>Explore your academic pathway</h2>
+            <h2>Explore your subjects</h2>
 
             <p>
                 Discover your subjects, prerequisite
@@ -255,7 +268,7 @@
 
             <span class="pxe-guide-symbol">04</span>
 
-            <h2>Assess your competencies</h2>
+            <h2>Check what you know</h2>
 
             <p>
                 Select a configured subject and rate
@@ -275,7 +288,7 @@
 
             <span class="pxe-guide-symbol">05</span>
 
-            <h2>Discover what to review next</h2>
+            <h2>Find topics to review</h2>
 
             <p>
                 Explore your readiness results, affected
@@ -325,7 +338,10 @@
 
 </dialog>
 
-<script src="{% static 'accounts/persistent_experience.js' %}?v=24c-1"
+<script src="{% static 'accounts/persistent_experience.js' %}?v=ux10-1"
+        defer></script>
+
+<script src="{% static 'accounts/notification_live.js' %}?v=ux15f-1"
         defer></script>
 
 {% endif %}

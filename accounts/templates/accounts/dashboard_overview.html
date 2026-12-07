@@ -1,7 +1,7 @@
 {% load static %}
 
 <link rel="stylesheet"
-      href="{% static 'accounts/dashboard_overview.css' %}?v=24a-1">
+      href="{% static 'accounts/dashboard_overview.css' %}?v=ux15c-1">
 
 <section class="pdo-workspace">
 
@@ -10,7 +10,7 @@
         <div>
 
             <span class="pdo-eyebrow">
-                Student academic workspace
+                Student dashboard
             </span>
 
             <h1>
@@ -18,8 +18,7 @@
             </h1>
 
             <p>
-                Understand your academic progress, identify
-                competency gaps and prepare for succeeding subjects.
+                See your progress and know what to study next.
             </p>
 
         </div>
@@ -79,11 +78,10 @@
 
                 {% if dashboard_overview.next_action == "assessment" %}
 
-                    <h2>Start your first competency assessment</h2>
+                    <h2>How well do you know your subjects?</h2>
 
                     <p>
-                        Choose a subject and evaluate your current
-                        understanding to build your academic evidence.
+                        Choose a subject and rate your understanding.
                     </p>
 
                     <a class="pdo-button light"
@@ -95,7 +93,7 @@
 
                 {% elif dashboard_overview.next_action == "review" %}
 
-                    <h2>Focus on your priority competencies</h2>
+                    <h2>Focus on what needs improvement</h2>
 
                     <p>
                         Your latest assessment evidence identifies
@@ -107,33 +105,31 @@
                     <a class="pdo-button light"
                        href="{% url 'review_recommendations' %}">
 
-                        View my review plan
+                        See what to study
 
                     </a>
 
                 {% elif dashboard_overview.next_action == "continue" %}
 
-                    <h2>Continue building your academic evidence</h2>
+                    <h2>Keep track of your learning</h2>
 
                     <p>
-                        Assess additional subjects to improve the
-                        coverage of your academic readiness analysis.
+                        Assess another subject to understand your progress.
                     </p>
 
                     <a class="pdo-button light"
                        href="{% url 'assessment_create' %}">
 
-                        Continue assessments
+                        Assess another subject
 
                     </a>
 
                 {% else %}
 
-                    <h2>Explore your academic readiness</h2>
+                    <h2>See how prepared you are</h2>
 
                     <p>
-                        Review your latest competency evidence
-                        and understand its academic implications.
+                        See how your understanding may affect future subjects.
                     </p>
 
                     <a class="pdo-button light"
@@ -153,7 +149,7 @@
                     {{ dashboard_overview.coverage }}%
                 </strong>
 
-                <span>Competency evidence coverage</span>
+                <span>Competencies assessed</span>
 
             </div>
 
@@ -205,7 +201,7 @@
                 </span>
 
                 <span class="pdo-metric-label">
-                    Evidence coverage
+                    Learning coverage
                 </span>
 
                 <strong>
@@ -237,7 +233,7 @@
                 </span>
 
                 <span class="pdo-metric-label">
-                    Affected subjects
+                    Subjects needing attention
                 </span>
 
                 <strong>
@@ -264,7 +260,7 @@
                 </span>
 
                 <span class="pdo-metric-label">
-                    Review tasks
+                    Topics to review
                 </span>
 
                 <strong>
@@ -289,8 +285,7 @@
                     <h2>Academic evidence progress</h2>
 
                     <p>
-                        Completed competency evidence across
-                        your academic year levels.
+                        See which year levels you have assessed.
                     </p>
 
                 </div>
@@ -352,7 +347,7 @@
                 configured competency evidence.
 
                 <span>
-                    Evidence coverage does not represent
+                    Learning coverage does not represent
                     completed academic credits or graduation progress.
                 </span>
 

@@ -206,6 +206,7 @@ def build_curriculum_map(user, assessment=None):
             }
             for source, target in relationships
         ],
+        "current_year": profile.year_level,
         "subject_count": len(nodes),
         "relationship_count": len(relationships),
         "competency_count": sum(

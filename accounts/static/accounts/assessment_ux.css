@@ -1,0 +1,179 @@
+
+/* PATHIMPACT UX04 - Guided assessment */
+
+.assessment-create [hidden] {
+    display: none !important;
+}
+
+.assessment-create .ac-heading {
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.assessment-create .ac-heading h1 {
+    font-size: clamp(23px, 2.5vw, 30px);
+}
+
+.assessment-create .ac-panel {
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.assessment-create .ac-panel-header {
+    padding: 18px 20px;
+    gap: 14px;
+}
+
+.assessment-create .ac-scale {
+    margin: 14px 20px;
+    padding: 12px 6px;
+}
+
+.assessment-create .ac-scale-item strong {
+    font-size: 18px;
+}
+
+.assessment-create .ac-progress-fill {
+    transition: none;
+}
+
+.assessment-create .ac-question {
+    padding: 20px;
+    transition: none;
+}
+
+.assessment-create.ux04-guided .ac-question {
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    min-height: 210px;
+}
+
+.assessment-create.ux04-guided .ac-question-control {
+    grid-column: 2;
+}
+
+.assessment-create.ux04-guided .ac-question-title {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.assessment-create .ac-question-description {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.assessment-create.ux04-guided .ac-rating-options {
+    max-width: 420px;
+    gap: 10px;
+}
+
+.assessment-create .ac-rating-option span {
+    min-height: 48px;
+    font-size: 16px;
+    transition: none;
+}
+
+.assessment-create .ux04-navigation {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid #e4e4e7;
+}
+
+#ux04-previous {
+    justify-self: start;
+}
+
+#ux04-next {
+    justify-self: end;
+}
+
+#ux04-position {
+    color: #52525b;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.assessment-create .ux04-navigation button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.assessment-create .ux04-view-control {
+    padding: 0 20px 14px;
+    text-align: center;
+}
+
+#ux04-toggle {
+    border: 0;
+    padding: 10px;
+    background: transparent;
+    color: #800020;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.assessment-create .ac-footer {
+    padding: 14px 20px;
+}
+
+.assessment-create .ac-button {
+    min-height: 42px;
+    border-radius: 7px;
+    box-shadow: none;
+    transform: none;
+}
+
+.assessment-create .ac-disclaimer {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.assessment-create button:focus-visible,
+.assessment-create a:focus-visible {
+    outline: 3px solid #b98538;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .assessment-create .ac-panel-header,
+    .assessment-create .ac-question,
+    .assessment-create .ac-footer {
+        padding: 14px;
+    }
+
+    .assessment-create .ac-scale {
+        margin: 12px;
+    }
+
+    .assessment-create.ux04-guided .ac-question {
+        grid-template-columns: 30px minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .assessment-create.ux04-guided .ac-question-control {
+        grid-column: 1 / -1;
+    }
+
+    .assessment-create.ux04-guided .ac-question-title {
+        font-size: 16px;
+    }
+
+    .assessment-create .ux04-navigation {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .assessment-create .ux04-navigation .ac-button {
+        padding: 8px;
+        font-size: 12px;
+    }
+}

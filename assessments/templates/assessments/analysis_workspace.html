@@ -4,16 +4,87 @@
 
 {% block title %}{{ heading }} | PathImpact{% endblock %}
 
+
+
+
 {% block extra_head %}
+
+{% if module == "recommendations" %}
+<!-- PATHIMPACT UX09 -->
+<link rel="stylesheet"
+      href="{% static 'accounts/recommendations_ux.css' %}?v=ux09-1">
+
+<script defer
+        src="{% static 'accounts/recommendations_ux.js' %}?v=ux09-1">
+</script>
+{% endif %}
+
+
+{% if module == "readiness" %}
+<!-- PATHIMPACT UX07 -->
+<link rel="stylesheet"
+      href="{% static 'accounts/readiness_ux.css' %}?v=ux07-1">
+{% endif %}
+
+
+{% if module == "analyzer" %}
+<!-- PATHIMPACT UX06 -->
+<link rel="stylesheet"
+      href="{% static 'accounts/analyzer_ux.css' %}?v=ux06-1">
+
+<script defer
+        src="{% static 'accounts/analyzer_ux.js' %}?v=ux06-1">
+</script>
+{% endif %}
+
 <link rel="stylesheet"
       href="{% static 'accounts/analysis_workspace.css' %}?v=14f">
+<!-- PATHIMPACT UX15E -->
+<link rel="stylesheet"
+      href="{% static 'accounts/analysis_institutional.css' %}?v=ux15e-1">
+<script defer
+        src="{% static 'accounts/analysis_pagination.js' %}?v=ux15e-1">
+</script>
+
 {% endblock %}
 
 {% block content %}
 
-{% if consolidated_readiness %}
-{% include "assessments/consolidated_readiness.html" %}
+{% if module != "visualization" %}
+<nav class="ux15e-module-navigation"
+     aria-label="Academic analysis navigation">
+
+    <a href="{% url 'path_impact_analyzer' %}{% if assessment %}?assessment={{ assessment.pk }}{% endif %}"
+       {% if module == "analyzer" %}aria-current="page"{% endif %}>
+        Path Impact
+    </a>
+
+    <a href="{% url 'readiness_results' %}{% if assessment %}?assessment={{ assessment.pk }}{% endif %}"
+       {% if module == "readiness" %}aria-current="page"{% endif %}>
+        Academic Readiness
+    </a>
+
+    <a href="{% url 'academic_visualization' %}{% if assessment %}?assessment={{ assessment.pk }}{% endif %}">
+        Academic Map
+    </a>
+
+    <a href="{% url 'review_recommendations' %}{% if assessment %}?assessment={{ assessment.pk }}{% endif %}"
+       {% if module == "recommendations" %}aria-current="page"{% endif %}>
+        Review Plan
+    </a>
+
+</nav>
 {% endif %}
+
+
+
+
+{% if consolidated_readiness %}
+<div{% if module == "readiness" %} class="ux07-consolidated"{% endif %}>
+    {% include "assessments/consolidated_readiness.html" %}
+</div>
+{% endif %}
+
 
 
 
@@ -23,7 +94,25 @@
 
 
 
-<div class="aw-workspace">
+{% if module == "visualization" %}
+<details class="pcm-assessment-panel">
+    <summary>Assessment impact visualization</summary>
+{% endif %}
+
+
+{% if module == "readiness" and consolidated_readiness %}
+<details class="ux15e-assessment-details">
+    <summary>Explore individual assessment results</summary>
+{% endif %}
+
+
+{% if module == "recommendations" and review_plan %}
+    {% include "assessments/review_plan.html" %}
+    <details class="ux15e-assessment-details">
+        <summary>Explore individual assessment recommendations</summary>
+{% endif %}
+
+<div class="aw-workspace ux15e-analysis{% if module == "analyzer" %} ux06-analyzer{% endif %}{% if module == "readiness" %} ux07-readiness{% endif %}">
 
     <!-- PAGE HEADER -->
 
@@ -37,7 +126,16 @@
 
             <h1>{{ heading }}</h1>
 
+
+        {% if module == "analyzer" %}
+            <p>
+                See which future subjects may be affected
+                by your current understanding.
+            </p>
+        {% else %}
             <p>{{ description }}</p>
+        {% endif %}
+
 
         </div>
 
@@ -48,9 +146,7 @@
 
     </header>
 
-{% if module == "recommendations" and review_plan %}
-{% include "assessments/review_plan.html" %}
-{% endif %}
+
 
 
 
@@ -161,7 +257,15 @@
 
             <article class="aw-metric">
 
-                <span>Competencies assessed</span>
+
+        <span>
+            {% if module == "analyzer" %}
+                Topics assessed
+            {% else %}
+                Competencies assessed
+            {% endif %}
+        </span>
+
 
                 <strong>
                     {{ analysis.response_count }}
@@ -173,7 +277,15 @@
 
             <article class="aw-metric">
 
-                <span>Competency gaps</span>
+
+        <span>
+            {% if module == "analyzer" %}
+                Topics to review
+            {% else %}
+                Competency gaps
+            {% endif %}
+        </span>
+
 
                 <strong>
                     {{ analysis.gap_count }}
@@ -212,7 +324,8 @@
 
         <!-- ANALYTICAL MODULE NAVIGATION -->
 
-        <nav class="aw-tabs"
+        {% if module == "visualization" %}
+<nav class="aw-tabs"
              aria-label="Analysis modules">
 
             <a href="{% url 'path_impact_analyzer' %}?assessment={{ assessment.pk }}"
@@ -248,6 +361,7 @@
             </a>
 
         </nav>
+{% endif %}
 
 
         <!-- ANALYSIS STATUS -->
@@ -293,7 +407,163 @@
 
                 <div class="aw-panel-heading">
 
-                    <h2>Identified competency gaps</h2>
+                    <h2>How your future subjects may be affected</h2>
+
+                    <p>
+                        Subjects connected through defined
+                        competency impact relationships.
+                    </p>
+
+                </div>
+
+
+        <div class="ux06-filter-toolbar" hidden>
+
+            <div class="ux06-filter-buttons"
+                 aria-label="Filter related subjects">
+
+                <button type="button"
+                        data-impact-filter="affected"
+                        aria-pressed="true">
+                    Affected subjects
+                </button>
+
+                <button type="button"
+                        data-impact-filter="all"
+                        aria-pressed="false">
+                    All related subjects
+                </button>
+
+            </div>
+
+            <p id="ux06-result-count"
+               class="ux06-muted"
+               role="status">
+            </p>
+
+        </div>
+
+        <div id="ux06-empty"
+             class="ux06-empty"
+             hidden>
+            No subjects match this filter.
+        </div>
+
+        <div class="aw-subject-grid">
+
+
+                    {% for subject in analysis.subjects %}
+
+
+        <article class="aw-subject"
+                 data-affected="{% if subject.is_affected %}yes{% else %}no{% endif %}">
+
+
+                        <span class="aw-eyebrow">
+
+                            {{ subject.subject_code }}
+
+                        </span>
+
+                        <h3>
+
+                            {{ subject.subject_name }}
+
+                        </h3>
+
+                        {% if subject.is_affected %}
+
+                            <span class="aw-tag">
+
+                                {{ subject.gap_count }}
+                                identified topics to review
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="aw-neutral">
+
+                                No identified competency gap impacts
+
+                            </span>
+
+                        {% endif %}
+
+
+        {% if subject.gaps %}
+
+        <details class="ux06-gap-details">
+
+            <summary>
+                Why is this subject affected?
+            </summary>
+
+            <p class="ux06-muted">
+                These topics are linked to this succeeding
+                subject through configured competency impacts.
+            </p>
+
+            <ul class="aw-gap-list">
+
+
+                            {% for gap in subject.gaps %}
+
+                            <li>
+
+                                {{ gap.competency_name }}
+
+                                <small>
+
+                                    {{ gap.relevance_label }}
+                                    relevance
+
+                                </small>
+
+                            </li>
+
+                            {% endfor %}
+
+
+            </ul>
+
+        </details>
+
+        {% endif %}
+
+
+                        {% if subject.missing_count %}
+
+                            <small>
+
+                                {{ subject.missing_count }}
+                                required ratings are missing
+
+                            </small>
+
+                        {% endif %}
+
+                    </article>
+
+                    {% empty %}
+
+                    <p class="aw-muted">
+
+                        No succeeding subject impacts are configured.
+
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+<section class="aw-panel">
+
+                <div class="aw-panel-heading">
+
+                    <h2>Topics you should improve</h2>
 
                     <p>
                         Competencies that may require
@@ -381,105 +651,35 @@
             </section>
 
 
-            <!-- SUCCEEDING SUBJECT IMPACTS -->
+        <section class="ux06-next-action">
 
-            <section class="aw-panel">
+            <div>
+                <span class="aw-eyebrow">Your next step</span>
 
-                <div class="aw-panel-heading">
+                <h2>Prepare for your future subjects</h2>
 
-                    <h2>Succeeding subject impacts</h2>
+                <p>
+                    Review the topics identified by your
+                    assessment and explore your readiness.
+                </p>
+            </div>
 
-                    <p>
-                        Subjects connected through defined
-                        competency impact relationships.
-                    </p>
+            <div class="ux06-actions">
 
-                </div>
+                <a class="aw-button aw-primary"
+                   href="{% url 'review_recommendations' %}?assessment={{ assessment.pk }}">
+                    Review recommendations
+                </a>
 
-                <div class="aw-subject-grid">
+                <a class="aw-button"
+                   href="{% url 'readiness_results' %}?assessment={{ assessment.pk }}">
+                    View readiness
+                </a>
 
-                    {% for subject in analysis.subjects %}
+            </div>
 
-                    <article class="aw-subject">
+        </section>
 
-                        <span class="aw-eyebrow">
-
-                            {{ subject.subject_code }}
-
-                        </span>
-
-                        <h3>
-
-                            {{ subject.subject_name }}
-
-                        </h3>
-
-                        {% if subject.is_affected %}
-
-                            <span class="aw-tag">
-
-                                {{ subject.gap_count }}
-                                identified gaps
-
-                            </span>
-
-                        {% else %}
-
-                            <span class="aw-neutral">
-
-                                No identified gap impacts
-
-                            </span>
-
-                        {% endif %}
-
-                        <ul class="aw-gap-list">
-
-                            {% for gap in subject.gaps %}
-
-                            <li>
-
-                                {{ gap.competency_name }}
-
-                                <small>
-
-                                    {{ gap.relevance_label }}
-                                    relevance
-
-                                </small>
-
-                            </li>
-
-                            {% endfor %}
-
-                        </ul>
-
-                        {% if subject.missing_count %}
-
-                            <small>
-
-                                {{ subject.missing_count }}
-                                required ratings missing
-
-                            </small>
-
-                        {% endif %}
-
-                    </article>
-
-                    {% empty %}
-
-                    <p class="aw-muted">
-
-                        No succeeding subject impacts are configured.
-
-                    </p>
-
-                    {% endfor %}
-
-                </div>
-
-            </section>
 
 
         <!-- ============================================ -->
@@ -492,11 +692,11 @@
 
                 <div class="aw-panel-heading">
 
-                    <h2>Subject readiness results</h2>
+                    <h2>Your readiness by subject</h2>
 
                     <p>
 
-                        Weighted scores based on your
+                        Estimated preparedness based on your
                         self-assessment and defined relevance.
 
                     </p>
@@ -511,9 +711,9 @@
 
                             <tr>
                                 <th>Subject</th>
-                                <th>Readiness score</th>
-                                <th>Readiness level</th>
-                                <th>Gaps</th>
+                                <th>Score out of 5</th>
+                                <th>Current readiness</th>
+                                <th>Topics to review</th>
                             </tr>
 
                         </thead>
@@ -522,7 +722,7 @@
 
                             {% for subject in analysis.subjects %}
 
-                            <tr>
+                            <tr data-ux15e-assessment-readiness>
 
                                 <td>
 
@@ -823,27 +1023,112 @@
 
         {% elif module == "recommendations" %}
 
-            <section class="aw-panel">
+            <section class="aw-panel ux09-workspace">
 
                 <div class="aw-panel-heading">
 
-                    <h2>Prioritized review recommendations</h2>
+                    <h2>What should you review next?</h2>
 
                     <p>
 
-                        Review higher-priority competencies first.
+                        Start with the highest-ranked topics to prepare for your future subjects.
 
                     </p>
 
                 </div>
 
-                <div class="aw-recommendations">
+
+        <div class="ux09-toolbar" hidden>
+
+            <div class="ux09-search-field">
+
+                <label for="ux09-search">
+                    Find a topic or subject
+                </label>
+
+                <input type="search"
+                       id="ux09-search"
+                       placeholder="Enter a topic or subject name"
+                       autocomplete="off">
+
+            </div>
+
+            <div class="ux09-toolbar-actions">
+
+                <button type="button"
+                        id="ux09-expand">
+                    Expand all
+                </button>
+
+                <button type="button"
+                        id="ux09-collapse">
+                    Collapse all
+                </button>
+
+                <button type="button"
+                        id="ux09-clear">
+                    Clear
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="ux09-count"
+           id="ux09-count"
+           role="status"
+           hidden></p>
+
+        <div class="ux09-empty"
+             id="ux09-empty"
+             hidden>
+            No recommendations match your search.
+        </div>
+
+        <details class="ux09-score-help">
+
+            <summary>
+                How are review priorities determined?
+            </summary>
+
+            <p>
+                Priority is based on your self-rating and
+                the configured relevance of a competency
+                to a succeeding subject.
+            </p>
+
+            <p>
+                Priority score = (5 - self-rating)
+                &times; relevance weight.
+                Higher scores indicate greater review priority.
+            </p>
+
+            <p>
+                These recommendations support academic
+                preparation. They are not official grades
+                or enrollment decisions.
+            </p>
+
+        </details>
+
+        <div class="aw-recommendations">
+
 
                     {% for item in analysis.recommendations %}
 
-                    <article class="aw-recommendation">
 
-                        <div class="aw-recommendation-top">
+        <article class="aw-recommendation ux09-card"
+                 data-review-card>
+
+
+
+        <div class="aw-recommendation-top">
+
+            <span class="ux09-rank-label"
+                  aria-hidden="true">
+                Priority
+            </span>
+
 
                             <span class="aw-rank">
 
@@ -861,7 +1146,11 @@
 
                                 <small>
 
-                                    {{ item.competency_code }}
+
+        {{ item.competency_code }}
+        &middot;
+        Self-rating {{ item.rating }}/5
+
 
                                 </small>
 
@@ -869,14 +1158,39 @@
 
                             <span class="aw-tag">
 
-                                {{ item.priority_score }} points
+                                {{ item.priority_score }} priority points
 
                             </span>
 
                         </div>
 
 
-                        <!-- RECOMMENDATION DESCRIPTION -->
+
+        <div class="ux09-subject-preview">
+
+            <small>Helps prepare you for</small>
+
+            <strong>
+                {{ item.subject_code }}
+                &mdash;
+                {{ item.subject_name }}
+            </strong>
+
+        </div>
+
+        <details class="ux09-review-details"
+                 {% if forloop.first %}open{% endif %}>
+
+            <summary>
+                View review instructions
+            </summary>
+
+            <div class="ux09-detail-content">
+
+                <h4>What to review</h4>
+
+        <!-- RECOMMENDATION DESCRIPTION -->
+
 
                         <p>
 
@@ -885,7 +1199,11 @@
                         </p>
 
 
-                        <!-- COMPETENCY INFORMATION -->
+
+        <h4>Why this topic matters</h4>
+
+        <!-- COMPETENCY INFORMATION -->
+
 
                         <div class="aw-recommendation-meta">
 
@@ -922,7 +1240,7 @@
 
                             <small>
 
-                                Related succeeding subject
+                                Succeeding subject supported by this topic
 
                             </small>
 
@@ -936,17 +1254,23 @@
 
                         </div>
 
-                    </article>
+
+            </div>
+
+        </details>
+
+        </article>
+
 
                     {% empty %}
 
                     <div class="aw-empty">
 
-                        <h2>No review recommendations</h2>
+                        <h2>No review recommendations identified</h2>
 
                         <p>
 
-                            No recommendations were generated
+                            No review activities were identified
                             from the available competency ratings
                             and defined relationships.
 
@@ -955,6 +1279,36 @@
                     </div>
 
                     {% endfor %}
+
+                </div>
+
+                <div class="ux09-next-action">
+
+                    <div>
+
+                        <h3>Ready to check your progress?</h3>
+
+                        <p>
+                            Review the recommended topics,
+                            then complete another self-assessment
+                            when you feel more confident.
+                        </p>
+
+                    </div>
+
+                    <div class="ux09-next-buttons">
+
+                        <a class="aw-button aw-primary"
+                           href="{% url 'assessment_create' %}">
+                            Take another self-assessment
+                        </a>
+
+                        <a class="aw-button"
+                           href="{% url 'readiness_results' %}?assessment={{ assessment.pk }}">
+                            View readiness
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -967,9 +1321,9 @@
         <!-- ANALYSIS METHODOLOGY AND DISCLAIMER          -->
         <!-- ============================================ -->
 
-        <section class="aw-panel aw-methodology">
+        <details class="aw-panel aw-methodology">
 
-            <h3>About these results</h3>
+            <summary>About these results</summary>
 
             <p>
 
@@ -996,10 +1350,22 @@
 
             {% endif %}
 
-        </section>
+        </details>
 
     {% endif %}
 
 </div>
+
+{% if module == "recommendations" and review_plan %}
+</details>
+{% endif %}
+
+{% if module == "readiness" and consolidated_readiness %}
+</details>
+{% endif %}
+
+{% if module == "visualization" %}
+</details>
+{% endif %}
 
 {% endblock %}

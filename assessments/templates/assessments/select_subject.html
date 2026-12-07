@@ -7,22 +7,31 @@
 <link rel="stylesheet"
       href="{% static 'accounts/academic_workspace.css' %}">
 <link rel="stylesheet"
-      href="{% static 'accounts/subject_catalog.css' %}">
+      href="{% static 'accounts/subject_catalog.css' %}?v=ux04-1">
 <script defer
         src="{% static 'accounts/subject_catalog.js' %}">
 </script>
 {% endblock %}
 
 {% block content %}
+<!-- PATHIMPACT UX04 -->
+
+<!-- PATHIMPACT UX15D -->
+<link rel="stylesheet"
+      href="{% static 'accounts/assessment_institutional.css' %}?v=ux15d-1">
+
+<script defer
+        src="{% static 'accounts/assessment_pagination.js' %}?v=ux15d-1">
+</script>
+
 <section class="sc-workspace" data-subject-catalog>
 
     <header class="sc-header">
         <div>
-            <span class="sc-eyebrow">ACADEMIC SELF-ASSESSMENT</span>
+            <span class="sc-eyebrow">STEP 1 OF 3 - CHOOSE YOUR SUBJECT</span>
             <h1>Choose a subject</h1>
             <p>
-                Evaluate your knowledge and identify
-                competencies that need improvement.
+                Choose a subject to check your understanding.
             </p>
         </div>
         <a class="sc-secondary"
@@ -55,7 +64,7 @@
     <div class="sc-panel">
 
         <div class="sc-panel-heading">
-            <h2>Subject catalog</h2>
+            <h2>Find your subject</h2>
             <span data-visible-count>
                 {{ subjects|length }} subjects
             </span>
@@ -119,8 +128,7 @@
                     <tr data-catalog-row
                         data-year="{{ subject.year_level|default_if_none:'' }}"
                         data-semester="{{ subject.semester|default_if_none:'' }}"
-                        data-search="{{ subject.code }} {{ subject.name }}
-{% include "assessments/_curriculum_metadata.html" %}">
+                        data-search="{{ subject.code }} {{ subject.name }}">
 
                         <td>
                             <span class="sc-code">
@@ -149,7 +157,7 @@
                         <td>
                             <a class="sc-primary"
                                href="?subject={{ subject.pk }}">
-                                Start assessment
+                                Select subject
                             </a>
                         </td>
 

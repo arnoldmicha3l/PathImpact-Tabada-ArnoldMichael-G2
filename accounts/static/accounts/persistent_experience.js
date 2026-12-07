@@ -262,8 +262,9 @@
         }
     });
 
-    if (dialog.dataset.autoOpen === "true") {
-        openGuide();
-    }
+    // PATHIMPACT UX10
+    // The guide remains available through explicit
+    // Getting Started buttons. Do not interrupt navigation
+    // by opening the modal automatically.
 
 })();

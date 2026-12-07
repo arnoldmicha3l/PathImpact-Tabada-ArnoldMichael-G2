@@ -1,4 +1,4 @@
-﻿.pcm-workspace {
+.pcm-workspace {
     --pcm-maroon: #781d36;
     --pcm-dark: #501226;
     --pcm-text: #26232a;
@@ -592,3 +592,1176 @@
         transition: none;
     }
 }
+
+
+/* PATHIMPACT UX08 - Compact academic visualization */
+
+.pcm-workspace {
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.pcm-workspace [hidden] {
+    display: none !important;
+}
+
+.pcm-header {
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.pcm-header h2 {
+    font-size: clamp(21px, 2.4vw, 28px);
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.pcm-header p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pcm-metrics {
+    gap: 10px;
+}
+
+.pcm-metrics article {
+    padding: 12px 14px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.pcm-metrics strong {
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+.pcm-toolbar {
+    padding: 12px;
+    gap: 8px;
+}
+
+.pcm-field label {
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.pcm-field input,
+.pcm-field select {
+    min-height: 40px;
+    font-size: 12px;
+    border-radius: 7px;
+}
+
+.pcm-button {
+    min-height: 38px;
+    font-size: 12px;
+    border-radius: 7px;
+    box-shadow: none;
+    transition: none;
+}
+
+.pcm-map-layout {
+    gap: 12px;
+    align-items: start;
+    min-width: 0;
+}
+
+.pcm-viewport {
+    height: clamp(360px, 55vh, 560px);
+    max-width: 100%;
+    overflow: auto;
+    border-radius: 8px;
+    overscroll-behavior: auto;
+    touch-action: pan-x pan-y;
+}
+
+.pcm-column-heading {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.pcm-semester-heading {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pcm-node {
+    padding: 11px;
+    border-radius: 7px;
+    box-shadow: none;
+    transition: none;
+    animation: none;
+}
+
+.pcm-node-code {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.pcm-node-name {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.pcm-node-meta {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.pcm-node.is-selected {
+    box-shadow: 0 0 0 2px var(--pcm-maroon);
+}
+
+.pcm-node.is-dimmed {
+    opacity: 0.55;
+}
+
+.pcm-edge {
+    opacity: 0.45;
+}
+
+.pcm-edge.is-active {
+    opacity: 1;
+    stroke-width: 2.5;
+}
+
+.pcm-edge.is-dimmed {
+    opacity: 0.10;
+}
+
+.pcm-details {
+    padding: 14px;
+    max-height: none;
+    overflow: visible;
+    border-radius: 8px;
+}
+
+.pcm-details h3 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 6px 0 10px;
+}
+
+.pcm-details p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pcm-detail-section {
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.pcm-detail-section h4 {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.pcm-collapsible > summary {
+    padding: 6px 0;
+    color: var(--pcm-maroon);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pcm-collapsible[open] > summary {
+    margin-bottom: 8px;
+}
+
+.pcm-related-button {
+    padding: 9px;
+    margin: 5px 0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pcm-competency {
+    padding: 8px 0;
+}
+
+.pcm-competency strong {
+    font-size: 12px;
+}
+
+.pcm-assessment-link {
+    margin-top: 10px;
+    margin-bottom: 4px;
+    min-height: 42px;
+}
+
+.pcm-map-help,
+.pcm-footer {
+    padding: 10px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pcm-workspace :focus-visible {
+    outline: 3px solid #ad6680;
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+
+    .pcm-workspace {
+        padding: 12px;
+    }
+
+    .pcm-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .pcm-metrics article {
+        padding: 10px;
+    }
+
+    .pcm-metrics strong {
+        font-size: 23px;
+    }
+
+    .pcm-map-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pcm-viewport {
+        height: clamp(300px, 48vh, 420px);
+    }
+
+    .pcm-details {
+        padding: 12px;
+    }
+
+    .pcm-toolbar {
+        padding: 10px;
+    }
+
+    .pcm-search {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pcm-workspace *,
+    .pcm-workspace *::before,
+    .pcm-workspace *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* PATHIMPACT UX14EF */
+
+.pcm-workspace {
+    --pcm-maroon: #781d36;
+    --pcm-border: #e5dfe3;
+}
+
+.pcm-explorer-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 8px;
+}
+
+.pcm-mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--pcm-border);
+    border-radius: 9px;
+    background: #f7f4f6;
+}
+
+.pcm-mode-switch button {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    background: transparent;
+    color: #66545d;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    min-height: 40px;
+}
+
+.pcm-mode-switch button[aria-pressed="true"] {
+    background: var(--pcm-maroon);
+    color: #fff;
+}
+
+.pcm-mode-description {
+    color: #655c63;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.pcm-workspace .pcm-node {
+    min-height: 78px;
+    margin: 0 0 8px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.pcm-workspace .pcm-node-name {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.pcm-workspace .pcm-node-code {
+    font-size: 12px;
+    letter-spacing: .2px;
+}
+
+.pcm-workspace .pcm-node-meta {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.pcm-workspace .pcm-details {
+    padding: 16px;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.pcm-workspace .pcm-details h3 {
+    font-size: 19px;
+}
+
+.pcm-workspace .pcm-details p {
+    font-size: 13px;
+}
+
+.pcm-workspace .pcm-related-button {
+    font-size: 12px;
+    min-height: 40px;
+}
+
+.pcm-workspace .pcm-collapsible > summary {
+    font-size: 13px;
+    min-height: 36px;
+}
+
+/* Curriculum overview */
+
+.pcm-overview-mode .pcm-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.pcm-overview-mode .pcm-details {
+    display: none;
+}
+
+.pcm-overview-mode .pcm-viewport {
+    height: auto;
+    overflow: visible;
+    background: #faf8f9;
+    cursor: default;
+    touch-action: auto;
+}
+
+.pcm-overview-mode .pcm-sizer {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible;
+}
+
+.pcm-overview-mode .pcm-canvas {
+    position: relative;
+    width: 100%;
+    padding: 14px;
+    transform: none !important;
+}
+
+.pcm-overview-mode .pcm-connections {
+    display: none;
+}
+
+.pcm-overview-mode .pcm-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    pointer-events: auto;
+}
+
+.pcm-overview-mode .pcm-column {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--pcm-border);
+    background: #fff;
+    border-radius: 10px;
+}
+
+.pcm-overview-mode .pcm-column-heading {
+    background: #f4e9ee;
+    color: var(--pcm-maroon);
+    margin: 0 0 10px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.pcm-overview-mode .pcm-semester-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 8px;
+}
+
+.pcm-overview-mode .pcm-semester-grid .pcm-node {
+    height: 100%;
+    margin: 0;
+}
+
+.pcm-overview-mode .pcm-semester-heading {
+    margin: 14px 0 8px;
+    font-size: 11px;
+}
+
+/* Focused dependency explorer */
+
+.pcm-dependency-mode .pcm-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.pcm-dependency-mode .pcm-viewport {
+    height: clamp(300px, 48vh, 480px);
+    background-color: #faf8f9;
+}
+
+.pcm-dependency-mode .pcm-canvas {
+    min-width: 100%;
+    padding: 18px;
+}
+
+.pcm-dependency-mode .pcm-columns {
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.pcm-dependency-mode .pcm-column {
+    width: 220px;
+    flex: 0 0 220px;
+}
+
+.pcm-dependency-mode .pcm-column-heading {
+    margin-bottom: 12px;
+    padding: 10px;
+    background: #f3e7ec;
+    color: var(--pcm-maroon);
+    text-align: center;
+}
+
+.pcm-dependency-mode .pcm-column:nth-child(2) {
+    align-self: center;
+}
+
+.pcm-dependency-mode .pcm-node.is-selected {
+    background: var(--pcm-maroon);
+    border-color: var(--pcm-maroon);
+    box-shadow: none;
+}
+
+.pcm-dependency-mode .pcm-node.is-selected span {
+    color: #fff;
+}
+
+.pcm-dependency-mode .pcm-edge.is-active {
+    stroke-width: 2;
+    opacity: 1;
+}
+
+.pcm-dependency-empty {
+    padding: 15px;
+    border: 1px dashed #d7cbd1;
+    border-radius: 8px;
+    background: #fff;
+    color: #756970;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Optional fullscreen */
+
+.pcm-workspace:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px;
+    overflow: auto;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+}
+
+.pcm-workspace:fullscreen .pcm-viewport {
+    max-width: 100%;
+}
+
+.pcm-workspace:fullscreen.pcm-dependency-mode
+.pcm-viewport {
+    height: 55vh;
+}
+
+@media (min-width: 1500px) {
+
+    .pcm-dependency-mode .pcm-map-layout {
+        grid-template-columns:
+            minmax(0, 1fr) 300px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .pcm-explorer-navigation {
+        align-items: stretch;
+    }
+
+    .pcm-mode-switch {
+        width: 100%;
+    }
+
+    .pcm-mode-switch button {
+        flex: 1 1 130px;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .pcm-overview-mode .pcm-canvas {
+        padding: 8px;
+    }
+
+    .pcm-overview-mode .pcm-column {
+        padding: 10px;
+    }
+
+    .pcm-dependency-mode .pcm-column {
+        width: 185px;
+        flex-basis: 185px;
+    }
+
+    .pcm-dependency-mode .pcm-columns {
+        gap: 30px;
+    }
+
+    .pcm-dependency-mode .pcm-viewport {
+        height: 340px;
+    }
+
+    .pcm-workspace:fullscreen {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pcm-workspace * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* PATHIMPACT UX14G1 */
+
+.pcm-workspace {
+    padding: 16px;
+}
+
+.pcm-workspace .pcm-header {
+    margin-bottom: 10px;
+}
+
+.pcm-workspace .pcm-header h2 {
+    font-size: clamp(23px, 2vw, 28px);
+    margin: 3px 0;
+}
+
+.pcm-workspace .pcm-header p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.pcm-workspace .pcm-metrics {
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.pcm-workspace .pcm-metrics article {
+    padding: 10px 12px;
+    min-height: 0;
+}
+
+.pcm-workspace .pcm-metrics strong {
+    font-size: 23px;
+    margin: 2px 0;
+}
+
+.pcm-workspace .pcm-metrics small {
+    display: none;
+}
+
+.pcm-workspace .pcm-explorer-navigation {
+    margin: 10px 0 6px;
+}
+
+.pcm-workspace .pcm-mode-description {
+    margin: 0 0 8px;
+}
+
+#pcm-quick-navigation {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.pcm-quick-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pcm-quick-label {
+    flex: 0 0 78px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #61535b;
+}
+
+.pcm-quick-buttons {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pcm-quick-buttons button,
+.pcm-page-buttons button {
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 1px solid #e1d8de;
+    border-radius: 7px;
+    background: #fff;
+    color: #781d36;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.pcm-quick-buttons button {
+    flex: 1 1 auto;
+}
+
+.pcm-quick-buttons button[aria-pressed="true"] {
+    background: #781d36;
+    color: #fff;
+    border-color: #781d36;
+}
+
+.pcm-workspace .pcm-toolbar {
+    padding: 8px;
+    margin: 8px 0;
+    gap: 8px;
+}
+
+.pcm-overview-mode .pcm-toolbar
+.pcm-field:has(#pcm-year),
+
+.pcm-overview-mode .pcm-toolbar
+.pcm-field:has(#pcm-semester) {
+    display: none;
+}
+
+.pcm-overview-mode .pcm-toolbar {
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+}
+
+.pcm-workspace .pcm-legend {
+    margin: 6px 0;
+    gap: 10px;
+}
+
+.pcm-overview-mode .pcm-canvas {
+    padding: 8px;
+}
+
+.pcm-overview-mode .pcm-column {
+    padding: 8px;
+    border: 0;
+}
+
+.pcm-overview-mode .pcm-column-heading {
+    padding: 6px 10px;
+    margin: 0 0 6px;
+}
+
+.pcm-overview-mode .pcm-semester-heading {
+    margin: 6px 0;
+}
+
+.pcm-overview-mode .pcm-semester-grid {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.pcm-overview-mode .pcm-node {
+    min-height: 84px;
+    padding: 10px 12px;
+}
+
+.pcm-overview-mode .pcm-node-name {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.pcm-overview-mode .pcm-node-code {
+    font-size: 12px;
+}
+
+.pcm-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    border-top: 1px solid #e5dfe3;
+    font-size: 12px;
+}
+
+.pcm-page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pcm-page-buttons button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.pcm-workspace .pcm-map-help,
+.pcm-workspace .pcm-footer {
+    margin: 6px 0;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.pcm-assessment-panel {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 1px solid #e5dfe3;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.pcm-assessment-panel > summary {
+    cursor: pointer;
+    color: #781d36;
+    font-weight: 700;
+    padding: 4px 0;
+}
+
+.pcm-assessment-panel[open] > summary {
+    margin-bottom: 16px;
+}
+
+.pcm-workspace [hidden] {
+    display: none !important;
+}
+
+.pcm-quick-buttons button:focus-visible,
+.pcm-page-buttons button:focus-visible,
+.pcm-assessment-panel summary:focus-visible {
+    outline: 3px solid #b86c88;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+
+    .pcm-overview-mode .pcm-semester-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pcm-workspace {
+        padding: 12px;
+    }
+
+    .pcm-quick-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .pcm-quick-label {
+        flex: auto;
+    }
+
+    .pcm-overview-mode .pcm-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pcm-overview-mode .pcm-semester-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pcm-workspace .pcm-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .pcm-pagination {
+        justify-content: center;
+    }
+}
+
+
+/* PATHIMPACT UX15B */
+/* Institutional academic directory */
+
+.pcm-workspace {
+    background: #ffffff;
+    border-radius: 6px;
+    border-color: #e5e1df;
+    box-shadow: none;
+}
+
+.pcm-workspace .pcm-header {
+    margin-bottom: 12px;
+}
+
+.pcm-workspace .pcm-header h2 {
+    font-size: 28px;
+    letter-spacing: -.7px;
+    font-weight: 700;
+}
+
+/* Borderless academic statistics */
+
+.pcm-workspace .pcm-metrics {
+    gap: 0;
+    padding: 12px 0;
+    margin: 0 0 12px;
+    border-top: 1px solid #e5e1df;
+    border-bottom: 1px solid #e5e1df;
+}
+
+.pcm-workspace .pcm-metrics article {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 4px 16px;
+}
+
+.pcm-workspace .pcm-metrics article + article {
+    border-left: 1px solid #e5e1df;
+}
+
+.pcm-workspace .pcm-metrics article > span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #66616a;
+}
+
+.pcm-workspace .pcm-metrics strong {
+    font-size: 26px;
+    font-weight: 650;
+    color: #781d36;
+}
+
+/* Underlined mode navigation */
+
+.pcm-workspace .pcm-mode-switch {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: 16px;
+}
+
+.pcm-workspace .pcm-mode-switch button {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 10px 4px;
+    color: #66616a;
+    font-size: 14px;
+}
+
+.pcm-workspace .pcm-mode-switch button[aria-pressed="true"] {
+    background: transparent;
+    color: #781d36;
+    border-bottom-color: #781d36;
+    font-weight: 650;
+}
+
+/* Year and semester navigation */
+
+.pcm-workspace .pcm-quick-buttons {
+    gap: 4px;
+}
+
+.pcm-workspace .pcm-quick-buttons button {
+    background: transparent;
+    color: #66616a;
+    border: 0;
+    border-bottom: 2px solid #e5e1df;
+    border-radius: 0;
+    min-height: 38px;
+    font-size: 13px;
+}
+
+.pcm-workspace .pcm-quick-buttons button[aria-pressed="true"] {
+    background: transparent;
+    color: #781d36;
+    border-bottom-color: #781d36;
+    font-weight: 650;
+}
+
+.pcm-workspace .pcm-toolbar {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 6px 0;
+}
+
+.pcm-workspace .pcm-field input,
+.pcm-workspace .pcm-field select {
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Flat curriculum directory */
+
+.pcm-overview-mode .pcm-map-main {
+    border-radius: 4px;
+    border-color: #e5e1df;
+    box-shadow: none;
+}
+
+.pcm-overview-mode .pcm-viewport,
+.pcm-overview-mode .pcm-canvas {
+    background: #ffffff;
+}
+
+.pcm-overview-mode .pcm-column {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pcm-overview-mode .pcm-column-heading {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 10px 14px;
+    color: #781d36;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.pcm-overview-mode .pcm-semester-heading {
+    padding: 8px 14px;
+    margin: 0;
+    background: #f7f6f5;
+    border-bottom: 1px solid #e5e1df;
+    color: #66616a;
+    font-size: 12px;
+}
+
+.pcm-overview-mode .pcm-semester-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+.pcm-overview-mode .pcm-semester-grid .pcm-node {
+    position: relative;
+    display: grid;
+    grid-template-columns:
+        minmax(90px, 115px)
+        minmax(0, 1fr)
+        minmax(120px, 190px)
+        16px;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    height: auto;
+
+    margin: 0;
+    padding: 10px 14px;
+
+    background: #ffffff;
+    border: 0;
+    border-bottom: 1px solid #e5e1df;
+    border-radius: 0;
+    box-shadow: none;
+
+    text-align: left;
+    color: #242424;
+    transform: none;
+}
+
+.pcm-overview-mode .pcm-semester-grid .pcm-node::after {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid #781d36;
+    border-right: 1.5px solid #781d36;
+    transform: rotate(45deg);
+    justify-self: end;
+}
+
+.pcm-overview-mode .pcm-node-code {
+    font-size: 13px;
+    font-weight: 650;
+    color: #781d36;
+    overflow-wrap: anywhere;
+}
+
+.pcm-overview-mode .pcm-node-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #242424;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.pcm-overview-mode .pcm-node-meta {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #66616a;
+    white-space: normal;
+}
+
+.pcm-overview-mode .pcm-semester-grid .pcm-node:hover,
+.pcm-overview-mode .pcm-semester-grid .pcm-node.is-selected {
+    background: #faf5f7;
+    border-bottom-color: #d8c0c8;
+    box-shadow: none;
+}
+
+.pcm-overview-mode .pcm-node.is-elective .pcm-node-code {
+    color: #8a642d;
+}
+
+.pcm-overview-mode .pcm-node.is-assessed .pcm-node-code {
+    color: #24734f;
+}
+
+/* Preserve the dependency visualization */
+
+.pcm-dependency-mode .pcm-node {
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+.pcm-dependency-mode .pcm-column-heading {
+    border-radius: 4px;
+}
+
+.pcm-workspace .pcm-pagination {
+    background: #ffffff;
+    border-top: 1px solid #e5e1df;
+    padding: 10px 14px;
+}
+
+.pcm-workspace .pcm-page-buttons button {
+    border-radius: 4px;
+}
+
+.pcm-workspace .pcm-footer {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Preserve mobile readability */
+
+@media (max-width: 800px) {
+    .pcm-overview-mode .pcm-semester-grid .pcm-node {
+        grid-template-columns: 90px minmax(0, 1fr) 14px;
+        gap: 5px 10px;
+        padding: 12px;
+    }
+
+    .pcm-overview-mode .pcm-node-meta {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .pcm-overview-mode .pcm-semester-grid .pcm-node::after {
+        grid-column: 3;
+        grid-row: 1 / 3;
+    }
+
+    .pcm-workspace .pcm-metrics article:nth-child(3) {
+        border-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .pcm-overview-mode .pcm-semester-grid .pcm-node {
+        grid-template-columns: minmax(0, 1fr) 14px;
+    }
+
+    .pcm-overview-mode .pcm-node-code,
+    .pcm-overview-mode .pcm-node-name,
+    .pcm-overview-mode .pcm-node-meta {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .pcm-overview-mode .pcm-semester-grid .pcm-node::after {
+        grid-column: 2;
+        grid-row: 1 / 4;
+    }
+
+    .pcm-workspace .pcm-header h2 {
+        font-size: 24px;
+    }
+}
+
+.pcm-workspace [hidden] {
+    display: none !important;
+}
+
+/* END PATHIMPACT UX15B */

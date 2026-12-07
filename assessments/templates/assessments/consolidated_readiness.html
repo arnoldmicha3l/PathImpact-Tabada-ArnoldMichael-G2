@@ -1,17 +1,24 @@
-﻿{% load static %}
+{% load static %}
 
 <link rel="stylesheet"
-      href="{% static 'accounts/consolidated_readiness.css' %}?v=23b-1">
+      href="{% static 'accounts/consolidated_readiness.css' %}?v=ux07-2">
 
-<section class="pcr-workspace">
+
+<!-- PATHIMPACT UX07E -->
+
+<script defer
+        src="{% static 'accounts/readiness_ux.js' %}?v=ux07-2">
+</script>
+
+<section class="pcr-workspace ux07-enhanced">
+
 
     <header class="pcr-header">
         <div>
-            <span class="pcr-eyebrow">Academic intelligence</span>
+            <span class="pcr-eyebrow">Academic preparedness</span>
             <h2>Consolidated Academic Readiness</h2>
             <p>
-                Review your latest competency evidence across
-                all assessed subjects in your academic program.
+                See how your completed assessments may affect your future subjects.
             </p>
         </div>
 
@@ -45,7 +52,7 @@
             </article>
 
             <article>
-                <span>Evidence coverage</span>
+                <span>Assessment coverage</span>
                 <strong>
                     {{ consolidated_readiness.coverage }}%
                 </strong>
@@ -65,7 +72,7 @@
             </article>
 
             <article>
-                <span>Insufficient evidence</span>
+                <span>Missing information</span>
                 <strong>
                     {{ consolidated_readiness.insufficient_count }}
                 </strong>
@@ -76,7 +83,7 @@
 
         <div class="pcr-coverage">
             <div class="pcr-section-heading">
-                <h3>Competency evidence coverage</h3>
+                <h3>Your assessment coverage</h3>
                 <span>{{ consolidated_readiness.coverage }}%</span>
             </div>
 
@@ -110,7 +117,7 @@
 
             <div class="pcr-section-heading">
                 <div>
-                    <h3>Succeeding subject readiness</h3>
+                    <h3>Readiness for future subjects</h3>
                     <p>
                         Combined evidence from configured prerequisite
                         competency impacts.
@@ -118,24 +125,81 @@
                 </div>
             </div>
 
-            <div class="pcr-table-wrap">
+
+        <div class="ux07-readiness-toolbar" hidden>
+
+            <div class="ux07-search-field">
+                <label for="ux07-subject-search">
+                    Find a subject
+                </label>
+
+                <input type="search"
+                       id="ux07-subject-search"
+                       placeholder="Subject code or name"
+                       autocomplete="off">
+            </div>
+
+            <div class="ux07-search-field">
+                <label for="ux07-readiness-filter">
+                    Show subjects
+                </label>
+
+                <select id="ux07-readiness-filter">
+                    <option value="all">
+                        All related subjects
+                    </option>
+                    <option value="affected">
+                        Known competency gaps
+                    </option>
+                    <option value="missing">
+                        Missing information
+                    </option>
+                    <option value="clear">
+                        No identified gaps
+                    </option>
+                </select>
+            </div>
+
+            <button type="button"
+                    id="ux07-clear-filter">
+                Clear
+            </button>
+
+        </div>
+
+        <p id="ux07-visible-count"
+           class="pcr-note"
+           role="status"
+           hidden></p>
+
+        <div id="ux07-filter-empty"
+             class="pcr-empty"
+             hidden>
+            No subjects match your search.
+        </div>
+
+        <div class="pcr-table-wrap">
+
 
                 <table class="pcr-table">
                     <thead>
                         <tr>
                             <th>Subject</th>
                             <th>Evidence</th>
-                            <th>Gaps</th>
-                            <th>Weighted score</th>
+                            <th>Topics to review</th>
+                            <th>Score out of 5</th>
                             <th>Status</th>
                         </tr>
                     </thead>
 
                     <tbody>
 
-                        {% for item in consolidated_readiness.results %}
 
-                            <tr>
+{% for item in consolidated_readiness.results %}
+    <tr data-readiness-record
+        data-affected="{% if item.affected %}yes{% else %}no{% endif %}"
+        data-missing="{% if item.score is None %}yes{% else %}no{% endif %}">
+
                                 <td>
                                     <strong>{{ item.subject.code }}</strong>
                                     <small>{{ item.subject.name }}</small>
@@ -172,17 +236,17 @@
                                     {% endif %}
 
                                     {% if item.affected and item.score is None %}
-                                        <small>Known gaps also identified</small>
+                                        <small>Known topics to review</small>
                                     {% endif %}
                                 </td>
                             </tr>
 
-                            <tr class="pcr-detail-row">
+                            <tr class="pcr-detail-row" data-readiness-detail>
                                 <td colspan="5">
 
                                     <details>
                                         <summary>
-                                            View competency evidence
+                                            Why did I get this result?
                                         </summary>
 
                                         {% if item.unconfigured_links %}
@@ -249,11 +313,19 @@
 
         </section>
 
-        <section class="pcr-section">
+
+<details class="pcr-section ux07-progress">
+
+    <summary>
+        Subject assessment progress
+    </summary>
+
+    <div class="ux07-progress-content">
+
 
             <div class="pcr-section-heading">
                 <div>
-                    <h3>Subject assessment progress</h3>
+                    <h3>All subjects in your program</h3>
                     <p>
                         Evidence collected from your completed assessments.
                     </p>
@@ -274,7 +346,7 @@
 
                     <tbody>
                         {% for item in consolidated_readiness.subject_progress %}
-                            <tr>
+                            <tr data-ux15e-progress-record>
                                 <td>
                                     <strong>{{ item.subject.code }}</strong>
                                     <small>{{ item.subject.name }}</small>
@@ -316,7 +388,11 @@
                 </table>
             </div>
 
-        </section>
+
+    </div>
+
+</details>
+
 
         <footer class="pcr-footer">
             Consolidated scores use the latest completed rating for

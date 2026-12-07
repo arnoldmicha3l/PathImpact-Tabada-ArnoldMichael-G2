@@ -1,5 +1,7 @@
-﻿(function () {
+(function () {
     "use strict";
+
+    // PATHIMPACT UX08
 
     const root = document.getElementById("pcm-workspace");
     const payload = document.getElementById("pcm-map-data");
@@ -24,7 +26,14 @@
     const connections = $("pcm-connections");
     const detail = $("pcm-detail-content");
 
+
     const search = $("pcm-search");
+
+    $("pcm-visible-count").setAttribute(
+        "role",
+        "status"
+    );
+
     const yearFilter = $("pcm-year");
     const semesterFilter = $("pcm-semester");
     const kindFilter = $("pcm-kind");
@@ -33,7 +42,24 @@
         data.nodes.map(node => [node.id, node])
     );
 
+
     const rendered = new Map();
+
+    const searchableNodes = new Map(
+        data.nodes.map(node => [
+            node.id,
+            [
+                node.code,
+                node.name,
+                node.group || "",
+                ...node.competencies.map(item => item.name)
+            ].join(" ").toLowerCase()
+        ])
+    );
+
+    let searchTimer = null;
+    let geometryFrame = null;
+
 
     const yearNames = {
         1: "First year",
@@ -57,6 +83,124 @@
         elective_alternative: "Elective alternative"
     };
 
+    // PATHIMPACT UX14EF
+
+    let mode = "overview";
+
+    // PATHIMPACT UX14G1
+
+    const pageSize = 6;
+    let currentPage = 1;
+    let totalPages = 1;
+    let previousFilters = "";
+
+    const preferredYear = Number(data.current_year);
+
+    const defaultYear = data.nodes.some(
+        node => node.year === preferredYear
+    )
+        ? String(preferredYear)
+        : String(data.nodes[0]?.year ?? 1);
+
+    function defaultSemester(year) {
+        const available = [1, 2, 3, 0].find(
+            semester => data.nodes.some(
+                node => String(node.year) === year &&
+                        node.semester === semester
+            )
+        );
+
+        return String(available ?? 1);
+    }
+
+    yearFilter.value = defaultYear;
+    semesterFilter.value = defaultSemester(defaultYear);
+
+    const yearButtons = [
+        ...root.querySelectorAll("[data-pcm-year]")
+    ];
+
+    const semesterButtons = [
+        ...root.querySelectorAll("[data-pcm-semester]")
+    ];
+
+    function syncQuickNavigation() {
+        const browsing = mode === "overview";
+        const searching = Boolean(search.value.trim());
+
+        $("pcm-quick-navigation").hidden = !browsing;
+
+        for (const button of yearButtons) {
+            const year = button.dataset.pcmYear;
+
+            button.hidden = !data.nodes.some(
+                node => String(node.year) === year
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(!searching && yearFilter.value === year)
+            );
+        }
+
+        for (const button of semesterButtons) {
+            const semester = button.dataset.pcmSemester;
+
+            button.hidden = !data.nodes.some(
+                node => String(node.semester) === semester &&
+                    (
+                        yearFilter.value === "all" ||
+                        String(node.year) === yearFilter.value
+                    )
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(
+                    !searching &&
+                    semesterFilter.value === semester
+                )
+            );
+        }
+    }
+
+    function updatePagination(count) {
+        const browsing = mode === "overview";
+
+        $("pcm-pagination").hidden =
+            !browsing || count === 0;
+
+        $("pcm-page-prev").disabled =
+            currentPage <= 1;
+
+        $("pcm-page-next").disabled =
+            currentPage >= totalPages;
+
+        $("pcm-page-number").textContent =
+            `${currentPage} / ${totalPages}`;
+
+        const first = count
+            ? (currentPage - 1) * pageSize + 1
+            : 0;
+
+        const last = Math.min(
+            currentPage * pageSize,
+            count
+        );
+
+        $("pcm-page-summary").textContent =
+            `Showing ${first}-${last} of ${count} subjects`;
+    }
+
+
+    const overviewButton = $("pcm-overview-mode");
+    const dependencyButton = $("pcm-dependency-mode");
+    const fullscreenButton = $("pcm-fullscreen");
+
+    const modeDescription = $("pcm-mode-description");
+    const mapHelp = $("pcm-map-help");
+    const zoomControls = $("pcm-zoom-controls");
+
     let selectedId = null;
     let zoom = 1;
     let visibleNodes = [];
@@ -77,12 +221,9 @@
     function matchesFilters(node) {
         const query = search.value.trim().toLowerCase();
 
-        const searchable = [
-            node.code,
-            node.name,
-            node.group || "",
-            ...node.competencies.map(item => item.name)
-        ].join(" ").toLowerCase();
+
+        const searchable = searchableNodes.get(node.id) || "";
+
 
         const regular = [
             "required",
@@ -92,11 +233,11 @@
         return (
             (!query || searchable.includes(query)) &&
             (
-                yearFilter.value === "all" ||
+                query || yearFilter.value === "all" ||
                 String(node.year) === yearFilter.value
             ) &&
             (
-                semesterFilter.value === "all" ||
+                query || semesterFilter.value === "all" ||
                 String(node.semester) === semesterFilter.value
             ) &&
             (
@@ -159,6 +300,15 @@
     }
 
     function updateSize() {
+
+        if (mode === "overview") {
+            sizer.style.width = "";
+            sizer.style.height = "";
+            canvas.style.transform = "";
+            connections.replaceChildren();
+            return;
+        }
+
         const width = canvas.offsetWidth;
         const height = canvas.offsetHeight;
 
@@ -180,6 +330,8 @@
 
     function drawConnections() {
         connections.replaceChildren();
+
+        if (mode !== "dependency" || !selectedId) return;
 
         const ns = "http://www.w3.org/2000/svg";
         const defs = document.createElementNS(ns, "defs");
@@ -212,6 +364,12 @@
         const origin = canvas.getBoundingClientRect();
 
         for (const edge of data.edges) {
+
+            if (
+                edge.source !== selectedId &&
+                edge.target !== selectedId
+            ) continue;
+
             const source = rendered.get(edge.source);
             const target = rendered.get(edge.target);
 
@@ -282,7 +440,19 @@
         drawConnections();
     }
 
+
+    function scheduleGeometry() {
+
+        if (geometryFrame !== null) return;
+
+        geometryFrame = window.requestAnimationFrame(() => {
+            geometryFrame = null;
+            refreshGeometry();
+        });
+    }
+
     function updateHighlights() {
+
         const selected = nodes.get(selectedId);
 
         for (const [id, button] of rendered) {
@@ -311,6 +481,7 @@
             button.classList.toggle(
                 "is-dimmed",
                 Boolean(
+                    mode === "dependency" &&
                     selected &&
                     !active &&
                     !prerequisite &&
@@ -324,73 +495,304 @@
         drawConnections();
     }
 
+    function syncMode() {
+
+        const dependency = mode === "dependency";
+
+        root.classList.toggle(
+            "pcm-overview-mode",
+            !dependency
+        );
+
+        root.classList.toggle(
+            "pcm-dependency-mode",
+            dependency
+        );
+
+        overviewButton.setAttribute(
+            "aria-pressed",
+            String(!dependency)
+        );
+
+        dependencyButton.setAttribute(
+            "aria-pressed",
+            String(dependency)
+        );
+
+        zoomControls.hidden = !dependency;
+
+        modeDescription.textContent = dependency
+            ? "Explore the subjects required before and after your selected subject."
+            : "Browse subjects by year and semester. Select a subject to explore its connections.";
+
+        mapHelp.textContent = dependency
+            ? "Arrows show configured prerequisite relationships. Select another subject to continue exploring."
+            : "Select any subject to open its dependency explorer and assessment details.";
+    }
+
+    function setMode(nextMode) {
+
+        mode = nextMode;
+        zoom = 1;
+
+        if (mode === "overview" && !search.value.trim()) {
+            const selected = nodes.get(selectedId);
+
+            if (selected) {
+                yearFilter.value = String(selected.year);
+                semesterFilter.value = String(selected.semester);
+            } else if (yearFilter.value === "all") {
+                yearFilter.value = defaultYear;
+                semesterFilter.value = defaultSemester(defaultYear);
+            }
+        }
+
+        $("pcm-zoom-value").textContent = "100%";
+
+        viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
+
+        if (mode === "dependency" && !selectedId) {
+
+            const first = data.nodes.find(matchesFilters);
+
+            if (first) {
+                selectedId = first.id;
+            }
+        }
+
+        renderDetails(nodes.get(selectedId) || null);
+        renderMap();
+    }
+
+    function renderDependencyColumn(title, ids, emptyText) {
+
+        const column = element(
+            "section",
+            "pcm-column pcm-dependency-column"
+        );
+
+        column.append(
+            element("h3", "pcm-column-heading", title)
+        );
+
+        const records = [...new Set(ids)]
+            .map(id => nodes.get(id))
+            .filter(Boolean);
+
+        if (!records.length) {
+            column.append(
+                element("p", "pcm-dependency-empty", emptyText)
+            );
+        }
+
+        for (const node of records) {
+            column.append(createNode(node));
+        }
+
+        columns.append(column);
+    }
+
     function renderMap() {
+
+        syncMode();
+
         rendered.clear();
         columns.replaceChildren();
 
-        visibleNodes = data.nodes.filter(matchesFilters);
+        const matches = data.nodes.filter(matchesFilters);
 
-        if (
-            selectedId &&
-            !visibleNodes.some(node => node.id === selectedId)
-        ) {
-            selectedId = null;
-            renderDetails(null);
+        const filterKey = JSON.stringify([
+            mode,
+            search.value.trim(),
+            yearFilter.value,
+            semesterFilter.value,
+            kindFilter.value
+        ]);
+
+        if (filterKey !== previousFilters) {
+            currentPage = 1;
+            previousFilters = filterKey;
         }
 
-        for (const year of [1, 2, 3, 4, 0]) {
-            const subjects = visibleNodes.filter(
-                node => node.year === year
-            );
+        totalPages = Math.max(
+            1,
+            Math.ceil(matches.length / pageSize)
+        );
 
-            if (!subjects.length) continue;
+        currentPage = Math.min(
+            currentPage,
+            totalPages
+        );
 
-            const column = element("section", "pcm-column");
+        syncQuickNavigation();
+        updatePagination(matches.length);
 
-            column.append(
-                element(
-                    "h3",
-                    "pcm-column-heading",
-                    yearNames[year]
-                )
-            );
+        if (mode === "dependency") {
 
-            for (const semester of [1, 2, 3, 0]) {
-                const records = subjects.filter(
-                    node => node.semester === semester
+            if (
+                !selectedId ||
+                !matches.some(node => node.id === selectedId)
+            ) {
+                selectedId = matches.length
+                    ? matches[0].id
+                    : null;
+
+                renderDetails(
+                    nodes.get(selectedId) || null
+                );
+            }
+
+            const selected = nodes.get(selectedId);
+
+            if (selected) {
+
+                const incoming = selected.prerequisites
+                    .filter(id => id !== selected.id);
+
+                const outgoing = selected.successors
+                    .filter(id => id !== selected.id);
+
+                const related = new Set([
+                    ...incoming,
+                    selected.id,
+                    ...outgoing
+                ]);
+
+                visibleNodes = data.nodes.filter(
+                    node => related.has(node.id)
                 );
 
-                if (!records.length) continue;
+                renderDependencyColumn(
+                    "Prerequisites",
+                    incoming,
+                    "No prerequisites configured."
+                );
+
+                renderDependencyColumn(
+                    "Selected subject",
+                    [selected.id],
+                    ""
+                );
+
+                renderDependencyColumn(
+                    "Succeeding subjects",
+                    outgoing,
+                    "No succeeding subjects configured."
+                );
+
+            } else {
+                visibleNodes = [];
+            }
+
+        } else {
+
+            visibleNodes = matches.slice(
+                (currentPage - 1) * pageSize,
+                currentPage * pageSize
+            );
+
+            if (
+                selectedId &&
+                !matches.some(node => node.id === selectedId)
+            ) {
+                selectedId = null;
+                renderDetails(null);
+            }
+
+            for (const year of [1, 2, 3, 4, 0]) {
+
+                const subjects = visibleNodes.filter(
+                    node => node.year === year
+                );
+
+                if (!subjects.length) continue;
+
+                const column = element(
+                    "section",
+                    "pcm-column"
+                );
 
                 column.append(
                     element(
-                        "h4",
-                        "pcm-semester-heading",
-                        semesterNames[semester]
+                        "h3",
+                        "pcm-column-heading",
+                        yearNames[year]
                     )
                 );
 
-                for (const node of records) {
-                    column.append(createNode(node));
-                }
-            }
+                for (const semester of [1, 2, 3, 0]) {
 
-            columns.append(column);
+                    const records = subjects.filter(
+                        node => node.semester === semester
+                    );
+
+                    if (!records.length) continue;
+
+                    column.append(
+                        element(
+                            "h4",
+                            "pcm-semester-heading",
+                            semesterNames[semester]
+                        )
+                    );
+
+                    const group = element(
+                        "div",
+                        "pcm-semester-grid"
+                    );
+
+                    for (const node of records) {
+                        group.append(createNode(node));
+                    }
+
+                    column.append(group);
+                }
+
+                columns.append(column);
+            }
         }
 
         $("pcm-visible-count").textContent =
-            `${visibleNodes.length} of ${data.nodes.length} subjects`;
+            mode === "dependency"
+                ? `${visibleNodes.length} subjects in this view`
+                : `${matches.length} matching subjects / ${data.nodes.length} total`;
 
-        $("pcm-no-results").hidden = visibleNodes.length !== 0;
-        viewport.hidden = visibleNodes.length === 0;
+        $("pcm-no-results").hidden =
+            visibleNodes.length !== 0;
+
+        viewport.hidden =
+            visibleNodes.length === 0;
 
         if (visibleNodes.length) {
-            refreshGeometry();
+            updateSize();
             updateHighlights();
+        } else {
+            connections.replaceChildren();
         }
     }
 
+
+    function collapsibleSection(title, expanded = false) {
+
+        const container = element(
+            "details",
+            "pcm-detail-section pcm-collapsible"
+        );
+
+        container.open = expanded;
+
+        container.append(
+            element("summary", "", title)
+        );
+
+        detail.append(container);
+
+        return container;
+    }
+
     function section(title) {
+
         const item = element("section", "pcm-detail-section");
 
         item.append(element("h4", "", title));
@@ -400,9 +802,6 @@
     }
 
     function navigateToNode(id) {
-        if (!rendered.has(id)) {
-            clearFilters();
-        }
 
         selectNode(id);
 
@@ -419,8 +818,14 @@
         viewport.scrollTop += a.top - b.top - 30;
     }
 
+
     function relatedSubjects(title, ids) {
-        const container = section(title);
+
+        const container = collapsibleSection(
+            `${title} (${ids.length})`,
+            true
+        );
+
 
         if (!ids.length) {
             container.append(
@@ -467,7 +872,7 @@
                 element(
                     "p",
                     "",
-                    "Choose a subject to view its competencies and academic connections."
+                    "Choose a subject to see what you need to learn, its prerequisites and future subjects."
                 )
             );
             return;
@@ -543,7 +948,11 @@
         );
 
         if (node.alternatives.length) {
-            const alternatives = section("Elective alternatives");
+
+            const alternatives = collapsibleSection(
+                `Elective alternatives (${node.alternatives.length})`
+            );
+
 
             for (const item of node.alternatives) {
                 const alternative = data.nodes.find(
@@ -577,9 +986,11 @@
             }
         }
 
-        const competencies = section(
-            `Competencies (${node.competency_count})`
+
+        const competencies = collapsibleSection(
+            `Topics covered (${node.competency_count})`
         );
+
 
         if (!node.competencies.length) {
             competencies.append(
@@ -608,7 +1019,17 @@
             );
 
             link.href = node.assessment_url;
-            detail.append(link);
+
+            const firstSection = detail.querySelector(
+                ".pcm-detail-section"
+            );
+
+            if (firstSection) {
+                detail.insertBefore(link, firstSection);
+            } else {
+                detail.append(link);
+            }
+
 
         } else {
             section("Assessment availability").append(
@@ -631,30 +1052,57 @@
 
         clear.addEventListener("click", () => {
             selectedId = null;
-            renderDetails(null);
-            updateHighlights();
+            setMode("overview");
         });
 
         detail.append(clear);
     }
 
     function selectNode(id) {
+
         const node = nodes.get(id);
 
         if (!node) return;
 
+        if (!matchesFilters(node)) {
+            window.clearTimeout(searchTimer);
+            searchTimer = null;
+
+            search.value = "";
+            yearFilter.value = "all";
+            semesterFilter.value = "all";
+            kindFilter.value = "all";
+        }
+
         selectedId = id;
+        mode = "dependency";
 
         renderDetails(node);
-        updateHighlights();
+        renderMap();
+
+        const target = rendered.get(id);
+
+        if (target) {
+            target.focus({preventScroll: true});
+        }
     }
 
+
     function clearFilters() {
+
+        window.clearTimeout(searchTimer);
+        searchTimer = null;
+
         search.value = "";
-        yearFilter.value = "all";
-        semesterFilter.value = "all";
+        yearFilter.value = defaultYear;
+        semesterFilter.value = defaultSemester(defaultYear);
         kindFilter.value = "all";
 
+        selectedId = null;
+        mode = "overview";
+        currentPage = 1;
+
+        renderDetails(null);
         renderMap();
     }
 
@@ -683,15 +1131,80 @@
             centerY * zoom - viewport.clientHeight / 2;
     }
 
-    search.addEventListener("input", renderMap);
+
+    function renderImmediately() {
+
+        window.clearTimeout(searchTimer);
+        searchTimer = null;
+
+        renderMap();
+    }
+
+    search.addEventListener("input", () => {
+
+        window.clearTimeout(searchTimer);
+
+        searchTimer = window.setTimeout(
+            renderImmediately,
+            120
+        );
+    });
+
+    search.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            event.preventDefault();
+            renderImmediately();
+        }
+    });
+
 
     for (const filter of [
         yearFilter,
         semesterFilter,
         kindFilter
     ]) {
-        filter.addEventListener("change", renderMap);
+        filter.addEventListener("change", renderImmediately);
     }
+
+    for (const button of yearButtons) {
+        button.addEventListener("click", () => {
+            search.value = "";
+            yearFilter.value = button.dataset.pcmYear;
+            semesterFilter.value = defaultSemester(
+                yearFilter.value
+            );
+
+            selectedId = null;
+            currentPage = 1;
+            renderImmediately();
+        });
+    }
+
+    for (const button of semesterButtons) {
+        button.addEventListener("click", () => {
+            search.value = "";
+            semesterFilter.value = button.dataset.pcmSemester;
+
+            selectedId = null;
+            currentPage = 1;
+            renderImmediately();
+        });
+    }
+
+    $("pcm-page-prev").addEventListener("click", () => {
+        if (currentPage > 1) {
+            currentPage -= 1;
+            renderMap();
+        }
+    });
+
+    $("pcm-page-next").addEventListener("click", () => {
+        if (currentPage < totalPages) {
+            currentPage += 1;
+            renderMap();
+        }
+    });
 
     $("pcm-clear").addEventListener("click", clearFilters);
 
@@ -707,6 +1220,7 @@
 
     $("pcm-reset").addEventListener("click", () => {
         selectedId = null;
+        mode = "overview";
         zoom = 1;
 
         $("pcm-zoom-value").textContent = "100%";
@@ -758,10 +1272,61 @@
     viewport.addEventListener("pointercancel", stopDragging);
     viewport.addEventListener("lostpointercapture", stopDragging);
 
-    window.addEventListener("resize", refreshGeometry);
+    window.addEventListener("resize", scheduleGeometry);
 
     if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(refreshGeometry);
+        document.fonts.ready.then(scheduleGeometry);
+    }
+
+    overviewButton.addEventListener(
+        "click",
+        () => setMode("overview")
+    );
+
+    dependencyButton.addEventListener(
+        "click",
+        () => setMode("dependency")
+    );
+
+    $("pcm-explorer-navigation").hidden = false;
+    modeDescription.hidden = false;
+
+    if (
+        document.fullscreenEnabled &&
+        typeof root.requestFullscreen === "function"
+    ) {
+
+        fullscreenButton.hidden = false;
+
+        fullscreenButton.addEventListener(
+            "click",
+            async () => {
+                try {
+                    if (document.fullscreenElement === root) {
+                        await document.exitFullscreen();
+                    } else {
+                        await root.requestFullscreen();
+                    }
+                } catch (error) {
+                    console.warn("Fullscreen unavailable.", error);
+                    fullscreenButton.textContent =
+                        "Fullscreen unavailable";
+                }
+            }
+        );
+
+        document.addEventListener(
+            "fullscreenchange",
+            () => {
+
+                fullscreenButton.textContent =
+                    document.fullscreenElement === root
+                        ? "Exit fullscreen"
+                        : "Fullscreen";
+
+                scheduleGeometry();
+            }
+        );
     }
 
     renderMap();

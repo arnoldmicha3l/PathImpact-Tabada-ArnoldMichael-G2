@@ -1,4 +1,4 @@
-﻿.pcr-workspace {
+.pcr-workspace {
     --pcr-maroon: #781d36;
     --pcr-dark: #501226;
     --pcr-text: #29252c;
@@ -345,5 +345,236 @@
     .pcr-table th,
     .pcr-table td {
         padding: 12px;
+    }
+}
+
+
+/* PATHIMPACT UX07E - Consolidated readiness */
+
+.pcr-workspace.ux07-enhanced {
+    width: 100%;
+    max-width: 1240px;
+    min-width: 0;
+    margin: 14px auto;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.ux07-enhanced [hidden] {
+    display: none !important;
+}
+
+.ux07-enhanced .pcr-header {
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ux07-enhanced .pcr-header h2 {
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.3;
+    margin-bottom: 6px;
+}
+
+.ux07-enhanced .pcr-header p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ux07-enhanced .pcr-metrics {
+    gap: 10px;
+}
+
+.ux07-enhanced .pcr-metrics article {
+    padding: 12px 14px;
+    gap: 5px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.ux07-enhanced .pcr-metrics strong {
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+.ux07-enhanced .pcr-coverage {
+    padding: 12px 14px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.ux07-enhanced .pcr-coverage progress {
+    height: 7px;
+}
+
+.ux07-enhanced .pcr-section {
+    margin-top: 18px;
+}
+
+.ux07-enhanced .pcr-section-heading {
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.ux07-enhanced .pcr-section-heading h3 {
+    font-size: 16px;
+}
+
+.ux07-enhanced .pcr-table-wrap {
+    max-width: 100%;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.ux07-enhanced .pcr-table {
+    font-size: 12px;
+    min-width: 600px;
+}
+
+.ux07-enhanced .pcr-table th,
+.ux07-enhanced .pcr-table td {
+    padding: 10px 12px;
+    line-height: 1.5;
+}
+
+.ux07-enhanced .pcr-table td small {
+    margin-top: 3px;
+}
+
+.ux07-enhanced .pcr-status {
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+.ux07-enhanced .pcr-detail-row td {
+    padding: 7px 12px;
+}
+
+.ux07-enhanced .pcr-detail-row summary {
+    padding: 4px 0;
+    font-size: 12px;
+}
+
+.ux07-enhanced .pcr-evidence {
+    padding: 8px 0;
+    gap: 12px;
+}
+
+.ux07-enhanced .pcr-empty {
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.ux07-readiness-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr)
+        minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.ux07-search-field {
+    min-width: 0;
+}
+
+.ux07-search-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.ux07-search-field input,
+.ux07-search-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #ded9df;
+    border-radius: 7px;
+    background: #fff;
+    color: #29252c;
+    font: inherit;
+    font-size: 13px;
+}
+
+#ux07-clear-filter {
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid #ded9df;
+    border-radius: 7px;
+    background: #fff;
+    color: #781d36;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+#ux07-visible-count {
+    margin: 0 0 10px;
+}
+
+.ux07-enhanced .ux07-progress {
+    border: 1px solid #e8e3e9;
+    border-radius: 8px;
+}
+
+.ux07-progress > summary {
+    padding: 14px;
+    color: #781d36;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ux07-progress-content {
+    padding: 0 14px 14px;
+}
+
+.ux07-enhanced .pcr-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.ux07-enhanced :focus-visible {
+    outline: 3px solid #ad6680;
+    outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    .ux07-readiness-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .pcr-workspace.ux07-enhanced {
+        padding: 12px;
+    }
+
+    .ux07-enhanced .pcr-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .ux07-enhanced .pcr-metrics article {
+        padding: 10px;
+    }
+
+    .ux07-enhanced .pcr-metrics strong {
+        font-size: 23px;
+    }
+
+    .ux07-readiness-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ux07-progress-content {
+        padding: 0 10px 10px;
     }
 }

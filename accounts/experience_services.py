@@ -53,7 +53,29 @@ def synchronize_student_experience(user):
         user=user
     )
 
-    create_notification(
+    # PATHIMPACT UX12E
+    pending = []
+
+    def queue_notification(
+        user,
+        event_key,
+        kind,
+        title,
+        message,
+        destination="",
+    ):
+        pending.append(
+            StudentNotification(
+                user=user,
+                event_key=event_key,
+                kind=kind,
+                title=title,
+                message=message,
+                destination=destination,
+            )
+        )
+
+    queue_notification(
         user=user,
         event_key="welcome-v1",
         kind=StudentNotification.Kind.WELCOME,
@@ -73,7 +95,7 @@ def synchronize_student_experience(user):
     )
 
     if profile is None:
-        create_notification(
+        queue_notification(
             user=user,
             event_key="profile-required-v1",
             kind=StudentNotification.Kind.PROFILE,
@@ -85,7 +107,7 @@ def synchronize_student_experience(user):
             destination=reverse("accounts:edit_profile"),
         )
     else:
-        create_notification(
+        queue_notification(
             user=user,
             event_key="profile-completed-v1",
             kind=StudentNotification.Kind.PROFILE,
@@ -98,7 +120,7 @@ def synchronize_student_experience(user):
         )
 
         if available_subjects(profile).exists():
-            create_notification(
+            queue_notification(
                 user=user,
                 event_key=f"pathway-ready-{profile.program_id}",
                 kind=StudentNotification.Kind.PATHWAY,
@@ -121,8 +143,31 @@ def synchronize_student_experience(user):
         .order_by("-completed_at", "-pk")
     )
 
-    for assessment in completed[:50]:
-        create_notification(
+    completed_assessments = list(completed[:50])
+
+    assessment_ids = [
+        assessment.pk
+        for assessment in completed_assessments
+    ]
+
+    recommendation_ids = set()
+
+    if assessment_ids:
+        recommendation_ids = set(
+            ReviewRecommendation.objects
+            .filter(
+                response__assessment_id__in=assessment_ids
+            )
+            .order_by()
+            .values_list(
+                "response__assessment_id",
+                flat=True,
+            )
+            .distinct()
+        )
+
+    for assessment in completed_assessments:
+        queue_notification(
             user=user,
             event_key=f"assessment-completed-{assessment.pk}",
             kind=StudentNotification.Kind.ASSESSMENT,
@@ -138,13 +183,11 @@ def synchronize_student_experience(user):
         )
 
         has_recommendations = (
-            ReviewRecommendation.objects.filter(
-                response__assessment=assessment
-            ).exists()
+            assessment.pk in recommendation_ids
         )
 
         if has_recommendations:
-            create_notification(
+            queue_notification(
                 user=user,
                 event_key=f"review-available-{assessment.pk}",
                 kind=StudentNotification.Kind.REVIEW,
@@ -157,6 +200,31 @@ def synchronize_student_experience(user):
                     reverse("review_recommendations")
                     + f"?assessment={assessment.pk}"
                 ),
+            )
+
+    if pending:
+        existing_keys = set(
+            StudentNotification.objects
+            .filter(
+                user=user,
+                event_key__in=[
+                    item.event_key
+                    for item in pending
+                ],
+            )
+            .values_list("event_key", flat=True)
+        )
+
+        missing = [
+            item
+            for item in pending
+            if item.event_key not in existing_keys
+        ]
+
+        if missing:
+            StudentNotification.objects.bulk_create(
+                missing,
+                ignore_conflicts=True,
             )
 
     return onboarding

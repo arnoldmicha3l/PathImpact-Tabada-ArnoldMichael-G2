@@ -30,6 +30,22 @@
           href="{% static 'accounts/responsive_accessibility.css' %}?v=25a-1">
 
 <link rel="stylesheet" href="{% static 'accounts/academic_data_notice.css' %}?v=26b4-1">
+
+    <!-- PATHIMPACT UX11 -->
+    {% if user.is_authenticated and user.role == "administrator" %}
+    <link rel="stylesheet"
+          href="{% static 'accounts/administrator_ux.css' %}?v=ux15g-1"
+          media="screen">
+    {% endif %}
+
+
+    <!-- PATHIMPACT UX14B -->
+    {% if user.is_authenticated %}
+    <link rel="stylesheet"
+          href="{% static 'accounts/premium_workspace.css' %}?v=ux15h-1"
+          media="screen">
+    {% endif %}
+
 </head>
 
 <body class="{% if user.is_authenticated %}mm-authenticated{% else %}mm-public{% endif %} {% block body_class %}{% endblock %}">
@@ -335,7 +351,7 @@
 
     {% block extra_scripts %}{% endblock %}
 
-<script src="{% static 'accounts/student_experience.js' %}?v=21-recovery-1" defer></script>
+<!-- PATHIMPACT UX10: legacy loading handler retired -->
 
     <!-- Phase 25A accessibility enhancements -->
     <script defer

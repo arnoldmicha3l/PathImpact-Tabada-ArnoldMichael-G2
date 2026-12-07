@@ -120,6 +120,9 @@ def mark_all_notifications_read(request):
         read_at__isnull=True,
     ).update(read_at=timezone.now())
 
+    if request.headers.get("Accept") == "application/json":
+        return JsonResponse({"success": True})
+
     return safe_return(request)
 
 
@@ -162,4 +165,38 @@ def update_onboarding(request):
     return JsonResponse({
         "success": True,
         "action": action,
+    })
+
+# PATHIMPACT UX15F
+@student_experience_required
+@require_safe
+def notification_feed(request):
+    from django.urls import reverse
+    from django.utils.timesince import timesince
+
+    queryset = StudentNotification.objects.filter(
+        user=request.user
+    )
+
+    items = [
+        {
+            "id": item.pk,
+            "kind": item.kind,
+            "title": item.title,
+            "message": item.message,
+            "is_read": item.is_read,
+            "time": timesince(item.created_at) + " ago",
+            "read_url": reverse(
+                "accounts:notification_read",
+                args=[item.pk],
+            ),
+        }
+        for item in queryset[:10]
+    ]
+
+    return JsonResponse({
+        "notifications": items,
+        "unread_count": queryset.filter(
+            read_at__isnull=True
+        ).count(),
     })

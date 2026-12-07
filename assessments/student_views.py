@@ -275,6 +275,7 @@ def academic_pathway(request):
 
         subjects = (
             Subject.objects
+            .select_related("program")
             .filter(program=program)
             .exclude(code="DB-FND")
             .order_by(

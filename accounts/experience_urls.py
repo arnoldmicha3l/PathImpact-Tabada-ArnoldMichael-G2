@@ -5,6 +5,11 @@ from . import experience_views
 
 urlpatterns = [
     path(
+        "notifications/feed/",
+        experience_views.notification_feed,
+        name="notification_feed",
+    ),
+    path(
         "notifications/",
         experience_views.notifications,
         name="notifications",
