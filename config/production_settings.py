@@ -251,3 +251,28 @@ if email_mode == "disabled":
 
     if "mail.E001" not in SILENCED_SYSTEM_CHECKS:
         SILENCED_SYSTEM_CHECKS.append("mail.E001")
+
+
+# PD4 | PRODUCTION EXCEPTION LOGGING
+
+LOGGING = deepcopy(globals().get("LOGGING", {}))
+LOGGING.setdefault("version", 1)
+LOGGING.setdefault("disable_existing_loggers", False)
+
+LOGGING.setdefault("formatters", {})["pd4_error"] = {
+    "format": "{asctime} {levelname} {name}: {message}",
+    "style": "{",
+}
+
+LOGGING.setdefault("handlers", {})["pd4_console"] = {
+    "class": "logging.StreamHandler",
+    "level": "ERROR",
+    "formatter": "pd4_error",
+    "stream": "ext://sys.stderr",
+}
+
+LOGGING.setdefault("loggers", {})["django.request"] = {
+    "handlers": ["pd4_console"],
+    "level": "ERROR",
+    "propagate": False,
+}
