@@ -1,0 +1,196 @@
+
+/* PATHIMPACT UX07 - Readiness refinement */
+
+.ux07-readiness,
+.ux07-consolidated {
+    width: 100%;
+    max-width: 1240px;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.ux07-readiness {
+    display: grid;
+    gap: 14px;
+}
+
+.ux07-readiness > * {
+    min-width: 0;
+    margin-block: 0;
+}
+
+.ux07-readiness .aw-header {
+    padding: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ux07-readiness .aw-header h1 {
+    font-size: clamp(23px, 2.5vw, 30px);
+    line-height: 1.25;
+    margin: 5px 0;
+}
+
+.ux07-readiness .aw-header p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ux07-readiness .aw-panel {
+    min-width: 0;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.ux07-readiness .aw-selection {
+    padding: 14px 16px;
+}
+
+.ux07-readiness .aw-selection-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.ux07-readiness .aw-selection-row select {
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 42px;
+    font-size: 13px;
+}
+
+.ux07-readiness .aw-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ux07-readiness .aw-metric {
+    padding: 14px;
+    min-height: 0;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+.ux07-readiness .aw-metric span {
+    font-size: 12px;
+}
+
+.ux07-readiness .aw-metric strong {
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.ux07-readiness .aw-metric small {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.ux07-readiness .aw-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 0;
+}
+
+.ux07-readiness .aw-tabs a {
+    flex: 1 1 120px;
+    min-height: 40px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ux07-readiness .aw-panel-heading {
+    padding: 14px 18px;
+    margin: 0;
+}
+
+.ux07-readiness .aw-panel-heading h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 5px;
+}
+
+.ux07-readiness .aw-panel-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ux07-readiness .aw-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.ux07-readiness .aw-table {
+    width: 100%;
+    font-size: 13px;
+}
+
+.ux07-readiness .aw-table th,
+.ux07-readiness .aw-table td {
+    padding: 12px 14px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.ux07-readiness .aw-track {
+    height: 7px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ux07-readiness .aw-fill {
+    border-radius: 20px;
+    animation: none;
+    transition: none;
+}
+
+.ux07-readiness .aw-notice {
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    border-radius: 8px;
+}
+
+.ux07-readiness .aw-button {
+    min-height: 42px;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+}
+
+.ux07-readiness :focus-visible,
+.ux07-consolidated :focus-visible {
+    outline: 3px solid #b98538;
+    outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    .ux07-readiness .aw-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ux07-readiness .aw-table {
+        min-width: 540px;
+    }
+
+    .ux07-readiness .aw-panel-heading {
+        padding: 12px;
+    }
+
+    .ux07-readiness .aw-selection-row select {
+        flex-basis: 100%;
+    }
+}

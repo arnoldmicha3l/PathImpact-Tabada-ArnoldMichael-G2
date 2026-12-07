@@ -1,0 +1,347 @@
+
+/* PATHIMPACT UX06 - Scoped analyzer refinement */
+
+.ux06-analyzer {
+    width: 100%;
+    max-width: 1240px;
+    min-width: 0;
+    margin-inline: auto;
+    display: grid;
+    gap: 14px;
+}
+
+.ux06-analyzer > * {
+    min-width: 0;
+    margin-block: 0;
+}
+
+.ux06-analyzer [hidden] {
+    display: none !important;
+}
+
+.ux06-analyzer .aw-header {
+    padding: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ux06-analyzer .aw-header h1 {
+    font-size: clamp(23px, 2.5vw, 30px);
+    line-height: 1.25;
+    margin: 5px 0;
+}
+
+.ux06-analyzer .aw-header p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ux06-analyzer .aw-panel {
+    border-radius: 10px;
+    box-shadow: none;
+    min-width: 0;
+}
+
+.ux06-analyzer .aw-selection {
+    padding: 14px 16px;
+}
+
+.ux06-analyzer .aw-selection label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ux06-analyzer .aw-selection-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.ux06-analyzer .aw-selection-row select {
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 42px;
+    font-size: 13px;
+}
+
+.ux06-analyzer .aw-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ux06-analyzer .aw-metric {
+    padding: 14px;
+    min-height: 0;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+.ux06-analyzer .aw-metric span {
+    font-size: 12px;
+}
+
+.ux06-analyzer .aw-metric strong {
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.ux06-analyzer .aw-metric small {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.ux06-analyzer .aw-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 0;
+}
+
+.ux06-analyzer .aw-tabs a {
+    flex: 1 1 120px;
+    min-height: 40px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    text-align: center;
+    box-shadow: none;
+}
+
+.ux06-analyzer .aw-notice {
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    border-radius: 8px;
+}
+
+.ux06-analyzer .aw-panel-heading {
+    padding: 16px 18px;
+    margin: 0;
+}
+
+.ux06-analyzer .aw-panel-heading h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 5px;
+}
+
+.ux06-analyzer .aw-panel-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ux06-filter-toolbar {
+    display: grid;
+    gap: 8px;
+    padding: 0 18px 14px;
+}
+
+.ux06-filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ux06-filter-buttons button {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #dedee5;
+    border-radius: 7px;
+    background: #fff;
+    color: #34343c;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ux06-filter-buttons button[aria-pressed="true"] {
+    background: #800020;
+    border-color: #800020;
+    color: #fff;
+}
+
+.ux06-muted {
+    margin: 0;
+    color: #60606a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ux06-empty {
+    padding: 20px;
+    font-size: 13px;
+    text-align: center;
+    color: #60606a;
+}
+
+.ux06-analyzer .aw-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    padding: 0 18px 18px;
+}
+
+.ux06-analyzer .aw-subject {
+    min-width: 0;
+    min-height: 0;
+    padding: 14px;
+    border: 1px solid #e2e2e7;
+    border-radius: 9px;
+    box-shadow: none;
+    animation: none;
+    transition: none;
+    transform: none;
+}
+
+.ux06-analyzer .aw-subject h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 5px 0 9px;
+    overflow-wrap: anywhere;
+}
+
+.ux06-analyzer .aw-subject .aw-eyebrow {
+    font-size: 11px;
+}
+
+.ux06-analyzer .aw-tag,
+.ux06-analyzer .aw-neutral {
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.5;
+}
+
+.ux06-gap-details {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e7e7eb;
+}
+
+.ux06-gap-details summary {
+    color: #800020;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 0;
+}
+
+.ux06-gap-details[open] summary {
+    margin-bottom: 8px;
+}
+
+.ux06-analyzer .aw-gap-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+}
+
+.ux06-analyzer .aw-gap-list li {
+    padding: 5px 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ux06-analyzer .aw-gap-list small {
+    font-size: 11px;
+}
+
+.ux06-analyzer .aw-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.ux06-analyzer .aw-table {
+    width: 100%;
+    font-size: 13px;
+}
+
+.ux06-analyzer .aw-table th,
+.ux06-analyzer .aw-table td {
+    padding: 11px 14px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.ux06-next-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid #e2d5da;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.ux06-next-action h2 {
+    font-size: 17px;
+    margin: 5px 0;
+}
+
+.ux06-next-action p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ux06-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ux06-analyzer .aw-button {
+    min-height: 42px;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+}
+
+.ux06-analyzer :focus-visible {
+    outline: 3px solid #b98538;
+    outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    .ux06-analyzer .aw-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ux06-analyzer .aw-subject-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 12px 12px;
+    }
+
+    .ux06-analyzer .aw-panel-heading {
+        padding: 14px 12px;
+    }
+
+    .ux06-filter-toolbar {
+        padding: 0 12px 12px;
+    }
+
+    .ux06-analyzer .aw-table {
+        min-width: 540px;
+    }
+
+    .ux06-actions {
+        width: 100%;
+    }
+
+    .ux06-actions .aw-button {
+        flex: 1 1 180px;
+        justify-content: center;
+    }
+}

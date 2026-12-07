@@ -6,7 +6,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet"
-      href="{% static 'accounts/profile.css' %}?v=phase14d">
+      href="{% static 'accounts/profile.css' %}?v=ux10-1">
 {% endblock %}
 
 {% block content %}
@@ -154,7 +154,45 @@
 
         </div>
 
+
+        {% if user.role == "student" %}
+
+        <!-- PATHIMPACT UX10 -->
+
+        <div class="pp-section">
+
+            <h2>Quick access</h2>
+
+            <div class="ux10-resources">
+
+                <a href="{% url 'academic_pathway' %}">
+                    Academic pathway
+                    <span aria-hidden="true">&rsaquo;</span>
+                </a>
+
+                <a href="{% url 'assessment_index' %}">
+                    Assessment history
+                    <span aria-hidden="true">&rsaquo;</span>
+                </a>
+
+                <a href="{% url 'accounts:notifications' %}">
+                    Notifications
+                    <span aria-hidden="true">&rsaquo;</span>
+                </a>
+
+                <button type="button" data-pxe-guide-open>
+                    Getting started guide
+                    <span aria-hidden="true">&rsaquo;</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
     </section>
+
 
 </div>
 

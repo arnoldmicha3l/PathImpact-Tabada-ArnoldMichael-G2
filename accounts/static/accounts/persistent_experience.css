@@ -641,3 +641,387 @@
         transition: none !important;
     }
 }
+
+/* PATHIMPACT UX10 - Persistent student experience */
+
+.pxe-header-tools {
+    gap: 6px;
+}
+
+.pxe-guide-trigger,
+.pxe-bell {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    transition: none;
+}
+
+.pxe-panel {
+    width: 350px;
+    max-width: calc(100vw - 24px);
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(42, 18, 26, .12);
+}
+
+.pxe-panel-header {
+    padding: 12px 14px;
+}
+
+.pxe-panel-header h2 {
+    font-size: 15px;
+}
+
+.pxe-notification-list {
+    max-height: min(360px, 50vh);
+    overscroll-behavior: auto;
+}
+
+.pxe-notification {
+    gap: 9px;
+    padding: 12px 14px;
+}
+
+.pxe-notification-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.pxe-notification-content {
+    gap: 3px;
+}
+
+.pxe-notification-content strong {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.pxe-notification-content > span {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pxe-panel-footer {
+    padding: 12px;
+}
+
+.pxe-guide {
+    width: min(460px, calc(100vw - 24px));
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(32, 12, 20, .18);
+}
+
+.pxe-guide::backdrop {
+    background: rgba(30, 18, 24, .40);
+    backdrop-filter: none;
+}
+
+.pxe-guide-top {
+    margin-bottom: 14px;
+}
+
+.pxe-guide-progress span {
+    transition: none;
+}
+
+.pxe-guide-step-number {
+    margin: 10px 0 14px;
+}
+
+.pxe-guide-step {
+    min-height: 0;
+}
+
+.pxe-guide-symbol {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    font-size: 17px;
+}
+
+.pxe-guide-step h2 {
+    font-size: clamp(20px, 3vw, 24px);
+    margin-bottom: 8px;
+}
+
+.pxe-guide-step p {
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+}
+
+.pxe-guide-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    flex-wrap: wrap;
+}
+
+.pxe-primary-button,
+.pxe-secondary-button {
+    min-height: 42px;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+.pxe-center {
+    max-width: 1000px;
+}
+
+.pxe-center-heading {
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pxe-center-heading h1 {
+    font-size: clamp(23px, 3vw, 29px);
+    margin: 4px 0;
+}
+
+.pxe-center-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pxe-center-card {
+    border-radius: 10px;
+}
+
+.pxe-filter-tabs {
+    gap: 20px;
+    padding-inline: 16px;
+}
+
+.pxe-filter-tabs a {
+    padding-block: 12px;
+}
+
+.pxe-center-item {
+    padding: 14px 16px;
+    gap: 12px;
+}
+
+.pxe-center-item h2 {
+    font-size: 14px;
+}
+
+.pxe-center-item p {
+    margin: 5px 0;
+    line-height: 1.55;
+}
+
+.pxe-center-item-actions {
+    gap: 5px;
+}
+
+.pxe-center-empty {
+    padding: 32px 16px;
+}
+
+.pxe-empty-symbol {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+.pxe-header-tools :focus-visible,
+.pxe-center :focus-visible,
+.pxe-guide :focus-visible {
+    outline: 3px solid #ad6680;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+    .pxe-center-item {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .pxe-center-item-content {
+        flex-basis: calc(100% - 44px);
+    }
+
+    .pxe-center-item-actions {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .pxe-guide {
+        padding: 16px;
+    }
+
+    .pxe-guide-navigation {
+        margin-left: auto;
+    }
+}
+
+
+/* PATHIMPACT UX15F - Institutional notifications */
+
+.pxe-header-tools .pxe-bell,
+.pxe-header-tools .pxe-guide-trigger {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+}
+
+.pxe-notifications .pxe-panel {
+    width: 410px;
+    max-width: calc(100vw - 24px);
+    border-radius: 8px;
+    box-shadow: 0 12px 36px rgba(40, 20, 28, .12);
+}
+
+.pxe-notifications .pxe-panel-header {
+    padding: 18px;
+}
+
+.pxe-notifications .pxe-panel-header h2 {
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.pxe-notifications .pxe-panel-header p {
+    font-size: 13px;
+}
+
+.pxe-live-filters {
+    display: flex;
+    gap: 20px;
+    padding: 0 18px;
+    border-bottom: 1px solid #e9e3e5;
+}
+
+.pxe-live-filters button {
+    min-height: 42px;
+    padding: 8px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: #66616a;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pxe-live-filters button[aria-pressed="true"] {
+    border-bottom-color: #781d36;
+    color: #781d36;
+}
+
+.pxe-notifications .pxe-notification-list {
+    max-height: min(340px, 44dvh);
+    overscroll-behavior: contain;
+}
+
+.pxe-notifications .pxe-notification {
+    padding: 15px 18px;
+    gap: 12px;
+}
+
+.pxe-notifications .pxe-notification-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border-radius: 6px;
+}
+
+.pxe-notifications .pxe-notification-content strong {
+    font-size: 14px;
+}
+
+.pxe-notifications .pxe-notification-content > span {
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.pxe-notifications .pxe-notification-content small {
+    font-size: 12px;
+}
+
+.pxe-notifications .pxe-panel-footer {
+    padding: 14px;
+    border-top: 1px solid #e9e3e5;
+}
+
+.pxe-live-error {
+    margin: 0;
+    padding: 10px 18px;
+    color: #781d36;
+    font-size: 13px;
+}
+
+.pxe-notifications [hidden] {
+    display: none !important;
+}
+
+.pxe-live-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 1500;
+    width: min(340px, calc(100vw - 40px));
+    padding: 15px 18px;
+    border: 1px solid #e9e3e5;
+    border-left: 3px solid #781d36;
+    border-radius: 6px;
+    background: #fff;
+    color: #252128;
+    box-shadow: 0 8px 24px rgba(40, 20, 28, .10);
+    font-size: 14px;
+    line-height: 1.5;
+    pointer-events: none;
+}
+
+.pxe-live-toast[hidden] {
+    display: none !important;
+}
+
+.mm-authenticated .pxe-center-card {
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.mm-authenticated .pxe-center-item {
+    padding: 16px 20px;
+}
+
+.pxe-center-item h2 {
+    font-size: 15px;
+}
+
+.pxe-center-item p {
+    font-size: 14px;
+}
+
+.pxe-center-item small {
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .pxe-notifications .pxe-panel {
+        position: fixed;
+        top: 72px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .pxe-notifications .pxe-notification-list {
+        max-height: min(340px, 42dvh);
+    }
+
+    .mm-authenticated .pxe-center-item {
+        padding: 14px;
+    }
+}

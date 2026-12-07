@@ -417,3 +417,80 @@ input[type="submit"] {
         animation: none;
     }
 }
+
+
+/* PATHIMPACT UX01 - Lightweight loading feedback */
+
+.pi-loading {
+    position: fixed;
+    inset: auto 20px 20px auto;
+    z-index: 10000;
+    width: min(340px, calc(100vw - 40px));
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    pointer-events: none;
+}
+
+.pi-loading-panel {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 6px 12px;
+    align-items: center;
+    width: 100%;
+    padding: 16px;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e4d4d9;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(30, 20, 25, .10);
+    animation: none;
+}
+
+.pi-loader {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+.pi-loader-ring {
+    border-width: 2px;
+}
+
+.pi-loader-symbol,
+.pi-loading-brand {
+    display: none;
+}
+
+.pi-loading-title {
+    grid-column: 2;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.pi-loading-message,
+.pi-loading-notice {
+    grid-column: 2;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pi-card-interactive:hover {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-loader-ring {
+        animation: none;
+    }
+}
+
+@media print {
+    .pi-loading {
+        display: none !important;
+    }
+}

@@ -12,12 +12,25 @@
 <link rel="stylesheet"
       href="{% static 'accounts/results.css' %}?v=20261127-05">
 
-<div class="pa-workspace pr-workspace">
+
+<!-- PATHIMPACT UX05 -->
+<link rel="stylesheet"
+      href="{% static 'accounts/results_ux.css' %}?v=ux05-1">
+<script defer
+        src="{% static 'accounts/results_ux.js' %}?v=ux05-1">
+</script>
+
+<!-- PATHIMPACT UX15D -->
+<link rel="stylesheet"
+      href="{% static 'accounts/assessment_institutional.css' %}?v=ux15d-1">
+
+<div class="pa-workspace pr-workspace ux05-results">
 
     <header class="pa-heading">
 
         <div>
-            <h1>Assessment results</h1>
+            <span class="ux05-eyebrow">Step 3 of 3</span>
+<h1>Your assessment results</h1>
 
             <p>
                 Assessment #{{ attempt.pk }}
@@ -84,7 +97,7 @@
 
             {% endif %}
 
-            <p>Based on your saved competency ratings.</p>
+            <p>Your average understanding across assessed topics.</p>
 
         </section>
 
@@ -95,7 +108,7 @@
             <dl class="pr-summary-list">
 
                 <div>
-                    <dt>Competencies assessed</dt>
+                    <dt>Topics assessed</dt>
                     <dd>{{ response_count }}</dd>
                 </div>
 
@@ -171,14 +184,55 @@
     <section class="pa-panel">
 
         <div class="pa-panel-header">
-            <h2>Competency breakdown</h2>
+            <h2>Your understanding by topic</h2>
+        </div>
+
+
+        <div class="ux05-topic-toolbar" hidden>
+
+            <div class="ux05-filter-buttons"
+                 aria-label="Filter competency ratings">
+
+                <button type="button"
+                        data-topic-filter="all"
+                        aria-pressed="true">
+                    All topics
+                </button>
+
+                <button type="button"
+                        data-topic-filter="review"
+                        aria-pressed="false">
+                    Needs review
+                    <span id="ux05-review-count"></span>
+                </button>
+
+                <button type="button"
+                        data-topic-filter="strong"
+                        aria-pressed="false">
+                    Stronger topics
+                    <span id="ux05-strong-count"></span>
+                </button>
+
+            </div>
+
+            <p id="ux05-topic-count"
+               class="ux05-muted"
+               role="status"></p>
+
+        </div>
+
+        <div class="ux05-filter-empty"
+             id="ux05-topic-empty"
+             hidden>
+            No topics match this filter.
         </div>
 
         <div class="pr-competency-list">
 
+
             {% for response in responses %}
 
-                <article class="pr-competency">
+                <article class="pr-competency" data-rating="{{ response.self_rating }}">
 
                     <div class="pr-competency-heading">
 
@@ -232,7 +286,29 @@
 
     </section>
 
-    <div class="pr-bottom">
+
+        {% if attempt.completed_at and response_count %}
+        <section class="ux05-next-action">
+
+            <div>
+                <span class="ux05-eyebrow">Next step</span>
+                <h2>Understand your academic impact</h2>
+                <p>
+                    Explore how your current understanding may
+                    affect succeeding subjects.
+                </p>
+            </div>
+
+            <a class="pa-button"
+               href="{% url 'path_impact_analyzer' %}?assessment={{ attempt.pk }}">
+                View path impact analysis
+            </a>
+
+        </section>
+        {% endif %}
+
+        <div class="pr-bottom">
+
 
         <p class="pr-disclaimer">
             These results are self-reported competency ratings,

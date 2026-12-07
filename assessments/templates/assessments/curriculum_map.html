@@ -1,7 +1,7 @@
-﻿{% load static %}
+{% load static %}
 
 <link rel="stylesheet"
-      href="{% static 'accounts/curriculum_map.css' %}?v=23a-1">
+      href="{% static 'accounts/curriculum_map.css' %}?v=ux15b-1">
 
 <section class="pcm-workspace" id="pcm-workspace">
 
@@ -73,6 +73,82 @@
                 <strong>{{ curriculum_map.assessed_count }}</strong>
                 <small>Completed assessment history</small>
             </article>
+
+        </div>
+
+        <!-- PATHIMPACT UX14EF -->
+
+        <div class="pcm-explorer-navigation" hidden
+             id="pcm-explorer-navigation">
+
+            <div class="pcm-mode-switch"
+                 role="group"
+                 aria-label="Academic map view">
+
+                <button type="button"
+                        id="pcm-overview-mode"
+                        aria-pressed="true">
+                    Curriculum overview
+                </button>
+
+                <button type="button"
+                        id="pcm-dependency-mode"
+                        aria-pressed="false">
+                    Dependency explorer
+                </button>
+
+            </div>
+
+            <button type="button"
+                    id="pcm-fullscreen"
+                    class="pcm-button"
+                    hidden>
+                Fullscreen
+            </button>
+
+        </div>
+
+        <p class="pcm-mode-description"
+           id="pcm-mode-description"
+           hidden>
+            Browse your subjects by year and semester.
+            Select any subject to explore its connections.
+        </p>
+
+        <!-- PATHIMPACT UX14G1 -->
+
+        <div id="pcm-quick-navigation" hidden>
+
+            <div class="pcm-quick-row">
+                <span class="pcm-quick-label">Year level</span>
+
+                <div class="pcm-quick-buttons"
+                     role="group"
+                     aria-label="Select year level">
+
+                    <button type="button" data-pcm-year="1">Year 1</button>
+                    <button type="button" data-pcm-year="2">Year 2</button>
+                    <button type="button" data-pcm-year="3">Year 3</button>
+                    <button type="button" data-pcm-year="4">Year 4</button>
+                    <button type="button" data-pcm-year="0" hidden>Other</button>
+
+                </div>
+            </div>
+
+            <div class="pcm-quick-row">
+                <span class="pcm-quick-label">Semester</span>
+
+                <div class="pcm-quick-buttons"
+                     role="group"
+                     aria-label="Select semester">
+
+                    <button type="button" data-pcm-semester="1">First semester</button>
+                    <button type="button" data-pcm-semester="2">Second semester</button>
+                    <button type="button" data-pcm-semester="3" hidden>Summer</button>
+                    <button type="button" data-pcm-semester="0" hidden>Other</button>
+
+                </div>
+            </div>
 
         </div>
 
@@ -149,7 +225,8 @@
                     <span id="pcm-visible-count"
                           aria-live="polite"></span>
 
-                    <div class="pcm-zoom-controls">
+                    <div class="pcm-zoom-controls"
+                         id="pcm-zoom-controls">
 
                         <button type="button"
                                 id="pcm-zoom-out"
@@ -204,7 +281,31 @@
                     No subjects match your filters.
                 </div>
 
-                <p class="pcm-map-help">
+                <div id="pcm-pagination"
+                     class="pcm-pagination" hidden>
+
+                    <span id="pcm-page-summary"
+                          aria-live="polite"></span>
+
+                    <div class="pcm-page-buttons">
+
+                        <button type="button"
+                                id="pcm-page-prev">
+                            Previous
+                        </button>
+
+                        <span id="pcm-page-number"></span>
+
+                        <button type="button"
+                                id="pcm-page-next">
+                            Next
+                        </button>
+
+                    </div>
+                </div>
+
+                <p class="pcm-map-help"
+                   id="pcm-map-help">
                     Select a subject to explore its dependencies.
                     Scroll or drag the empty map area to navigate.
                     Use the zoom controls to adjust the view.
@@ -255,7 +356,7 @@
         </noscript>
 
         <script defer
-                src="{% static 'accounts/curriculum_map.js' %}?v=23a-1">
+                src="{% static 'accounts/curriculum_map.js' %}?v=ux14g1-1">
         </script>
 
     {% endif %}

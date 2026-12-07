@@ -10,13 +10,13 @@
       href="{% static 'accounts/academic_workspace.css' %}?v=13">
 
 <link rel="stylesheet"
-      href="{% static 'accounts/academic_pathway.css' %}?v=16e">
+      href="{% static 'accounts/academic_pathway.css' %}?v=ux15c2-1">
 
 {% endblock %}
 
 {% block content %}
 
-<div class="pa-workspace pathway-workspace">
+<div class="pa-workspace pathway-workspace" data-current-year="{{ profile.year_level|default:1 }}">
 
     <!-- PAGE HEADER -->
 
@@ -25,14 +25,13 @@
         <div class="pathway-heading-content">
 
             <div class="pa-eyebrow">
-                Student workspace / Academic planning
+                Your curriculum
             </div>
 
             <h1>{{ heading }}</h1>
 
             <p>
-                Explore your academic curriculum, subject
-                competencies, and prerequisite relationships.
+                Explore your subjects and see how they connect.
             </p>
 
         </div>
@@ -189,7 +188,7 @@
 
                 <div class="pathway-metric-top">
 
-                    <span>Configured subjects</span>
+                    <span>Available subjects</span>
 
                     <div class="pathway-metric-icon"
                          aria-hidden="true">
@@ -223,7 +222,7 @@
 
                 <div class="pathway-metric-top">
 
-                    <span>Prerequisite relationships</span>
+                    <span>Subject prerequisites</span>
 
                     <div class="pathway-metric-icon"
                          aria-hidden="true">
@@ -263,7 +262,7 @@
 
                 <div class="pathway-metric-top">
 
-                    <span>Competency mappings</span>
+                    <span>Learning competencies</span>
 
                     <div class="pathway-metric-icon"
                          aria-hidden="true">
@@ -308,15 +307,14 @@
                     <h2>Academic curriculum</h2>
 
                     <p>
-                        Configured subjects organized by
-                        academic year and semester.
+                        Choose a year level to explore its subjects.
                     </p>
 
                 </div>
 
                 <a class="pa-text-link"
                    href="#prerequisites">
-                    View prerequisites &darr;
+                    Explore prerequisites
                 </a>
 
             </div>
@@ -358,7 +356,77 @@
 
             </nav>
 
-            <!-- SUBJECTS BY YEAR -->
+
+        <!-- PATHIMPACT UX03 -->
+
+        <div class="pathway-filter-bar" hidden>
+
+            <div class="pathway-search-field">
+                <label for="pathway-search">
+                    Find a subject
+                </label>
+
+                <input
+                    id="pathway-search"
+                    type="search"
+                    placeholder="Search subject code or name..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <button
+                type="button"
+                id="pathway-clear"
+                class="pa-button pa-secondary">
+                Clear
+            </button>
+
+        </div>
+
+
+        <!-- PATHIMPACT UX14CD -->
+
+        <div class="ux14-semester-navigation"
+             aria-label="Semester selection"
+             hidden>
+
+            <button type="button" data-semester-filter="1">
+                Semester 1
+            </button>
+
+            <button type="button" data-semester-filter="2">
+                Semester 2
+            </button>
+
+            <button type="button" data-semester-filter="3">
+                Summer
+            </button>
+
+            <button type="button" data-semester-filter="0">
+                Unassigned
+            </button>
+
+            <button type="button" data-semester-filter="all">
+                All semesters
+            </button>
+
+        </div>
+
+        <p id="pathway-result-count"
+           class="pathway-result-count"
+           role="status"
+           aria-live="polite"
+           hidden>
+        </p>
+
+        <div id="pathway-no-results"
+             class="pathway-no-results"
+             hidden>
+            No matching subjects. Try another search.
+        </div>
+
+        <!-- SUBJECTS BY YEAR -->
+
 
             {% for group in year_groups %}
 
@@ -437,7 +505,7 @@
 
                                 {% for subject in group.subjects %}
 
-                                    <tr>
+                                    <tr data-semester="{{ subject.semester|default_if_none:0 }}">
 
                                         <td>
 
@@ -561,7 +629,7 @@
 
                                 {% for subject in unclassified_subjects %}
 
-                                    <tr>
+                                    <tr data-semester="{{ subject.semester|default_if_none:0 }}">
 
                                         <td>
 
@@ -611,14 +679,40 @@
 
             {% endif %}
 
-            <!-- PREREQUISITE SECTION -->
+
+        <script
+            src="{% static 'accounts/academic_pathway_ux.js' %}?v=ux14cd-1"
+            defer>
+        </script>
+
+
+        <nav class="ux14-pagination"
+             aria-label="Subject directory pages"
+             hidden>
+
+            <button type="button" id="ux14-prev">
+                Previous
+            </button>
+
+            <span id="ux14-page-label" aria-live="polite"></span>
+
+            <button type="button" id="ux14-next">
+                Next
+            </button>
+
+        </nav>
+
+        <!-- PREREQUISITE SECTION -->
+
+
+
 
             <div class="pathway-section-heading"
                  id="prerequisites">
 
                 <div>
 
-                    <h2>Prerequisite relationships</h2>
+                    <h2>Subject prerequisites</h2>
 
                     <p>
                         Understand how foundational subjects
@@ -634,7 +728,16 @@
 
             </div>
 
+
+        <details class="ux14-prerequisites">
+
+            <summary>
+                <strong>Explore subject connections</strong>
+                <span>{{ relationship_count }} relationships</span>
+            </summary>
+
             <section class="pa-panel pathway-relationships">
+
 
                 <div class="pa-panel-heading">
 
@@ -752,7 +855,7 @@
                         <h3>No relationships configured</h3>
 
                         <p>
-                            Prerequisite relationships have not
+                            Subject prerequisites have not
                             been configured for {{ program.code }}.
                         </p>
 
@@ -761,6 +864,10 @@
                 {% endif %}
 
             </section>
+
+        </details>
+
+
 
         {% else %}
 

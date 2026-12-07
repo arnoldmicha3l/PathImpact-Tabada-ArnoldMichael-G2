@@ -12,12 +12,28 @@
 <link rel="stylesheet"
       href="{% static 'accounts/results.css' %}?v=20261127-05">
 
-<div class="pa-workspace pr-workspace">
+
+<!-- PATHIMPACT UX05 -->
+<link rel="stylesheet"
+      href="{% static 'accounts/results_ux.css' %}?v=ux05-1">
+<script defer
+        src="{% static 'accounts/results_ux.js' %}?v=ux05-1">
+</script>
+
+<!-- PATHIMPACT UX15D -->
+<link rel="stylesheet"
+      href="{% static 'accounts/assessment_institutional.css' %}?v=ux15d-1">
+
+<script defer
+        src="{% static 'accounts/assessment_pagination.js' %}?v=ux15d-1">
+</script>
+
+<div class="pa-workspace pr-workspace ux05-history">
 
     <header class="pa-heading">
         <div>
             <h1>Assessment history</h1>
-            <p>Review and manage your saved self-assessments.</p>
+            <p>Find your previous assessments and review your progress.</p>
         </div>
 
         <a class="pa-button"
@@ -43,7 +59,53 @@
             </span>
         </div>
 
+
+        {% if items %}
+        <div class="ux05-history-toolbar" hidden>
+
+            <div class="ux05-field">
+                <label for="ux05-history-search">
+                    Find an assessment
+                </label>
+                <input type="search"
+                       id="ux05-history-search"
+                       placeholder="Subject or assessment number"
+                       autocomplete="off">
+            </div>
+
+            <div class="ux05-field">
+                <label for="ux05-history-status">
+                    Status
+                </label>
+                <select id="ux05-history-status">
+                    <option value="all">All assessments</option>
+                    <option value="completed">Completed</option>
+                    <option value="incomplete">Incomplete</option>
+                </select>
+            </div>
+
+            <button type="button"
+                    id="ux05-history-clear"
+                    class="pa-button pa-button-secondary">
+                Clear
+            </button>
+
+        </div>
+
+        <p id="ux05-history-count"
+           class="ux05-muted"
+           role="status"
+           hidden></p>
+
+        <div id="ux05-history-empty"
+             class="ux05-filter-empty"
+             hidden>
+            No assessments match your search.
+        </div>
+        {% endif %}
+
         <div class="pa-table-scroll">
+
             <table class="pa-table pr-history-table">
                 <thead>
                     <tr>
@@ -57,14 +119,17 @@
                 </thead>
 
                 <tbody>
+
                     {% for item in items %}
-                    <tr>
+                    <tr data-assessment-record
+                        data-status="{% if item.completed_at %}completed{% else %}incomplete{% endif %}">
+
                         <td>
                             <span class="pa-table-title">
-                                Assessment #{{ item.pk }}
+                                {{ item.subject_label|default:"Competency self-assessment" }}
                             </span>
                             <span class="pa-table-subtitle">
-                                {{ item.subject_label|default:"Competency self-assessment" }}
+                                Assessment #{{ item.pk }}
                             </span>
                         </td>
 

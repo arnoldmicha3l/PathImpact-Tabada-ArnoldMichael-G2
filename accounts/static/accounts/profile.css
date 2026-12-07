@@ -1,4 +1,4 @@
-﻿
+
 /* ==================================================
    PATHIMPACT
    Phase 06 - Profile and Edit Profile
@@ -460,5 +460,168 @@
 @media (max-width: 600px) {
     .pp-field select {
         font-size: 16px;
+    }
+}
+
+
+/* PATHIMPACT UX10 - Compact profile workspace */
+
+.pp-workspace {
+    max-width: 1000px;
+    font-family: inherit;
+}
+
+.pp-workspace .pp-heading {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 16px;
+}
+
+.pp-workspace .pp-heading h1 {
+    font-size: clamp(23px, 3vw, 29px);
+}
+
+.pp-workspace .pp-description {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pp-workspace .pp-card {
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.pp-workspace .pp-identity {
+    gap: 14px;
+    padding: 18px;
+}
+
+.pp-workspace .pp-avatar {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 21px;
+}
+
+.pp-workspace .pp-identity-info h2 {
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+.pp-workspace .pp-section {
+    padding: 18px;
+}
+
+.pp-workspace .pp-section h2 {
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+.pp-workspace .pp-details {
+    gap: 16px 24px;
+}
+
+.pp-workspace .pp-detail dt {
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.pp-workspace .pp-detail dd {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pp-workspace .pp-form-grid {
+    gap: 14px 20px;
+}
+
+.pp-workspace .pp-field input,
+.pp-workspace .pp-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+.pp-workspace .pp-button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 7px;
+    box-shadow: none;
+    transition: none;
+}
+
+.pp-workspace .pp-form-footer {
+    padding: 16px 18px;
+    gap: 8px;
+}
+
+.pp-workspace .pp-academic-notice {
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.pp-workspace .ux10-resources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.pp-workspace .ux10-resources a,
+.pp-workspace .ux10-resources button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #e7dfe4;
+    border-radius: 7px;
+    background: #fff;
+    color: #800020;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pp-workspace .ux10-resources a:hover,
+.pp-workspace .ux10-resources button:hover {
+    background: #f8f3f5;
+}
+
+.pp-workspace :focus-visible {
+    outline: 3px solid #ad6680;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+
+    .pp-workspace .pp-identity {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .pp-workspace .pp-section {
+        padding: 14px;
+    }
+
+    .pp-workspace .pp-details,
+    .pp-workspace .pp-form-grid,
+    .pp-workspace .ux10-resources {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .pp-workspace .pp-field input,
+    .pp-workspace .pp-field select {
+        font-size: 16px;
+    }
+
+    .pp-workspace .pp-form-footer {
+        padding: 14px;
     }
 }

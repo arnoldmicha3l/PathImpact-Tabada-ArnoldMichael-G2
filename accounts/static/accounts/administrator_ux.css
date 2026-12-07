@@ -1,0 +1,1063 @@
+
+/* PATHIMPACT UX11 - Administrator workspace */
+
+/* 01 - Workspace foundations */
+
+.ad-workspace,
+.am-workspace,
+.pam-workspace {
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
+    margin-inline: auto;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.ad-workspace *,
+.am-workspace *,
+.pam-workspace * {
+    box-sizing: border-box;
+}
+
+.ad-workspace .ad-heading,
+.am-workspace .am-heading,
+.pam-workspace .pam-header,
+.am-workspace .ci-heading,
+.am-workspace .rules-heading {
+    margin-bottom: 18px;
+    gap: 10px 16px;
+    flex-wrap: wrap;
+}
+
+.ad-workspace h1,
+.am-workspace h1,
+.pam-workspace h1 {
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -.6px;
+    margin-top: 0;
+}
+
+.ad-workspace h2,
+.am-workspace h2,
+.pam-workspace h2 {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.ad-workspace p,
+.am-workspace p,
+.pam-workspace p {
+    line-height: 1.6;
+}
+
+/* 02 - Compact overview statistics */
+
+.ad-workspace .ad-kpi-grid,
+.am-workspace .cm-summary-grid,
+.am-workspace .mp-summary-grid,
+.am-workspace .ci-summary,
+.am-workspace .ar-summary-grid,
+.am-workspace .rules-metrics,
+.pam-workspace .pam-metrics,
+.ch-workspace .ch-metrics {
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ad-workspace .ad-kpi,
+.am-workspace .cm-summary-card,
+.am-workspace .mp-summary-card,
+.am-workspace .ci-summary-card,
+.am-workspace .ar-summary-card,
+.am-workspace .rules-metric,
+.pam-workspace .pam-metrics .pam-card {
+    min-width: 0;
+    padding: 16px;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+.am-workspace .cm-summary-value,
+.am-workspace .mp-summary-value,
+.am-workspace .ci-summary-value {
+    font-size: clamp(23px, 3vw, 29px);
+    letter-spacing: -.5px;
+}
+
+.am-workspace .cm-summary-label,
+.am-workspace .mp-summary-label,
+.am-workspace .ci-summary-label {
+    margin-bottom: 6px;
+}
+
+.ad-workspace .ad-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.ad-workspace .ad-overview-grid,
+.am-workspace .ar-overview-grid,
+.am-workspace .rules-grid {
+    gap: 16px;
+}
+
+/* 03 - Consistent management panels */
+
+.ad-workspace .ad-card,
+.am-workspace .am-panel,
+.am-workspace .ci-panel,
+.am-workspace .rules-panel,
+.pam-workspace .pam-card,
+.ch-workspace {
+    min-width: 0;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.ad-workspace .ad-panel-header,
+.am-workspace .am-panel-heading,
+.am-workspace .ci-panel-heading,
+.am-workspace .rules-panel-heading,
+.pam-workspace .pam-section-heading {
+    padding: 14px 16px;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+}
+
+.ad-workspace .ad-panel-body {
+    padding: 16px;
+}
+
+.ad-workspace .ad-chart {
+    min-height: 140px;
+}
+
+.ad-workspace .ad-event {
+    gap: 10px;
+}
+
+.ad-workspace .ad-event-icon {
+    flex-shrink: 0;
+}
+
+/* 04 - Search and filter controls */
+
+.am-workspace .am-toolbar,
+.am-workspace .ci-toolbar,
+.am-workspace .ar-filter-form,
+.pam-workspace .pam-filters {
+    gap: 10px;
+    align-items: end;
+}
+
+.am-workspace .am-toolbar,
+.am-workspace .ci-toolbar {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+
+.am-workspace .am-search,
+.pam-workspace .pam-search {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.am-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.am-workspace select,
+.am-workspace textarea,
+.pam-workspace input:not([type="hidden"]),
+.pam-workspace select {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 42px;
+    border-radius: 7px;
+    box-shadow: none;
+    font-family: inherit;
+}
+
+.am-workspace textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* 05 - Readable data tables */
+
+.ad-workspace .ad-table-wrap,
+.am-workspace .am-table-wrap,
+.am-workspace .ci-table-scroll,
+.am-workspace .rules-table-wrap,
+.pam-workspace .pam-table-wrap {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+
+.ad-workspace .ad-table,
+.am-workspace .am-table,
+.am-workspace .ci-table,
+.am-workspace .rules-table,
+.pam-workspace .pam-table {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ad-workspace .ad-table th,
+.am-workspace .am-table th,
+.am-workspace .ci-table th,
+.am-workspace .rules-table th,
+.pam-workspace .pam-table th {
+    padding: 11px 14px;
+    font-size: 12px;
+    font-weight: 650;
+    vertical-align: middle;
+}
+
+.ad-workspace .ad-table td,
+.am-workspace .am-table td,
+.am-workspace .ci-table td,
+.am-workspace .rules-table td,
+.pam-workspace .pam-table td {
+    padding: 11px 14px;
+    vertical-align: middle;
+}
+
+.am-workspace .am-table tbody tr:hover,
+.am-workspace .ci-table tbody tr:hover,
+.pam-workspace .pam-table tbody tr:hover {
+    background-color: #fcf8fa;
+}
+
+.am-workspace .am-actions,
+.am-workspace .ci-actions,
+.pam-workspace .pam-actions {
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* 06 - Buttons and pagination */
+
+.am-workspace .am-button,
+.am-workspace .ci-button,
+.pam-workspace .pam-button,
+.am-workspace .rules-button-primary,
+.am-workspace .rules-button-secondary {
+    min-height: 40px;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    box-shadow: none;
+    transition: none;
+}
+
+.am-workspace .am-button.am-small {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.am-workspace .am-pagination,
+.am-workspace .ci-pagination,
+.pam-workspace .pam-pagination {
+    padding: 12px 16px;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* 07 - Create, edit and delete forms */
+
+.am-workspace.am-form-workspace {
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.am-workspace .am-form {
+    min-width: 0;
+}
+
+.am-workspace .cm-field,
+.am-workspace .mp-field {
+    margin-bottom: 16px;
+}
+
+.am-workspace .am-form-footer {
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 16px;
+}
+
+.am-workspace .am-delete-warning,
+.am-workspace .ci-warning,
+.am-workspace .cm-notice,
+.am-workspace .mp-notice {
+    padding: 14px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.am-workspace .am-record,
+.am-workspace .ci-confirmation {
+    line-height: 1.6;
+}
+
+/* 08 - Academic management */
+
+.pam-workspace .pam-module-grid {
+    gap: 10px;
+}
+
+.pam-workspace .pam-module-grid > a {
+    padding: 14px;
+    border-radius: 8px;
+    box-shadow: none;
+    transition: none;
+}
+
+.pam-workspace .pam-module-number {
+    font-size: 13px;
+}
+
+.pam-workspace .pam-program-detail,
+.pam-workspace .pam-detail-body {
+    border-radius: 8px;
+}
+
+.pam-workspace .pam-detail-stats,
+.pam-workspace .pam-year-grid {
+    gap: 10px;
+}
+
+.pam-workspace .pam-issue {
+    gap: 10px;
+    padding: 12px 14px;
+}
+
+.pam-workspace .pam-issue-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pam-workspace .pam-note,
+.pam-workspace .pam-footer {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 09 - Reports and analysis rules */
+
+.am-workspace .ar-header-actions,
+.am-workspace .ar-filter-actions,
+.am-workspace .rules-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.am-workspace .rules-formula {
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.am-workspace .rules-calculation-detail,
+.am-workspace .rules-simulation-results {
+    min-width: 0;
+}
+
+.am-workspace .rules-safeguards {
+    line-height: 1.6;
+}
+
+.am-workspace .ar-report-notes {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 10 - Keyboard accessibility */
+
+.ad-workspace :focus-visible,
+.am-workspace :focus-visible,
+.pam-workspace :focus-visible {
+    outline: 3px solid #ad6680;
+    outline-offset: 3px;
+}
+
+/* 11 - Responsive layout */
+
+@media (max-width: 900px) {
+
+    .ad-workspace .ad-kpi-grid,
+    .am-workspace .cm-summary-grid,
+    .am-workspace .mp-summary-grid,
+    .am-workspace .ci-summary,
+    .am-workspace .ar-summary-grid,
+    .am-workspace .rules-metrics,
+    .pam-workspace .pam-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .ad-workspace .ad-overview-grid,
+    .am-workspace .ar-overview-grid,
+    .am-workspace .rules-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .ad-workspace,
+    .am-workspace,
+    .pam-workspace {
+        padding-inline: 0;
+    }
+
+    .ad-workspace .ad-kpi,
+    .am-workspace .cm-summary-card,
+    .am-workspace .mp-summary-card,
+    .am-workspace .ci-summary-card,
+    .am-workspace .ar-summary-card,
+    .am-workspace .rules-metric {
+        padding: 12px;
+    }
+
+    .am-workspace .am-toolbar,
+    .am-workspace .ci-toolbar,
+    .am-workspace .ar-filter-form,
+    .pam-workspace .pam-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .am-workspace .am-toolbar > *,
+    .am-workspace .ci-toolbar > *,
+    .pam-workspace .pam-filters > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .am-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .am-workspace select,
+    .am-workspace textarea,
+    .pam-workspace input,
+    .pam-workspace select {
+        font-size: 16px;
+    }
+
+    .am-workspace .am-table,
+    .am-workspace .ci-table,
+    .pam-workspace .pam-table {
+        min-width: 580px;
+    }
+
+    .am-workspace .am-form-footer,
+    .am-workspace .ci-actions {
+        gap: 8px;
+    }
+
+    .pam-workspace .pam-module-grid,
+    .pam-workspace .pam-year-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+
+    .ad-workspace .ad-kpi-grid,
+    .am-workspace .cm-summary-grid,
+    .am-workspace .mp-summary-grid,
+    .am-workspace .ci-summary,
+    .am-workspace .ar-summary-grid,
+    .am-workspace .rules-metrics,
+    .pam-workspace .pam-metrics,
+    .pam-workspace .pam-module-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ad-workspace *,
+    .am-workspace *,
+    .pam-workspace * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* PATHIMPACT UX15G */
+/* Institutional administrator workspace */
+
+@media screen {
+
+    .mm-authenticated :is(
+        .ad-workspace,
+        .am-workspace,
+        .pam-workspace,
+        .um-workspace,
+        .ar-workspace
+    ) {
+        --admin-primary: #781d36;
+        --admin-text: #242424;
+        --admin-muted: #66616a;
+        --admin-border: #e5e1df;
+        --admin-surface: #ffffff;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 1440px;
+        margin-inline: auto;
+        font-family: inherit;
+        color: var(--admin-text);
+    }
+
+    /* Page typography */
+
+    .mm-authenticated :is(
+        .ad-workspace,
+        .am-workspace,
+        .pam-workspace
+    ) h1 {
+        font-size: clamp(25px, 3vw, 32px);
+        line-height: 1.25;
+        letter-spacing: -.7px;
+        font-weight: 700;
+        color: #242424;
+    }
+
+    .mm-authenticated :is(
+        .ad-workspace,
+        .am-workspace,
+        .pam-workspace
+    ) h2 {
+        font-size: 18px;
+        font-weight: 650;
+        letter-spacing: -.25px;
+    }
+
+    /* Connected statistical summaries */
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) {
+        display: grid;
+        gap: 0;
+        background: #fff;
+        border: 1px solid #e5e1df;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) > * {
+        min-width: 0;
+        margin: 0;
+        padding: 20px;
+        border: 0;
+        border-inline-end: 1px solid #e5e1df;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) > :last-child {
+        border-inline-end: 0;
+    }
+
+    .mm-authenticated .ad-workspace .ad-kpi > strong,
+    .mm-authenticated .um-workspace .um-summary-card > strong,
+    .mm-authenticated .ar-workspace .ar-summary-card > strong,
+    .mm-authenticated .pam-metrics strong,
+    .mm-authenticated .ch-metrics strong {
+        font-size: 30px;
+        font-weight: 650;
+        line-height: 1.3;
+        letter-spacing: -.7px;
+        color: #781d36;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mm-authenticated .ad-workspace .ad-kpi-heading {
+        align-items: center;
+        gap: 8px;
+    }
+
+    .mm-authenticated .ad-workspace .ad-kpi-heading > span {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .mm-authenticated .ad-workspace .ad-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #781d36;
+    }
+
+    .mm-authenticated .ad-workspace .ad-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .mm-authenticated .ad-workspace .ad-kpi small {
+        font-size: 12px;
+        line-height: 1.5;
+        color: #66616a;
+    }
+
+    /* Restrained academic management banner */
+
+    .mm-authenticated .pam-dashboard-link {
+        padding: 18px 20px;
+        margin-bottom: 20px;
+        border: 1px solid #e5e1df;
+        border-left: 3px solid #781d36;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: none;
+    }
+
+    .mm-authenticated .pam-dashboard-link h2 {
+        font-size: 18px;
+        color: #242424;
+    }
+
+    .mm-authenticated .pam-dashboard-link p {
+        color: #66616a;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .mm-authenticated .pam-dashboard-link > a {
+        background: #781d36;
+        color: #fff;
+        border-radius: 5px;
+        padding: 11px 16px;
+        font-weight: 600;
+        box-shadow: none;
+    }
+
+    /* Academic directory rather than floating tiles */
+
+    .mm-authenticated .pam-workspace .pam-module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        border: 1px solid #e5e1df;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .mm-authenticated .pam-workspace .pam-module-grid > a {
+        min-width: 0;
+        padding: 16px;
+        border: 0;
+        border-bottom: 1px solid #e5e1df;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .mm-authenticated .pam-workspace .pam-module-grid > a:nth-child(odd) {
+        border-inline-end: 1px solid #e5e1df;
+    }
+
+    .mm-authenticated .pam-workspace .pam-module-grid > a:hover {
+        background: #faf6f7;
+    }
+
+    .mm-authenticated .pam-module-grid strong {
+        font-size: 15px;
+        font-weight: 650;
+        color: #242424;
+    }
+
+    .mm-authenticated .pam-module-grid small {
+        font-size: 13px;
+        line-height: 1.5;
+        color: #66616a;
+    }
+
+    .mm-authenticated .pam-module-number {
+        background: transparent;
+        color: #781d36;
+        border-radius: 0;
+    }
+
+    /* Main academic surfaces */
+
+    .mm-authenticated :is(
+        .ad-card,
+        .am-panel,
+        .pam-card,
+        .ci-panel,
+        .rules-panel,
+        .ch-workspace,
+        .um-profile-card,
+        .um-detail-panel
+    ) {
+        border-color: #e5e1df;
+        border-radius: 6px;
+        box-shadow: none;
+    }
+
+    .mm-authenticated :is(
+        .ad-panel-header,
+        .am-panel-heading,
+        .pam-section-heading,
+        .ci-panel-heading,
+        .rules-panel-heading
+    ) {
+        padding: 16px 20px;
+        border-bottom-color: #e5e1df;
+    }
+
+    /* Readable records and management tables */
+
+    .mm-authenticated :is(
+        .ad-table,
+        .am-table,
+        .pam-table,
+        .ci-table,
+        .um-table,
+        .ar-table,
+        .rules-table
+    ) {
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .mm-authenticated :is(
+        .ad-table,
+        .am-table,
+        .pam-table,
+        .ci-table,
+        .um-table,
+        .ar-table,
+        .rules-table
+    ) th {
+        background: #f7f6f5;
+        color: #514b50;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: .15px;
+        padding: 12px 14px;
+    }
+
+    .mm-authenticated :is(
+        .ad-table,
+        .am-table,
+        .pam-table,
+        .ci-table,
+        .um-table,
+        .ar-table,
+        .rules-table
+    ) td {
+        padding: 12px 14px;
+        border-bottom-color: #ebe7e5;
+        vertical-align: middle;
+    }
+
+    .mm-authenticated :is(
+        .am-table,
+        .pam-table,
+        .ci-table,
+        .um-table,
+        .ar-table
+    ) tbody tr:hover {
+        background: #fcf9fa;
+    }
+
+    /* Keep horizontal scrolling within tables */
+
+    .mm-authenticated :is(
+        .ad-table-wrap,
+        .am-table-wrap,
+        .pam-table-wrap,
+        .ci-table-scroll,
+        .rules-table-wrap
+    ) {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+    }
+
+    /* Forms and controls */
+
+    .mm-authenticated :is(
+        .am-workspace,
+        .pam-workspace,
+        .um-workspace,
+        .ar-workspace
+    ) :is(
+        input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+        select,
+        textarea
+    ) {
+        border-radius: 5px;
+        border-color: #dcd6d8;
+        font-family: inherit;
+        min-height: 42px;
+        max-width: 100%;
+        box-shadow: none;
+    }
+
+    .mm-authenticated :is(
+        .am-button,
+        .ci-button,
+        .pam-button,
+        .rules-button-primary,
+        .rules-button-secondary
+    ) {
+        border-radius: 5px;
+        font-weight: 600;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .mm-authenticated :is(
+        .am-pagination,
+        .ci-pagination,
+        .pam-pagination
+    ) {
+        border-top-color: #e5e1df;
+        padding: 14px 16px;
+        flex-wrap: wrap;
+    }
+
+    /* Account details */
+
+    .mm-authenticated .um-workspace .um-information-field {
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        border: 0;
+        border-bottom: 1px solid #e5e1df;
+        padding: 14px 0;
+    }
+
+    .mm-authenticated .um-workspace .um-information-field dt {
+        font-size: 12px;
+        color: #66616a;
+    }
+
+    .mm-authenticated .um-workspace .um-information-field dd {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Academic catalog detail */
+
+    .mm-authenticated .pam-detail-stats {
+        gap: 0;
+    }
+
+    .mm-authenticated .pam-detail-stats > div {
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        border: 0;
+        border-bottom: 1px solid #e5e1df;
+    }
+
+    .mm-authenticated .pam-issue {
+        border-radius: 4px;
+        box-shadow: none;
+    }
+
+    /* Chart and coverage refinements */
+
+    .mm-authenticated .ad-workspace .ad-bar {
+        background: #781d36;
+        border-radius: 3px 3px 0 0;
+    }
+
+    .mm-authenticated .ad-workspace .ad-progress > div {
+        background: #781d36;
+    }
+
+    .mm-authenticated .ad-workspace .ad-period {
+        background: transparent;
+        border: 1px solid #e5e1df;
+        border-radius: 4px;
+    }
+
+    .mm-authenticated .ad-workspace .ad-event-icon {
+        border-radius: 5px;
+        box-shadow: none;
+    }
+
+    /* Keyboard accessibility */
+
+    .mm-authenticated :is(
+        .ad-workspace,
+        .am-workspace,
+        .pam-workspace,
+        .um-workspace,
+        .ar-workspace
+    ) :focus-visible {
+        outline: 3px solid #ad526d;
+        outline-offset: 3px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) > * {
+        padding: 16px;
+        border-bottom: 1px solid #e5e1df;
+    }
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) > :nth-child(even) {
+        border-inline-end: 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .mm-authenticated .pam-workspace .pam-module-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mm-authenticated .pam-workspace .pam-module-grid > a {
+        border-inline-end: 0;
+    }
+
+    .mm-authenticated .pam-dashboard-link {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .mm-authenticated .pam-dashboard-link > a {
+        text-align: center;
+    }
+
+    .mm-authenticated :is(
+        .ad-panel-header,
+        .am-panel-heading,
+        .pam-section-heading,
+        .ci-panel-heading
+    ) {
+        padding: 14px;
+    }
+
+    .mm-authenticated .ad-workspace .ad-kpi > strong,
+    .mm-authenticated .um-workspace .um-summary-card > strong,
+    .mm-authenticated .ar-workspace .ar-summary-card > strong,
+    .mm-authenticated .pam-metrics strong,
+    .mm-authenticated .ch-metrics strong {
+        font-size: 26px;
+    }
+
+    .mm-authenticated .ad-workspace .ad-icon {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 360px) {
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mm-authenticated :is(
+        .ad-kpi-grid,
+        .cm-summary-grid,
+        .mp-summary-grid,
+        .ci-summary,
+        .ar-summary-grid,
+        .um-summary-grid,
+        .rules-metrics,
+        .pam-metrics,
+        .ch-metrics
+    ) > * {
+        border-inline-end: 0;
+    }
+}
+
+/* END PATHIMPACT UX15G */

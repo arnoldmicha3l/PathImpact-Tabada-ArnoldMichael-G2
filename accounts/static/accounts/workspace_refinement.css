@@ -1,4 +1,4 @@
-﻿/* ==========================================================
+/* ==========================================================
    PATHIMPACT
    Phase 21A - Premium Workspace Refinement
    ========================================================== */
@@ -437,3 +437,119 @@
 }
 
 /* END OF PHASE 21A */
+
+
+/* PATHIMPACT UX01 - Compact stable workspace */
+
+.mm-authenticated {
+    --header-height: 60px;
+    --sidebar-width: 240px;
+    background: #f7f7f9;
+}
+
+.mm-authenticated .mm-header {
+    box-shadow: none;
+}
+
+.mm-authenticated .mm-sidebar {
+    padding: 12px 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #d8cbd0 transparent;
+}
+
+.mm-authenticated .mm-sidebar-nav {
+    flex: 0 0 auto;
+}
+
+.mm-authenticated .mm-nav-group {
+    gap: 2px;
+}
+
+.mm-authenticated .mm-sidebar .mm-nav-group > a,
+.mm-authenticated .mm-sidebar .mm-logout {
+    min-height: 40px;
+    padding: 8px 10px;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.mm-authenticated .mm-nav-divider {
+    margin-block: 8px;
+}
+
+.mm-authenticated .mm-sidebar .mm-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.mm-authenticated > .page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 24px;
+    overflow: visible;
+}
+
+.mm-authenticated .pa-heading h1,
+.mm-authenticated .aw-header h1,
+.mm-authenticated .pp-heading h1,
+.mm-authenticated .pathway-heading h1 {
+    line-height: 1.25;
+    letter-spacing: -.025em;
+}
+
+.mm-authenticated .pa-panel,
+.mm-authenticated .aw-panel,
+.mm-authenticated .pp-card {
+    min-width: 0;
+    box-shadow: none;
+    border-radius: 10px;
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+    .mm-authenticated {
+        --sidebar-width: 220px;
+    }
+
+    .mm-authenticated > .page {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    .mm-authenticated {
+        padding-left: 0;
+    }
+
+    .mm-authenticated > .page {
+        padding: 16px;
+    }
+
+    .mm-authenticated .mm-sidebar {
+        width: min(280px, 88vw);
+    }
+
+    .mm-authenticated .mm-sidebar .mm-nav-group > a,
+    .mm-authenticated .mm-sidebar .mm-logout {
+        min-height: 44px;
+    }
+}
+
+@media (pointer: coarse) {
+    .mm-authenticated .mm-sidebar .mm-nav-group > a,
+    .mm-authenticated .mm-sidebar .mm-logout {
+        min-height: 44px;
+    }
+}
+
+@media print {
+    .mm-authenticated {
+        padding: 0;
+    }
+
+    .mm-authenticated > .page {
+        padding: 0;
+    }
+}

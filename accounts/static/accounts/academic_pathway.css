@@ -1052,3 +1052,849 @@
     }
 
 }
+
+
+/* PATHIMPACT UX03 */
+
+.pathway-workspace {
+    width: 100%;
+    max-width: 1240px;
+    min-width: 0;
+    margin: 0 auto;
+    display: grid;
+    gap: 16px;
+}
+
+.pathway-workspace > * {
+    min-width: 0;
+    margin-block: 0;
+}
+
+.pathway-workspace [hidden] {
+    display: none !important;
+}
+
+.pathway-workspace .pathway-heading {
+    padding: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pathway-workspace .pathway-heading h1 {
+    font-size: clamp(23px, 2.4vw, 30px);
+    line-height: 1.25;
+    margin: 6px 0;
+}
+
+.pathway-workspace .pathway-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.pathway-workspace .pathway-program {
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.pathway-workspace .pathway-program-info h2 {
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.pathway-workspace .pathway-program-info p {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.pathway-workspace .pathway-program-icon {
+    width: 42px;
+    height: 42px;
+}
+
+.pathway-workspace .pathway-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pathway-workspace .pathway-metric {
+    padding: 14px;
+    min-height: 0;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+.pathway-workspace .pathway-metric strong {
+    font-size: 24px;
+}
+
+.pathway-workspace .pathway-metric small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.pathway-workspace .pathway-section-heading {
+    margin: 4px 0 0;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pathway-workspace .pathway-section-heading h2 {
+    font-size: 19px;
+    margin: 0 0 4px;
+}
+
+.pathway-workspace .pathway-section-heading p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.pathway-workspace .pathway-year-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+}
+
+.pathway-workspace .pathway-year-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 110px;
+    gap: 8px;
+    padding: 10px 14px;
+    min-height: 42px;
+    border: 1px solid #dedee5;
+    border-radius: 7px;
+    background: #fff;
+    color: #34343c;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+    transform: none;
+}
+
+.pathway-workspace .pathway-year-link[aria-current="true"] {
+    background: #800020;
+    border-color: #800020;
+    color: #fff;
+}
+
+.pathway-workspace .pathway-year-link[aria-current="true"] span {
+    background: rgba(255,255,255,.18);
+    color: #fff;
+}
+
+.pathway-filter-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.pathway-search-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.pathway-search-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pathway-search-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 13px;
+    border: 1px solid #d9d9e0;
+    border-radius: 7px;
+    background: #fff;
+    color: #24242b;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.pathway-result-count {
+    font-size: 12px;
+    color: #60606a;
+    margin: 0;
+}
+
+.pathway-no-results {
+    padding: 22px;
+    border: 1px solid #dedee5;
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+}
+
+.pathway-workspace .pathway-year-panel,
+.pathway-workspace .pathway-relationships {
+    padding: 16px;
+    border: 1px solid #e1e1e6;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.pathway-workspace .pathway-year-heading {
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.pathway-workspace .pathway-year-heading h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.pathway-workspace .pathway-year-number {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+}
+
+.pathway-workspace .pathway-table-scroll {
+    max-width: 100%;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+.pathway-workspace .pathway-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pathway-workspace .pathway-table th {
+    padding: 10px 12px;
+    font-size: 11px;
+    text-align: left;
+}
+
+.pathway-workspace .pathway-table td {
+    padding: 11px 12px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.pathway-workspace .pathway-subject-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.pathway-workspace .pathway-subject-code {
+    color: #800020;
+    font-weight: 600;
+}
+
+.pathway-workspace a:focus-visible,
+.pathway-workspace button:focus-visible,
+.pathway-workspace input:focus-visible {
+    outline: 3px solid #b98538;
+    outline-offset: 3px;
+}
+
+.pathway-workspace .pathway-year-link,
+.pathway-workspace .pa-button,
+.pathway-workspace .pathway-metric {
+    animation: none;
+    transition: none;
+}
+
+@media (max-width: 700px) {
+    .pathway-workspace {
+        gap: 12px;
+    }
+
+    .pathway-workspace .pathway-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pathway-workspace .pathway-program,
+    .pathway-workspace .pathway-year-panel {
+        padding: 12px;
+    }
+
+    .pathway-workspace .pathway-year-link {
+        flex-basis: 40%;
+    }
+
+    .pathway-workspace .pathway-table {
+        min-width: 480px;
+    }
+
+    .pathway-workspace .pathway-table td,
+    .pathway-workspace .pathway-table th {
+        padding: 9px;
+    }
+}
+
+
+/* PATHIMPACT UX14CD */
+
+.pathway-workspace [hidden] {
+    display: none !important;
+}
+
+.pathway-workspace {
+    gap: 14px;
+}
+
+.pathway-workspace .pathway-heading {
+    margin-bottom: 0;
+}
+
+.pathway-workspace .pathway-program {
+    padding: 16px 20px;
+    margin-bottom: 0;
+}
+
+.pathway-workspace .pathway-program-info h2 {
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+.pathway-workspace .pathway-program-info p {
+    font-size: 14px;
+}
+
+.pathway-workspace .pathway-metrics {
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+.pathway-workspace .pathway-metric {
+    padding: 12px 16px;
+}
+
+.pathway-workspace .pathway-metric strong {
+    font-size: 25px;
+}
+
+.pathway-workspace .pathway-year-navigation {
+    gap: 8px;
+}
+
+.pathway-workspace .pathway-year-link {
+    min-height: 44px;
+    font-size: 14px;
+}
+
+.ux14-semester-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+}
+
+.ux14-semester-navigation button,
+.ux14-pagination button {
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid #ded9df;
+    border-radius: 8px;
+    background: #fff;
+    color: #45404a;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ux14-semester-navigation button[aria-pressed="true"] {
+    background: #f8edf1;
+    border-color: #800020;
+    color: #800020;
+}
+
+.ux14-pagination button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.pathway-workspace .pathway-year-panel {
+    padding: 16px 20px;
+    margin-bottom: 0;
+}
+
+.pathway-workspace .pathway-table {
+    table-layout: auto;
+}
+
+.pathway-workspace .pathway-table th {
+    padding: 12px;
+    font-size: 12px;
+}
+
+.pathway-workspace .pathway-table td {
+    padding: 13px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pathway-workspace .pathway-subject-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ux14-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.ux14-pagination span {
+    font-size: 13px;
+    color: #625c66;
+}
+
+.ux14-prerequisites {
+    min-width: 0;
+    border: 1px solid #e5dfe5;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ux14-prerequisites > summary {
+    padding: 17px 20px;
+    cursor: pointer;
+    color: #800020;
+    font-size: 15px;
+}
+
+.ux14-prerequisites > summary span {
+    margin-left: 12px;
+    color: #696570;
+    font-size: 13px;
+}
+
+.ux14-prerequisites .pathway-relationships {
+    border: 0;
+    border-top: 1px solid #eee9ee;
+    border-radius: 0 0 12px 12px;
+    margin: 0;
+}
+
+.ux14-relationship-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.ux14-relationship-controls input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #ded9df;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+
+    .pathway-workspace .pathway-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pathway-workspace .pathway-program,
+    .pathway-workspace .pathway-year-panel {
+        padding: 14px;
+    }
+
+    .ux14-semester-navigation button {
+        flex: 1 1 120px;
+    }
+
+    .pathway-workspace .pathway-table {
+        min-width: 0;
+        display: block;
+    }
+
+    .pathway-workspace .pathway-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .pathway-workspace .pathway-table tbody {
+        display: block;
+    }
+
+    .pathway-workspace .pathway-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #ece8ec;
+    }
+
+    .pathway-workspace .pathway-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .pathway-workspace .pathway-table td:nth-child(1),
+    .pathway-workspace .pathway-table td:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+
+    .pathway-workspace .pathway-table td:nth-child(4)::after {
+        content: " units";
+    }
+
+    .ux14-prerequisites > summary span {
+        display: block;
+        margin: 5px 0 0;
+    }
+
+}
+
+@media print {
+    .ux14-pagination,
+    .ux14-semester-navigation,
+    .ux14-relationship-controls {
+        display: none !important;
+    }
+}
+
+/* END PATHIMPACT UX14CD */
+
+
+/* PATHIMPACT UX15C2 */
+
+.pathway-workspace .pathway-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 12px 0;
+    margin: 12px 0 18px;
+    background: #fff;
+    border-top: 1px solid #e5e1df;
+    border-bottom: 1px solid #e5e1df;
+}
+
+.pathway-workspace .pathway-metric {
+    padding: 8px 20px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 0;
+}
+
+.pathway-workspace .pathway-metric + .pathway-metric {
+    border-left: 1px solid #e5e1df;
+}
+
+.pathway-workspace .pathway-metric-icon {
+    display: none;
+}
+
+.pathway-workspace .pathway-metric strong {
+    font-size: 28px;
+    font-weight: 650;
+    color: #781d36;
+    line-height: 1.3;
+}
+
+.pathway-workspace .pathway-metric small {
+    color: #66616a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pathway-workspace .pathway-section-heading {
+    margin: 18px 0 12px;
+    gap: 12px;
+}
+
+.pathway-workspace .pathway-section-heading h2 {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -.35px;
+}
+
+.pathway-workspace .pathway-section-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #66616a;
+}
+
+/* Year navigation */
+
+.pathway-workspace .pathway-year-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+    margin: 0 0 12px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #e5e1df;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.pathway-workspace .pathway-year-navigation > a {
+    flex: 1 1 110px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 12px 16px;
+    background: transparent;
+    color: #66616a;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 14px;
+    text-align: center;
+    transform: none;
+}
+
+.pathway-workspace .pathway-year-navigation > a[aria-current="true"],
+.pathway-workspace .pathway-year-navigation > a[aria-current="page"],
+.pathway-workspace .pathway-year-navigation > a.is-active {
+    color: #781d36;
+    background: transparent;
+    border-bottom-color: #781d36;
+    font-weight: 650;
+}
+
+/* Semester navigation */
+
+.pathway-workspace .ux14-semester-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 12px 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.pathway-workspace .ux14-semester-navigation button {
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid #e5e1df;
+    border-radius: 4px;
+    background: #fff;
+    color: #66616a;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.pathway-workspace .ux14-semester-navigation button[aria-pressed="true"],
+.pathway-workspace .ux14-semester-navigation button.is-active {
+    color: #781d36;
+    background: #faf3f5;
+    border-color: #781d36;
+    font-weight: 650;
+}
+
+/* Subject directory */
+
+.pathway-workspace .pathway-year-panel {
+    padding: 0;
+    background: #fff;
+    border: 1px solid #e5e1df;
+    border-radius: 5px;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.pathway-workspace .pathway-year-heading {
+    padding: 16px 18px;
+    margin: 0;
+    border-bottom: 1px solid #e5e1df;
+}
+
+.pathway-workspace .pathway-year-number {
+    background: transparent;
+    color: #781d36;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 24px;
+    font-weight: 650;
+}
+
+.pathway-workspace .pathway-year-title h2 {
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.pathway-workspace .pathway-year-title p {
+    font-size: 13px;
+    color: #66616a;
+}
+
+.pathway-workspace .pathway-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+}
+
+.pathway-workspace .pathway-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+.pathway-workspace .pathway-table th {
+    background: #f7f6f5;
+    color: #66616a;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 16px;
+    text-align: left;
+}
+
+.pathway-workspace .pathway-table td {
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-bottom: 1px solid #eeeae8;
+    vertical-align: top;
+}
+
+.pathway-workspace .pathway-subject-code {
+    color: #781d36;
+    background: transparent;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.pathway-workspace .pathway-subject-name {
+    color: #242424;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+}
+
+.pathway-workspace .pathway-semester {
+    background: transparent;
+    color: #66616a;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
+}
+
+.pathway-workspace .pathway-table tbody tr:hover {
+    background: #faf5f7;
+}
+
+/* Pagination */
+
+.pathway-workspace .ux14-pagination {
+    margin: 12px 0;
+    padding: 8px 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.pathway-workspace .ux14-pagination button {
+    min-height: 40px;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+/* Prerequisites */
+
+.pathway-workspace .ux14-prerequisites {
+    background: #fff;
+    border: 1px solid #e5e1df;
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+.pathway-workspace .ux14-prerequisites > summary {
+    padding: 16px 18px;
+    cursor: pointer;
+    color: #781d36;
+    font-size: 14px;
+}
+
+.pathway-workspace .pathway-node {
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.pathway-workspace .pathway-node strong {
+    font-size: 14px;
+}
+
+.pathway-workspace .pathway-node span {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+    .pathway-workspace .pathway-metric {
+        padding: 8px 12px;
+    }
+
+    .pathway-workspace .pathway-metric strong {
+        font-size: 24px;
+    }
+
+    .pathway-workspace .pathway-year-heading {
+        padding: 12px;
+    }
+
+    .pathway-workspace .pathway-table td,
+    .pathway-workspace .pathway-table th {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pathway-workspace .pathway-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pathway-workspace .pathway-metric + .pathway-metric {
+        border-left: 0;
+        border-top: 1px solid #e5e1df;
+    }
+
+    .pathway-workspace .pathway-year-navigation > a {
+        flex-basis: 45%;
+    }
+
+    .pathway-workspace .ux14-semester-navigation button {
+        flex: 1 1 auto;
+    }
+}
+
+.pathway-workspace [hidden] {
+    display: none !important;
+}
+
+/* END PATHIMPACT UX15C2 */

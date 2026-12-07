@@ -535,7 +535,21 @@
         }
 
     }
+
+    /* PATHIMPACT UX04 */
+    .assessment-create {
+        max-width: 960px;
+    }
 </style>
+
+<link rel="stylesheet"
+      href="{% static 'accounts/assessment_ux.css' %}?v=ux04-1">
+
+
+
+<!-- PATHIMPACT UX15D -->
+<link rel="stylesheet"
+      href="{% static 'accounts/assessment_institutional.css' %}?v=ux15d-1">
 
 <div class="assessment-create">
 
@@ -544,7 +558,7 @@
         <div>
 
             <span class="ac-eyebrow">
-                Academic workspace
+                Step 2 of 3 - Rate your understanding
             </span>
 
             <h1>
@@ -604,10 +618,10 @@
 
             <div>
 
-                <h2>Competency ratings</h2>
+                <h2>How well do you understand each topic?</h2>
 
                 <p>
-                    Select one rating for each competency.
+                    Choose the rating that best describes what you can do.
                 </p>
 
             </div>
@@ -702,7 +716,7 @@
                 <div class="ac-error-summary"
                      role="alert">
 
-                    Please review the highlighted competencies.
+                    Please check the highlighted answers.
 
                 </div>
 
@@ -791,7 +805,42 @@
 
             {% endfor %}
 
-            <footer class="ac-footer">
+
+        <!-- PATHIMPACT UX04 -->
+
+        <div class="ux04-navigation" hidden>
+
+            <button type="button"
+                    class="ac-button ac-button-secondary"
+                    id="ux04-previous">
+                Previous
+            </button>
+
+            <span id="ux04-position"
+                  role="status"
+                  aria-live="polite">
+            </span>
+
+            <button type="button"
+                    class="ac-button"
+                    id="ux04-next">
+                Next topic
+            </button>
+
+        </div>
+
+        <div class="ux04-view-control" hidden>
+
+            <button type="button"
+                    id="ux04-toggle"
+                    aria-pressed="false">
+                Show all topics
+            </button>
+
+        </div>
+
+        <footer class="ac-footer">
+
 
                 <span class="ac-footer-note"
                       id="assessment-footer-note">
@@ -825,7 +874,7 @@
                             {% if attempt %}
                                 Save changes
                             {% else %}
-                                Save self-assessment
+                                Submit assessment
                             {% endif %}
 
                         </span>
@@ -864,7 +913,13 @@
 
 {% endblock %}
 
+
 {% block extra_scripts %}
+
+<script defer
+        src="{% static 'accounts/assessment_ux.js' %}?v=ux04-1">
+</script>
+
 <script>
     (() => {
         "use strict";
@@ -915,7 +970,7 @@
 
         const originalLabel = submitLabel
             ? submitLabel.textContent.trim()
-            : "Save self-assessment";
+            : "Submit assessment";
 
         const originallyDisabled = submitButton.disabled;
 

@@ -1,4 +1,4 @@
-﻿from dataclasses import dataclass
+from dataclasses import dataclass
 
 from django.db.models import Count
 
@@ -43,6 +43,7 @@ def available_subjects(profile):
 
     return (
         Subject.objects
+        .select_related("program")
         .filter(
             program_id=profile.program_id,
         )

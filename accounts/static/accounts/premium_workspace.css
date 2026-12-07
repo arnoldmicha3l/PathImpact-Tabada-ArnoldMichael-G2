@@ -1,0 +1,780 @@
+/* =========================================================
+   PATHIMPACT UX14B
+   Premium Adaptive Academic Workspace
+   ========================================================= */
+
+.mm-authenticated {
+    --header-height: 64px;
+    --sidebar-width: 240px;
+
+    --ux14-brand: #781d36;
+    --ux14-brand-dark: #501022;
+    --ux14-surface: #ffffff;
+    --ux14-canvas: #f7f6f5;
+    --ux14-border: #e5e1df;
+    --ux14-text: #242424;
+    --ux14-muted: #66616a;
+    --ux14-radius: 6px;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: var(--ux14-canvas);
+    color: var(--ux14-text);
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* Stable application header */
+
+.mm-authenticated .mm-header {
+    background: var(--ux14-brand);
+    border-bottom: 1px solid var(--ux14-brand-dark);
+    padding-inline: 24px;
+    box-shadow: none;
+}
+
+.mm-authenticated .mm-brand {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -.6px;
+}
+
+.mm-authenticated .mm-header-actions {
+    gap: 14px;
+}
+
+.mm-authenticated .mm-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+}
+
+/* Persistent navigation */
+
+.mm-authenticated .mm-sidebar {
+    padding: 16px 12px;
+    border-right: 1px solid var(--ux14-border);
+    background: var(--ux14-surface);
+}
+
+.mm-authenticated .mm-sidebar .mm-nav-group > a,
+.mm-authenticated .mm-sidebar .mm-logout {
+    min-height: 42px;
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    border-radius: 8px;
+}
+
+.mm-authenticated .mm-sidebar .mm-nav-group > a.mm-active {
+    background: #f7edf0;
+    color: var(--ux14-brand);
+    font-weight: 700;
+}
+
+.mm-authenticated .mm-sidebar .mm-icon {
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
+}
+
+.mm-authenticated .mm-nav-divider {
+    margin-block: 10px;
+}
+
+/* Adaptive content area */
+
+.mm-authenticated > .page {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 1680px;
+
+    margin-inline: auto;
+    padding: clamp(16px, 2vw, 28px);
+
+    overflow: visible;
+}
+
+.mm-authenticated > .page > * {
+    min-width: 0;
+}
+
+.mm-authenticated .pdo-workspace,
+.mm-authenticated .pa-workspace,
+.mm-authenticated .aw-workspace,
+.mm-authenticated .pathway-workspace,
+.mm-authenticated .pcm-workspace,
+.mm-authenticated .pp-workspace {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Readable typography */
+
+.mm-authenticated .pa-heading h1,
+.mm-authenticated .aw-header h1,
+.mm-authenticated .pp-heading h1,
+.mm-authenticated .pathway-heading h1 {
+    font-size: clamp(26px, 2.3vw, 32px);
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -.65px;
+}
+
+.mm-authenticated .pa-heading p,
+.mm-authenticated .aw-header p,
+.mm-authenticated .pp-heading p,
+.mm-authenticated .pathway-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mm-authenticated .pa-panel h2,
+.mm-authenticated .aw-panel h2,
+.mm-authenticated .pp-card h2 {
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+/* Consistent surfaces */
+
+.mm-authenticated .pa-panel,
+.mm-authenticated .aw-panel,
+.mm-authenticated .pp-card,
+.mm-authenticated .pathway-year-panel {
+    min-width: 0;
+    background: var(--ux14-surface);
+    border-color: var(--ux14-border);
+    border-radius: var(--ux14-radius);
+    box-shadow: none;
+}
+
+/* Comfortable controls */
+
+.mm-authenticated .pa-button,
+.mm-authenticated .aw-button,
+.mm-authenticated .pp-button,
+.mm-authenticated .pi-button {
+    min-height: 42px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.4;
+    border-radius: 8px;
+}
+
+.mm-authenticated .pa-form select,
+.mm-authenticated .pp-form select,
+.mm-authenticated .pp-form textarea {
+    font-size: 14px;
+}
+
+/* Readable tables */
+
+.mm-authenticated .pa-table th,
+.mm-authenticated .aw-table th,
+.mm-authenticated .pathway-table th {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mm-authenticated .pa-table td,
+.mm-authenticated .aw-table td,
+.mm-authenticated .pathway-table td {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mm-authenticated .pa-table-scroll,
+.mm-authenticated .aw-table-wrap,
+.mm-authenticated .pathway-table-scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+
+/* Preserve the required academic disclaimer */
+
+.mm-authenticated .academic-data-notice {
+    display: block;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mm-authenticated .academic-data-notice strong {
+    display: inline;
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+/* Laptop layout */
+
+@media (min-width: 801px) and (max-width: 1440px) {
+
+    .mm-authenticated {
+        --sidebar-width: 224px;
+    }
+
+    .mm-authenticated > .page {
+        padding: 20px;
+    }
+
+}
+
+/* Smaller laptop and landscape tablet */
+
+@media (min-width: 801px) and (max-width: 1100px) {
+
+    .mm-authenticated {
+        --sidebar-width: 210px;
+    }
+
+    .mm-authenticated .mm-sidebar {
+        padding-inline: 9px;
+    }
+
+    .mm-authenticated > .page {
+        padding: 16px;
+    }
+
+}
+
+/* Mobile workspace */
+
+@media (max-width: 800px) {
+
+    .mm-authenticated {
+        --header-height: 60px;
+        padding-left: 0;
+    }
+
+    .mm-authenticated .mm-header {
+        padding-inline: 14px;
+    }
+
+    .mm-authenticated .mm-header-actions {
+        gap: 8px;
+    }
+
+    .mm-authenticated .mm-sidebar {
+        width: min(290px, 88vw);
+    }
+
+    .mm-authenticated > .page {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 16px;
+    }
+
+    .mm-authenticated .mm-sidebar .mm-nav-group > a,
+    .mm-authenticated .mm-sidebar .mm-logout {
+        min-height: 44px;
+    }
+
+    .mm-authenticated .pa-heading h1,
+    .mm-authenticated .aw-header h1,
+    .mm-authenticated .pp-heading h1,
+    .mm-authenticated .pathway-heading h1 {
+        font-size: 26px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .mm-authenticated > .page {
+        padding: 14px 12px;
+    }
+
+    .mm-authenticated .mm-brand {
+        font-size: 20px;
+    }
+
+    .mm-authenticated .mm-account-role {
+        display: none;
+    }
+
+    .mm-authenticated .academic-data-notice {
+        margin-bottom: 12px;
+    }
+
+}
+
+/* Accessibility */
+
+.mm-authenticated [hidden] {
+    display: none !important;
+}
+
+.mm-authenticated .page :focus-visible {
+    outline: 3px solid #ad526d;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mm-authenticated .mm-sidebar,
+    .mm-authenticated .mm-chevron,
+    .mm-authenticated .mm-nav-group > a {
+        transition: none;
+    }
+
+}
+
+/* END PATHIMPACT UX14B */
+
+
+/* PATHIMPACT UX15A */
+/* Institutional design foundation */
+
+.mm-authenticated {
+    --institution-primary: #781d36;
+    --institution-primary-dark: #501022;
+    --institution-text: #242424;
+    --institution-muted: #66616a;
+    --institution-border: #e5e1df;
+    --institution-canvas: #f7f6f5;
+    --institution-surface: #ffffff;
+    --institution-success: #27845b;
+
+    --institution-space-xs: 8px;
+    --institution-space-sm: 12px;
+    --institution-space-md: 16px;
+    --institution-space-lg: 24px;
+    --institution-space-xl: 32px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* Restrained navigation */
+
+.mm-authenticated .mm-sidebar {
+    border-right-color: var(--institution-border);
+}
+
+.mm-authenticated .mm-sidebar .mm-nav-group > a {
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.mm-authenticated .mm-sidebar .mm-nav-group > a.mm-active {
+    background: #f5eaee;
+    color: var(--institution-primary);
+    font-weight: 650;
+}
+
+.mm-authenticated .mm-brand {
+    font-weight: 700;
+    letter-spacing: -.6px;
+}
+
+/* Clear page hierarchy */
+
+.mm-authenticated .pa-heading h1,
+.mm-authenticated .aw-header h1,
+.mm-authenticated .pp-heading h1,
+.mm-authenticated .pathway-heading h1 {
+    color: var(--institution-text);
+    font-weight: 700;
+    letter-spacing: -.7px;
+    line-height: 1.25;
+}
+
+.mm-authenticated .pa-heading p,
+.mm-authenticated .aw-header p,
+.mm-authenticated .pp-heading p,
+.mm-authenticated .pathway-heading p {
+    color: var(--institution-muted);
+    line-height: 1.6;
+}
+
+/* Consistent academic surfaces */
+
+.mm-authenticated .pa-panel,
+.mm-authenticated .aw-panel,
+.mm-authenticated .pp-card,
+.mm-authenticated .pathway-year-panel {
+    border-color: var(--institution-border);
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.mm-authenticated .pa-panel h2,
+.mm-authenticated .aw-panel h2,
+.mm-authenticated .pp-card h2 {
+    color: var(--institution-text);
+    font-size: 19px;
+    font-weight: 650;
+}
+
+/* Professional action controls */
+
+.mm-authenticated .pa-button,
+.mm-authenticated .aw-button,
+.mm-authenticated .pp-button,
+.mm-authenticated .pi-button {
+    border-radius: 5px;
+    font-weight: 600;
+    min-height: 42px;
+    box-shadow: none;
+}
+
+/* Academic record typography */
+
+.mm-authenticated .pa-table th,
+.mm-authenticated .aw-table th,
+.mm-authenticated .pathway-table th {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: .1px;
+}
+
+.mm-authenticated .pa-table td,
+.mm-authenticated .aw-table td,
+.mm-authenticated .pathway-table td {
+    font-size: 14px;
+    line-height: 1.5;
+    border-bottom-color: var(--institution-border);
+}
+
+/* Keep the academic source notice visible */
+
+.mm-authenticated .academic-data-notice {
+    background: #faf7f8;
+    border-radius: 4px;
+    border-color: #e8dce0;
+    border-left: 3px solid var(--institution-primary);
+    line-height: 1.55;
+}
+
+/* Preserve accessible keyboard navigation */
+
+.mm-authenticated .page :focus-visible {
+    outline: 3px solid #ad526d;
+    outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+    .mm-authenticated .pa-heading h1,
+    .mm-authenticated .aw-header h1,
+    .mm-authenticated .pp-heading h1,
+    .mm-authenticated .pathway-heading h1 {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mm-authenticated .mm-nav-group > a {
+        transition: none;
+    }
+}
+
+/* END PATHIMPACT UX15A */
+
+
+/* PATHIMPACT UX15H */
+/* Final adaptive institutional workspace */
+
+@media screen {
+
+    .mm-authenticated > .page {
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .mm-authenticated > .page > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .mm-authenticated :is(
+        .pdo-workspace,
+        .pa-workspace,
+        .aw-workspace,
+        .pathway-workspace,
+        .pcm-workspace,
+        .pp-workspace,
+        .pcr-workspace,
+        .sc-workspace,
+        .ad-workspace,
+        .am-workspace,
+        .pam-workspace,
+        .um-workspace,
+        .ar-workspace
+    ) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Keep academic text readable */
+
+    .mm-authenticated .page :is(
+        h1, h2, h3, h4, p, td, th
+    ) {
+        overflow-wrap: anywhere;
+    }
+
+    .mm-authenticated .page :is(
+        input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]),
+        select,
+        textarea
+    ) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Contain wide academic records */
+
+    .mm-authenticated :is(
+        .pa-table-scroll,
+        .aw-table-wrap,
+        .pathway-table-scroll,
+        .ad-table-wrap,
+        .am-table-wrap,
+        .pam-table-wrap,
+        .ci-table-scroll,
+        .rules-table-wrap
+    ) {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+    }
+
+    /* Keep content accessible below the fixed header */
+
+    .mm-authenticated .page :is(
+        section[id],
+        article[id],
+        h2[id],
+        h3[id]
+    ) {
+        scroll-margin-top: 16px;
+    }
+
+    /* Navigation remains independently accessible */
+
+    .mm-authenticated .mm-sidebar {
+        scrollbar-width: thin;
+        overscroll-behavior-y: contain;
+    }
+
+    .mm-authenticated .mm-sidebar .mm-nav-group > a {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Keep header controls available */
+
+    .mm-authenticated .mm-brand-area {
+        min-width: 0;
+    }
+
+    .mm-authenticated .mm-header-actions {
+        flex-shrink: 0;
+    }
+
+    /* Preserve intentional map interaction */
+
+    .mm-authenticated .pcm-workspace {
+        min-width: 0;
+    }
+
+    /* Prevent unnecessary hover movement */
+
+    .mm-authenticated :is(
+        .pa-button,
+        .aw-button,
+        .pp-button,
+        .am-button,
+        .pam-button
+    ):hover {
+        transform: none;
+    }
+
+    /* Accessible keyboard navigation */
+
+    .mm-authenticated .page :focus-visible {
+        outline-offset: 3px;
+    }
+}
+
+/* Laptop workspace */
+
+@media screen and (min-width: 801px)
+and (max-width: 1440px) {
+
+    .mm-authenticated > .page {
+        padding: 20px;
+    }
+
+    .mm-authenticated .academic-data-notice {
+        margin-bottom: 14px;
+    }
+}
+
+/* Compact laptop workspace */
+
+@media screen and (min-width: 801px)
+and (max-width: 1100px) {
+
+    .mm-authenticated > .page {
+        padding: 16px;
+    }
+
+    .mm-authenticated .mm-header {
+        padding-inline: 16px;
+    }
+
+    .mm-authenticated :is(
+        .pa-heading,
+        .aw-header,
+        .pp-heading,
+        .pathway-heading
+    ) {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}
+
+/* Tablet and mobile */
+
+@media screen and (max-width: 800px) {
+
+    .mm-authenticated > .page {
+        padding: 16px;
+    }
+
+    .mm-authenticated :is(
+        .pa-heading,
+        .aw-header,
+        .pp-heading,
+        .pathway-heading
+    ) {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .mm-authenticated .page :is(
+        .pa-button,
+        .aw-button,
+        .pp-button,
+        .am-button,
+        .pam-button
+    ) {
+        min-height: 44px;
+        white-space: normal;
+    }
+
+    .mm-authenticated .page :is(
+        input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]),
+        select,
+        textarea
+    ) {
+        font-size: 16px;
+    }
+
+    .mm-authenticated .page :is(
+        .pa-panel,
+        .aw-panel,
+        .pp-card,
+        .pathway-year-panel
+    ) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .mm-authenticated .academic-data-notice {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+}
+
+/* Small mobile screens */
+
+@media screen and (max-width: 480px) {
+
+    .mm-authenticated > .page {
+        padding: 14px 12px;
+    }
+
+    .mm-authenticated .mm-header {
+        padding-inline: 12px;
+    }
+
+    .mm-authenticated .mm-header-actions {
+        gap: 6px;
+    }
+
+    .mm-authenticated .mm-brand {
+        font-size: 20px;
+    }
+
+    .mm-authenticated .mm-account-role {
+        display: none;
+    }
+
+    .mm-authenticated .mm-avatar {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .mm-authenticated .page :is(
+        .pa-heading h1,
+        .aw-header h1,
+        .pp-heading h1,
+        .pathway-heading h1
+    ) {
+        font-size: 25px;
+        line-height: 1.3;
+    }
+}
+
+@media screen and (max-width: 360px) {
+
+    .mm-authenticated > .page {
+        padding-inline: 10px;
+    }
+
+    .mm-authenticated .mm-brand {
+        font-size: 18px;
+    }
+
+    .mm-authenticated .mm-header {
+        padding-inline: 8px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media screen and (prefers-reduced-motion: reduce) {
+
+    .mm-authenticated .page :is(
+        .pa-button,
+        .aw-button,
+        .pp-button,
+        .am-button,
+        .pam-button
+    ) {
+        transition: none;
+    }
+}
+
+/* END PATHIMPACT UX15H */
